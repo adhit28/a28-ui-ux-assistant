@@ -69,6 +69,27 @@ Check:
 - Error colors are visible but not visually louder than primary actions unless blocking.
 - Animations are short, purposeful, and disabled or reduced when appropriate.
 
+## Premium Feel Without Overdesign
+
+Use these upgrades when a screen feels correct but ordinary:
+
+- Replace generic headings with object-specific titles, statuses, or live values.
+- Add a concise contextual summary near the top so users understand the current state.
+- Improve data formatting: units, separators, relative dates, labels, and value emphasis.
+- Introduce a restrained accent surface for the most important region only.
+- Use one memorable product-specific visual detail, not many generic decorative effects.
+- Refine microcopy in empty/error/success states so it sounds like the product, not a template.
+- Make interaction feedback feel immediate: pressed states, optimistic updates, smooth but short transitions.
+
+## Color Failure Modes
+
+- Too many saturated colors: restrict saturated color to action, selection, or meaningful status.
+- Weak contrast: darken text, strengthen dividers, or simplify the background.
+- Status confusion: avoid using the same hue for brand action and warnings/errors.
+- Monochrome fatigue: add neutral contrast, material contrast, or a secondary accent in small doses.
+- Dark UI glare: avoid large pure-white text blocks and high-chroma borders everywhere.
+- Light UI flatness: add hierarchy with surface contrast, typography, and subtle borders before shadows.
+
 ## Template Inspiration Categories
 
 Adapt patterns from strong references without copying visuals directly:
@@ -83,3 +104,13 @@ Adapt patterns from strong references without copying visuals directly:
 - Shopify admin: practical commerce dashboards, forms, and stateful workflows
 - GitHub: dense developer workflows, tables, review states, strong information architecture
 - Duolingo: playful progress feedback and habit-forming interaction
+
+## Reference Translation Prompts
+
+When using inspiration, ask:
+
+- What is the reference doing with hierarchy?
+- How does it create trust or excitement?
+- Which parts are brand-specific and should not be copied?
+- What would break if real product data replaced the perfect template content?
+- How can the same principle be expressed using the current app's components and tokens?

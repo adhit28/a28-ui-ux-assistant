@@ -81,6 +81,36 @@ Use when users manipulate an object or state repeatedly.
 - Keep inspector/settings panels predictable.
 - Make undo/redo, save, and status visible when relevant.
 
+### Mobile App Screens
+
+Use when the primary experience is phone-sized.
+
+- Keep the main action within comfortable thumb reach when possible.
+- Avoid placing too many controls in the top bar.
+- Use bottom sheets for contextual actions and filters.
+- Keep lists scannable with clear primary text, secondary metadata, and one obvious row action.
+- Preserve vertical space by using compact headers after scroll when the screen is task-focused.
+
+### Commerce and Booking
+
+Use when users compare, choose, reserve, or buy.
+
+- Make price, availability, constraints, and trust signals visible before commitment.
+- Separate browsing from checkout/confirmation flows.
+- Keep filters fast and reversible.
+- Show selected options persistently during multi-step booking.
+- Use confirmations that summarize the user's exact choice.
+
+### AI and Assistant Interfaces
+
+Use when users ask, generate, review, or refine.
+
+- Make input affordance obvious and persistent.
+- Show examples only when they help users start, then get out of the way.
+- Stream or stage progress for long-running work.
+- Preserve source context, citations, diffs, or previews where trust matters.
+- Make regenerate, accept, edit, and discard choices explicit.
+
 ## Final Quality Bar
 
 A strong result should feel:
@@ -91,3 +121,15 @@ A strong result should feel:
 - Responsive without losing task priority
 - Complete across real states, not only happy path
 - Distinct enough to avoid looking like a generic template
+
+## Anti-Patterns
+
+- Dashboard hero sections that bury the user's actual work.
+- Form pages with no clear save location or validation recovery.
+- Beautiful cards that cannot handle real content length.
+- Tables replaced with cards when comparison is the main task.
+- Sidebars with too many equal-weight navigation items.
+- Icons used as decoration rather than recognition or action.
+- Empty states that explain the feature but do not help the user proceed.
+- Modals stacked on modals.
+- Filters that reset unexpectedly or hide active criteria.

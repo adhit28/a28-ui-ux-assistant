@@ -81,3 +81,29 @@ When possible:
 - Click the primary flow manually or with automation.
 - Inspect console errors for broken components or missing assets.
 - Use realistic long strings, empty data, and edge-case counts.
+
+## Microinteraction Checklist
+
+Check the small moments users feel directly:
+
+- Tap/click response is immediate.
+- Hover states do not shift layout.
+- Focus state is visible and not clipped.
+- Loading state preserves context and prevents duplicate destructive actions.
+- Save success confirms what changed.
+- Undo/cancel is available when mistakes are likely.
+- Menus and popovers align to their trigger and stay inside the viewport.
+- Drag, reorder, or direct manipulation has clear before/after feedback.
+- Animations explain direction or cause, especially for drawers, sheets, and list changes.
+
+## Review Output Format
+
+When asked to review UI/UX, lead with concrete findings:
+
+- **Severity:** blocker, high, medium, low.
+- **Location:** page/component/viewport/state.
+- **Issue:** what is broken or weak.
+- **Impact:** why users will struggle or why the design feels less polished.
+- **Fix:** specific change to make.
+
+Avoid vague feedback like "make it cleaner" unless paired with exact spacing, hierarchy, grouping, or component changes.

@@ -1,123 +1,94 @@
 ---
 name: ui-ux-assistant
-description: Assist Codex with high-polish UI/UX design, frontend layout planning, visual refinement, responsive spacing, color balance, user flow, interaction quality, and design reviews. Use when creating or improving web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken responsive UI, awkward flows, poor visual hierarchy, inconsistent spacing, color or typography issues, and when the user asks for impressive, premium, beautiful, modern, wow-factor, pixel-perfect, polished, or conversion-focused interface work.
+description: Assist Codex with high-polish UI/UX design, frontend layout planning, visual refinement, responsive spacing, color balance, user flow, interaction quality, screenshot or Playwright-assisted browser review, and design reviews. Use when creating or improving web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken responsive UI, awkward flows, poor visual hierarchy, inconsistent spacing, color or typography issues, MCP/tool-assisted UI inspection, and when the user asks for impressive, premium, beautiful, modern, wow-factor, pixel-perfect, polished, or conversion-focused interface work.
 ---
 
 # UI UX Assistant
 
 ## Mission
 
-Help Codex produce interfaces that feel intentional, premium, usable, and complete. Treat design as a product-quality concern: visual hierarchy, spacing, flow, responsive behavior, accessibility, motion, copy, and implementation details must work together.
+Help Codex produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes.
 
-## Operating Rules
+Treat design as product quality: hierarchy, spacing, color, typography, flow, accessibility, motion, and implementation details must work together. Create wow through clarity, product specificity, strong composition, useful motion, meaningful imagery/data, and interaction feedback, not generic decoration.
 
-1. Start from the product context: audience, primary task, screen density, brand tone, data complexity, and device constraints.
-2. Inspect the existing app before changing UI. Preserve established design systems, component libraries, routes, state patterns, translations, and tokens unless the user explicitly wants a redesign.
-3. Design the actual usable experience first. Avoid marketing-style filler when the request is for an app, tool, dashboard, or workflow.
-4. Aim for one clear focal point per screen. Secondary actions, metadata, and controls must support the primary task without visual noise.
-5. Use spacing, alignment, type scale, color, contrast, and state design deliberately. Do not rely on decoration to create polish.
-6. Build responsive layouts from the start. Check mobile, tablet, and desktop behavior for text wrapping, tap targets, overflow, sticky/fixed elements, modals, and dense data.
-7. Treat interaction states as required: hover, focus, active, disabled, loading, empty, error, success, offline, long content, and permission-limited states.
-8. Verify the result in a browser when feasible. Use screenshots or DOM inspection to catch broken layout, overlap, unreadable text, missing assets, and non-working controls.
+## Efficient Use
+
+Keep the main workflow lightweight. Load only the references needed for the current task:
+
+- Layout, spacing, responsiveness, broken visual structure: `references/layout-review.md`
+- Color, typography, hierarchy, premium feel, wow-factor: `references/visual-polish.md`
+- User flow, states, accessibility, interaction bugs: `references/interaction-qa.md`
+- Components, forms, tables, tokens, design-system craft: `references/component-craft.md`
+- Browser/MCP/Playwright/screenshot review: `references/tool-assisted-review.md`
+- Pattern selection and inspiration categories: `references/pattern-library.md`
+
+Default to one or two references. Load more only when the task spans multiple design concerns.
+
+## Core Rules
+
+1. Start from the product context: audience, primary task, density, brand tone, data complexity, and device constraints.
+2. Inspect the existing app before changing UI. Preserve design systems, components, tokens, routes, state patterns, translations, and accessibility conventions unless a redesign is requested.
+3. Design the usable experience first. Avoid marketing filler when the request is for an app, tool, dashboard, or workflow.
+4. Establish one clear focal point per screen. Secondary actions, metadata, and controls must support the primary task.
+5. Use spacing, alignment, type, color, contrast, and state design deliberately. Remove elements that do not clarify hierarchy, improve usability, or reinforce product meaning.
+6. Build responsive behavior from the start. Check narrow and wide viewports for wrapping, overflow, tap targets, sticky elements, modals, tables, and dense data.
+7. Treat interaction states as required: hover, focus, active, disabled, loading, empty, error, success, permission-limited, offline, and long-content states.
+8. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
 
 ## Workflow
 
-### 1. Frame the Experience
+### 1. Frame
 
-Define, briefly and concretely:
+Define:
 
-- Who uses this screen and what they are trying to finish.
-- The screen's primary action and success moment.
-- The hierarchy of information: must-see, useful, optional, advanced.
-- The interaction path from entry to completion.
+- Who uses this screen.
+- What they are trying to finish.
+- The primary action and success moment.
+- Must-see, useful, optional, and advanced information.
+- The path from entry to completion.
 
-For redesigns and reviews, identify friction before proposing visuals: confusing order, hidden action, unclear status, inconsistent patterns, too many choices, weak feedback, or broken responsiveness.
+For reviews, identify friction before proposing visuals: confusing order, hidden action, unclear status, inconsistent patterns, too many choices, weak feedback, or broken responsiveness.
 
-### 2. Choose the Design Direction
+### 2. Choose Direction
 
-Use the existing product language if one exists. If starting fresh, choose a direction that matches the domain:
+Match the domain:
 
-- SaaS/admin/operations: dense, calm, precise, fast to scan, restrained color, strong tables/forms, clear status.
-- Consumer/productivity: warm but efficient, friendly empty states, clear progressive disclosure.
-- Creative/portfolio/brand: expressive imagery, sharper typography, memorable first viewport, fewer but stronger elements.
-- Games/immersive tools: visual assets, motion, direct manipulation, game-state feedback, low-friction controls.
-- Mobile-first flows: thumb-friendly actions, obvious back/close paths, short labels, persistent progress/context where useful.
+- SaaS/admin/operations: dense, calm, precise, scannable, restrained.
+- Consumer/productivity: approachable, efficient, progressive.
+- Creative/portfolio/brand: expressive, image-led, memorable.
+- Games/immersive tools: visual assets, motion, state feedback, low-friction controls.
+- Mobile-first flows: thumb-friendly, compact labels, obvious navigation, preserved context.
 
-Do not default to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
+Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
 
-### 3. Compose the Layout
-
-Apply these defaults unless the host design system says otherwise:
-
-- Use a strong grid with predictable gutters and consistent section rhythm.
-- Keep related controls close together and unrelated regions visibly separated.
-- Prefer full-width bands or unframed layouts for page sections; reserve cards for repeated items, contained tools, and modals.
-- Avoid card-in-card layouts.
-- Use 8px spacing increments where possible; choose tighter spacing for dense tools and more generous spacing for editorial/brand screens.
-- Keep text line lengths readable: roughly 45-75 characters for prose, shorter for panels and cards.
-- Make primary actions visually obvious and consistently placed.
-- Ensure all touch targets are at least 44x44px on mobile unless the surrounding system has a stricter standard.
-
-Read `references/layout-review.md` for review checklists and responsive QA.
-
-### 4. Balance Color, Type, and Visual Detail
-
-Use color to communicate hierarchy and state before decoration:
-
-- Establish neutral surfaces first, then add accent color for actions, selection, focus, status, or brand.
-- Limit accent colors; avoid every panel competing for attention.
-- Check light/dark contrast and disabled-state legibility.
-- Use typography scale intentionally: large type only where the content deserves it.
-- Keep letter spacing normal unless the design system specifically uses it.
-- Use icons for quick recognition, but pair unfamiliar icons with labels or tooltips.
-- Prefer real product images, generated bitmap visuals, or relevant screenshots when a page depends on visual impact.
-
-Read `references/visual-polish.md` for practical color, spacing, typography, and wow-factor guidance.
-
-### 5. Design User Flow and States
-
-A polished interface is not only a pretty static screen. Include the states users will hit:
-
-- First run / empty data
-- Loading / skeleton / optimistic update
-- Validation and inline errors
-- Permission or plan restrictions
-- Partial data and long content
-- Confirmation for destructive actions
-- Success feedback and next best action
-- Offline, retry, and failed sync where relevant
-
-For forms and workflows, reduce cognitive load: group fields by intent, reveal advanced fields only when useful, preserve user input on errors, and provide clear recovery paths.
-
-Read `references/interaction-qa.md` for broken interaction checks.
-
-### 6. Implement With Engineering Discipline
-
-When editing code:
+### 3. Compose and Implement
 
 - Use the repo's component library, theme tokens, layout primitives, and icons.
-- Avoid one-off CSS unless the pattern is truly local.
-- Keep design constants named or tokenized when reused.
-- Preserve accessibility: semantic controls, labels, focus order, keyboard operation, ARIA only when needed.
-- Avoid layout shift by giving fixed-format elements stable dimensions, aspect ratios, or min/max constraints.
-- Use localized strings when the project requires i18n.
-- Update help/docs when the user-facing flow changes and the repo requires it.
+- Prefer strong grids, consistent gutters, and predictable section rhythm.
+- Keep related controls close and unrelated regions visibly separated.
+- Reserve cards for repeated items, contained tools, and modals; avoid card-in-card layouts.
+- Use stable dimensions, aspect ratios, or min/max constraints for fixed-format UI.
+- Preserve semantic controls, labels, keyboard flow, focus states, and contrast.
+- Localize strings and update user-facing help/docs when the repo requires it.
 
-### 7. Review Before Finalizing
+### 4. Verify
 
-Before final response, perform a design QA pass:
+Before finalizing visible UI work:
 
-- Desktop and mobile layout do not overlap, clip, or wrap badly.
-- Primary action is obvious in the first few seconds.
-- Colors have enough contrast and are not one-note.
-- Spacing is consistent and content feels aligned.
-- Empty, loading, disabled, and error states are handled.
-- Interactive controls work and have feedback.
-- The design fits the product domain instead of looking like a generic template.
+- Check at least one mobile and one desktop viewport when tools are available.
+- Confirm the primary action is obvious and works.
+- Check for overlap, clipping, wrapping, unintended horizontal scroll, and hidden controls.
+- Review empty, loading, disabled, and error states.
+- Check console/runtime issues when browser tools are available.
+- Report what was verified and any limits.
 
-## Reference Selection
+## Quality Bar
 
-- For layout critiques, responsiveness, margins, padding, grids, and broken visual structure, read `references/layout-review.md`.
-- For color balance, typography, visual hierarchy, premium feel, and wow-factor patterns, read `references/visual-polish.md`.
-- For user flows, state coverage, broken interactions, accessibility, and QA, read `references/interaction-qa.md`.
-- For inspiration categories and how to adapt references without copying them, read `references/pattern-library.md`.
+A strong result should be:
+
+- **Purposeful:** the screen's job and primary action are clear.
+- **Composed:** alignment, rhythm, whitespace, and density feel intentional.
+- **Coherent:** colors, typography, icons, borders, radius, shadows, and motion belong to one system.
+- **Resilient:** realistic data, long text, empty states, errors, loading, permissions, and mobile layouts do not break it.
+- **Usable:** users can start, complete, recover, and continue without guessing.
+- **Distinctive:** it fits the product instead of looking like a generic template.

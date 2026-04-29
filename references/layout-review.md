@@ -80,3 +80,25 @@ Look for:
 - Use steppers or progress indicators for multi-step flows where order matters.
 - Use split buttons or menus for rare secondary actions.
 - Use sticky local action bars for long forms where save/cancel would otherwise be lost.
+
+## Layout Archetypes
+
+Use these proven structures before inventing a new composition:
+
+- **Master/detail:** list or table on one side, selected object on the other. Good for admin workflows, inboxes, race management, CRM, inventory, and review queues.
+- **Hub and drill-down:** overview page with strong cards/rows that navigate to detail pages. Good when detail screens are complex.
+- **Workbench:** toolbar plus dominant canvas/table/editor area plus optional inspector. Good for tools, scoring, builders, maps, and editors.
+- **Wizard:** ordered steps with clear progress and guardrails. Good when users must complete setup in a required sequence.
+- **Command center:** compact summary, alerts, key metrics, and action queues. Good for dashboards where users monitor and intervene.
+- **Editorial flow:** strong visual lead, paced content sections, and deliberate reveal. Good for brand/product pages and portfolios.
+
+## Density Calibration
+
+Match spacing and component size to usage frequency:
+
+- Daily power-user screens should be compact, scannable, and keyboard-friendly.
+- Occasional setup screens can use more guidance, larger targets, and clearer grouping.
+- Public marketing pages can use larger type and image-led rhythm, but must still reveal the actual offer quickly.
+- Data-heavy screens should optimize comparison and exception finding over decorative polish.
+
+If the interface feels both busy and sparse, the issue is usually weak grouping: reduce borders, align starts, tighten related items, and increase separation only between major regions.
