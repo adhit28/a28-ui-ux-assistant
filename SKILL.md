@@ -21,8 +21,12 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - Components, forms, tables, tokens, design-system craft: `references/component-craft.md`
 - Browser/MCP/Playwright/screenshot review: `references/tool-assisted-review.md`
 - Pattern selection and inspiration categories: `references/pattern-library.md`
+- Scoring, critic mode, and go/no-go quality judgment: `references/design-rubric.md`
+- Before/after critique examples: `references/before-after-examples.md`
+- Practical implementation recipes: `references/implementation-recipes.md`
+- Domain playbooks: `references/saas-dashboard-playbook.md`, `references/forms-playbook.md`, `references/landing-page-playbook.md`, `references/mobile-ui-playbook.md`, `references/data-table-playbook.md`, `references/ai-interface-playbook.md`
 
-Default to one or two references. Load more only when the task spans multiple design concerns.
+Default to one or two references. Load more only when the task spans multiple design concerns. For audits, load `design-rubric.md` plus the most relevant domain/playbook reference.
 
 ## Core Rules
 
@@ -34,6 +38,7 @@ Default to one or two references. Load more only when the task spans multiple de
 6. Build responsive behavior from the start. Check narrow and wide viewports for wrapping, overflow, tap targets, sticky elements, modals, tables, and dense data.
 7. Treat interaction states as required: hover, focus, active, disabled, loading, empty, error, success, permission-limited, offline, and long-content states.
 8. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
+9. When asked to audit, critique, make premium, or match top-tier design quality, use critic mode from `references/design-rubric.md`: be specific, strict, and solution-oriented.
 
 ## Workflow
 

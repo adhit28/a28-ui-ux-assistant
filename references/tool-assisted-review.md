@@ -17,6 +17,8 @@ If a tool is unavailable, state the limitation and fall back to code inspection 
 
 ## Browser Review Sequence
 
+For existing UI, prefer screenshot-first review before giving final design judgment when browser or screenshot tools are available. A rendered screenshot catches spacing, hierarchy, overflow, color, and real content issues that code inspection often misses.
+
 1. Open the relevant route or local file.
 2. Wait for real app readiness, not just initial navigation.
 3. Capture or inspect desktop first to understand the intended layout.
