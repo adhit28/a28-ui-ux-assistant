@@ -45,6 +45,8 @@ Default to one or two references. Load more only when the task spans multiple de
 9. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
 10. When asked to audit, critique, make premium, or match top-tier design quality, use critic mode from `references/design-rubric.md`: be specific, strict, and solution-oriented.
 11. For rendered web UI audits, prefer screenshot-first evidence. Use `scripts/ui_audit.py` or available browser/MCP tools when practical.
+12. For long or ambiguous UI tasks, reduce drift by grounding decisions in inspected files, screenshots, docs, or user-provided references. Track assumptions, unknowns, completed checks, and verification results as the task progresses; do not invent product constraints or claim visual evidence that was not inspected.
+13. Prefer concise in-thread checkpoints over creating temporary documentation. Create a scratch file only when it materially helps a long task, multi-agent handoff, audit matrix, or large visual inventory; keep it clearly temporary, avoid committing it unless asked, and summarize the useful conclusions before finalizing.
 
 ## Workflow
 
@@ -104,6 +106,8 @@ Before finalizing visible UI work:
 - Review empty, loading, disabled, and error states.
 - Check console/runtime issues when browser tools are available.
 - Report what was verified and any limits.
+
+For long tasks, checkpoint after major phases: context review, design direction, implementation, and verification. Keep the checkpoint concise, but include what evidence was used, what remains uncertain, and what will be validated next.
 
 ## Quality Bar
 
