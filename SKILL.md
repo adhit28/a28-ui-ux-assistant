@@ -1,6 +1,6 @@
 ---
 name: ui-ux-assistant
-description: Assist Codex with high-polish UI/UX design, frontend layout planning, visual refinement, responsive spacing, color balance, user flow, interaction quality, creative direction, screenshot or Playwright-assisted browser review, and design reviews. Use when creating or improving web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken responsive UI, awkward flows, poor visual hierarchy, inconsistent spacing, color or typography issues, MCP/tool-assisted UI inspection, and when the user asks for impressive, premium, beautiful, modern, wow-factor, cinematic, playful, calm, bold, trustworthy, distinctive, pixel-perfect, polished, conversion-focused, or otherwise vague/abstract interface direction.
+description: Assist Codex with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, modern/wow/pixel-perfect polish, and abstract creative direction.
 ---
 
 # UI UX Assistant
@@ -34,7 +34,7 @@ Default to one or two references. Load more only when the task spans multiple de
 
 ## Core Rules
 
-1. Start from the product context: audience, primary task, density, brand tone, data complexity, and device constraints.
+1. Start from the product context: audience, primary task, user behavior, density, brand tone, data complexity, and device constraints.
 2. Inspect the existing app before changing UI. Preserve design systems, components, tokens, routes, state patterns, translations, and accessibility conventions unless a redesign is requested.
 3. Design the usable experience first. Avoid marketing filler when the request is for an app, tool, dashboard, or workflow.
 4. When direction is vague or abstract, infer a concrete design strategy from context, state only high-impact assumptions briefly, and proceed unless the ambiguity creates real product risk.
@@ -45,8 +45,9 @@ Default to one or two references. Load more only when the task spans multiple de
 9. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
 10. When asked to audit, critique, make premium, or match top-tier design quality, use critic mode from `references/design-rubric.md`: be specific, strict, and solution-oriented.
 11. For rendered web UI audits, prefer screenshot-first evidence. Use `scripts/ui_audit.py` or available browser/MCP tools when practical.
-12. For long or ambiguous UI tasks, reduce drift by grounding decisions in inspected files, screenshots, docs, or user-provided references. Track assumptions, unknowns, completed checks, and verification results as the task progresses; do not invent product constraints or claim visual evidence that was not inspected.
-13. Prefer concise in-thread checkpoints over creating temporary documentation. Create a scratch file only when it materially helps a long task, multi-agent handoff, audit matrix, or large visual inventory; keep it clearly temporary, avoid committing it unless asked, and summarize the useful conclusions before finalizing.
+12. For long or ambiguous UI tasks, ground decisions in inspected files, screenshots, docs, or user references. Track assumptions, unknowns, checkpoints, and verification; do not invent constraints or visual evidence.
+13. Prefer in-thread checkpoints. Use scratch files only for long tasks, handoffs, audit matrices, or large visual inventories; keep them temporary, avoid committing unless asked, and summarize conclusions.
+14. Use observed or stated user behavior to guide UX decisions. Infer behavior from product context, workflows, roles, data density, repeated actions, and failure states; if behavior is not observable, state assumptions briefly. Let this shape hierarchy, density, defaults, shortcuts, confirmations, progressive disclosure, empty/error states, and recovery paths.
 
 ## Workflow
 
@@ -56,6 +57,7 @@ Define:
 
 - Who uses this screen.
 - What they are trying to finish.
+- How often they do it, what they repeat, and where mistakes or recovery are likely.
 - The primary action and success moment.
 - Must-see, useful, optional, and advanced information.
 - The path from entry to completion.
@@ -107,7 +109,7 @@ Before finalizing visible UI work:
 - Check console/runtime issues when browser tools are available.
 - Report what was verified and any limits.
 
-For long tasks, checkpoint after major phases: context review, design direction, implementation, and verification. Keep the checkpoint concise, but include what evidence was used, what remains uncertain, and what will be validated next.
+For long tasks, checkpoint after context review, design direction, implementation, and verification: evidence used, uncertainty, and next validation.
 
 ## Quality Bar
 
