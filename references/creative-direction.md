@@ -1,0 +1,60 @@
+# Creative Direction
+
+Use this reference when a user gives abstract, mood-based, or taste-based direction. Convert the vibe into product-specific UI decisions and move forward.
+
+## Default Behavior
+
+- Infer boldly for low-risk visual direction. State assumptions briefly only when they change the design.
+- Offer 2-3 distinct concepts for full redesigns, brand-defining pages, or prompts asking for options.
+- Ask a clarifying question only when the audience, product purpose, or brand constraints are unknowable and materially affect the result.
+- Treat mood as a constraint on usability, not permission to add decoration.
+
+## Translation Framework
+
+For vague direction, decide:
+
+1. Emotional intent: what the user should feel.
+2. Product goal: what the mood should help users understand, trust, compare, or complete.
+3. Visual strategy: composition, density, type, color, contrast, depth, imagery, and focal point.
+4. Interaction strategy: hover/focus feedback, motion, state transitions, progressive disclosure, and empty/error tone.
+5. Guardrails: what would make the design generic, distracting, inaccessible, or off-brand.
+
+## Vibe Translations
+
+- Premium: disciplined spacing, restrained palette, strong typography, precise copy, high-quality imagery/data, fewer but better accents.
+- Cinematic: immersive composition, strong focal framing, dramatic scale contrast, rich imagery or live product visuals, smooth transitions, minimal chrome.
+- Calm: lower visual noise, predictable layout, soft but legible contrast, clear grouping, gentle status language, stable motion.
+- Trustworthy: explicit status, provenance, constraints, confirmations, readable data, conservative color use, clear recovery paths.
+- Bold: confident scale, decisive contrast, simpler hierarchy, fewer competing elements, one strong accent or visual move.
+- Playful: friendly microcopy, expressive feedback, rounded or animated details in small doses, bright accents tied to interaction.
+- Futuristic: crisp geometry, high information clarity, subtle glow or depth only where meaningful, precise motion, avoid sci-fi clutter.
+- Editorial: strong type hierarchy, image-led or story-led pacing, generous whitespace, composed asymmetry, purposeful section rhythm.
+- Tactile: material contrast, believable elevation, pressed states, subtle texture only when supported by the product.
+- Minimal: remove secondary noise, preserve affordances, sharpen hierarchy, rely on spacing and type before color.
+- Weird: introduce one unexpected product-relevant detail, asymmetry, copy voice, or interaction pattern while keeping the core task obvious.
+- Alive: show system state, real data, optimistic feedback, hover/pressed responses, lightweight motion, and visible progress.
+
+## Implementation Moves
+
+- Composition: choose one dominant region, then make supporting controls quieter and closer to their object.
+- Typography: use scale, weight, and line length to express mood before adding more colors.
+- Palette: pick color temperature and accent behavior; avoid turning the whole UI into one hue family.
+- Imagery: prefer product, place, object, workflow, data, or generated bitmap imagery that reveals the subject.
+- Motion: use short transitions that explain cause, direction, or completion; avoid ambient motion that competes with work.
+- Copy: make labels and states match the desired tone without becoming vague or cute at the expense of clarity.
+- States: apply the same mood to empty, loading, disabled, error, success, and permission-limited states.
+
+## Avoid
+
+- Literal mood-board copying without adapting to the product task.
+- Decorative blobs, generic gradients, and random animations as substitutes for direction.
+- Making "premium" mean low contrast, huge whitespace, or hidden controls.
+- Making "playful" mean childish when the domain requires trust.
+- Asking for clarification when a reasonable design interpretation can be made from context.
+
+## Example Translations
+
+- "Make this dashboard feel more premium but not flashy." Use tighter grid alignment, calmer surfaces, sharper data typography, one restrained accent for the decision path, and richer empty/error copy. Avoid gradients and oversized marketing-style cards.
+- "Give this landing page a cinematic, high-trust feel." Lead with an inspectable product/place/result image, strong focal framing, concise credibility signals, and smooth section transitions. Keep claims specific and visible.
+- "This form feels dead; make it more alive." Add responsive field feedback, progress/state indicators, contextual helper text, better success/error recovery, and subtle focus/submit motion. Do not add decoration around the form.
+- "Make it playful but still credible for finance users." Keep data precise and hierarchy conservative, then add warmth through copy, small accent moments, friendly empty states, and soft interaction feedback.

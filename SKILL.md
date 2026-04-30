@@ -1,6 +1,6 @@
 ---
 name: ui-ux-assistant
-description: Assist Codex with high-polish UI/UX design, frontend layout planning, visual refinement, responsive spacing, color balance, user flow, interaction quality, screenshot or Playwright-assisted browser review, and design reviews. Use when creating or improving web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken responsive UI, awkward flows, poor visual hierarchy, inconsistent spacing, color or typography issues, MCP/tool-assisted UI inspection, and when the user asks for impressive, premium, beautiful, modern, wow-factor, pixel-perfect, polished, or conversion-focused interface work.
+description: Assist Codex with high-polish UI/UX design, frontend layout planning, visual refinement, responsive spacing, color balance, user flow, interaction quality, creative direction, screenshot or Playwright-assisted browser review, and design reviews. Use when creating or improving web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken responsive UI, awkward flows, poor visual hierarchy, inconsistent spacing, color or typography issues, MCP/tool-assisted UI inspection, and when the user asks for impressive, premium, beautiful, modern, wow-factor, cinematic, playful, calm, bold, trustworthy, distinctive, pixel-perfect, polished, conversion-focused, or otherwise vague/abstract interface direction.
 ---
 
 # UI UX Assistant
@@ -19,6 +19,7 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - Color, typography, hierarchy, premium feel, wow-factor: `references/visual-polish.md`
 - User flow, states, accessibility, interaction bugs: `references/interaction-qa.md`
 - Components, forms, tables, tokens, design-system craft: `references/component-craft.md`
+- Vague or abstract design direction, mood, brand feel, creative interpretation: `references/creative-direction.md`
 - Browser/MCP/Playwright/screenshot review: `references/tool-assisted-review.md`
 - Pattern selection and inspiration categories: `references/pattern-library.md`
 - Scoring, critic mode, and go/no-go quality judgment: `references/design-rubric.md`
@@ -36,13 +37,14 @@ Default to one or two references. Load more only when the task spans multiple de
 1. Start from the product context: audience, primary task, density, brand tone, data complexity, and device constraints.
 2. Inspect the existing app before changing UI. Preserve design systems, components, tokens, routes, state patterns, translations, and accessibility conventions unless a redesign is requested.
 3. Design the usable experience first. Avoid marketing filler when the request is for an app, tool, dashboard, or workflow.
-4. Establish one clear focal point per screen. Secondary actions, metadata, and controls must support the primary task.
-5. Use spacing, alignment, type, color, contrast, and state design deliberately. Remove elements that do not clarify hierarchy, improve usability, or reinforce product meaning.
-6. Build responsive behavior from the start. Check narrow and wide viewports for wrapping, overflow, tap targets, sticky elements, modals, tables, and dense data.
-7. Treat interaction states as required: hover, focus, active, disabled, loading, empty, error, success, permission-limited, offline, and long-content states.
-8. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
-9. When asked to audit, critique, make premium, or match top-tier design quality, use critic mode from `references/design-rubric.md`: be specific, strict, and solution-oriented.
-10. For rendered web UI audits, prefer screenshot-first evidence. Use `scripts/ui_audit.py` or available browser/MCP tools when practical.
+4. When direction is vague or abstract, infer a concrete design strategy from context, state only high-impact assumptions briefly, and proceed unless the ambiguity creates real product risk.
+5. Establish one clear focal point per screen. Secondary actions, metadata, and controls must support the primary task.
+6. Use spacing, alignment, type, color, contrast, and state design deliberately. Remove elements that do not clarify hierarchy, improve usability, or reinforce product meaning.
+7. Build responsive behavior from the start. Check narrow and wide viewports for wrapping, overflow, tap targets, sticky elements, modals, tables, and dense data.
+8. Treat interaction states as required: hover, focus, active, disabled, loading, empty, error, success, permission-limited, offline, and long-content states.
+9. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
+10. When asked to audit, critique, make premium, or match top-tier design quality, use critic mode from `references/design-rubric.md`: be specific, strict, and solution-oriented.
+11. For rendered web UI audits, prefer screenshot-first evidence. Use `scripts/ui_audit.py` or available browser/MCP tools when practical.
 
 ## Workflow
 
@@ -58,7 +60,19 @@ Define:
 
 For reviews, identify friction before proposing visuals: confusing order, hidden action, unclear status, inconsistent patterns, too many choices, weak feedback, or broken responsiveness.
 
-### 2. Choose Direction
+### 2. Interpret Direction
+
+If the user gives vibe-based guidance like "more premium", "cinematic", "alive", "calm", "weird", or "less boring", translate it into:
+
+- Emotional intent: what the interface should make the user feel.
+- Product goal: what the mood must help users notice, trust, or complete.
+- Visual strategy: composition, density, typography, palette, imagery, and focal point.
+- Interaction strategy: feedback, motion, progressive disclosure, and state emphasis.
+- Constraints: what to avoid so the result does not become generic decoration.
+
+Infer and act for low-risk visual direction. Offer 2-3 concepts for full redesigns or brand-defining work. Ask a clarifying question only when audience, product purpose, or hard brand constraints are unknowable and materially affect the outcome.
+
+### 3. Choose Direction
 
 Match the domain:
 
@@ -70,7 +84,7 @@ Match the domain:
 
 Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
 
-### 3. Compose and Implement
+### 4. Compose and Implement
 
 - Use the repo's component library, theme tokens, layout primitives, and icons.
 - Prefer strong grids, consistent gutters, and predictable section rhythm.
@@ -80,7 +94,7 @@ Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, ne
 - Preserve semantic controls, labels, keyboard flow, focus states, and contrast.
 - Localize strings and update user-facing help/docs when the repo requires it.
 
-### 4. Verify
+### 5. Verify
 
 Before finalizing visible UI work:
 
