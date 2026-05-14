@@ -5,7 +5,7 @@ description: Assist Codex with premium UI/UX design, frontend layout planning, v
 
 # UI UX Assistant
 
-Created by Adhit as part of the `a28` custom skill set.
+Created by adhit28 as part of the `a28` custom skill set.
 
 ## Mission
 
