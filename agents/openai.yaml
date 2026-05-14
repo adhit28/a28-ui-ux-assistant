@@ -1,4 +1,4 @@
 interface:
-  display_name: "UI UX Assistant"
+  display_name: "A28 UI UX Assistant"
   short_description: "Polish UI and interpret creative direction"
-  default_prompt: "Use $ui-ux-assistant to design or review a polished, impressive interface from clear or abstract direction."
+  default_prompt: "Use $a28-ui-ux-assistant to design or review a polished, impressive interface from clear or abstract direction."

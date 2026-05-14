@@ -1,6 +1,6 @@
-# UI UX Assistant
+# A28 UI UX Assistant
 
-A Codex skill for premium UI/UX design assistance, layout critique, visual polish, responsive design, interaction QA, and product-quality frontend reviews.
+A Codex skill created by Adhit for premium UI/UX design assistance, layout critique, visual polish, responsive design, interaction QA, and product-quality frontend reviews.
 
 ## What It Helps With
 
@@ -17,15 +17,15 @@ A Codex skill for premium UI/UX design assistance, layout critique, visual polis
 Invoke the skill from Codex:
 
 ```text
-$ui-ux-assistant review this dashboard and make it feel premium
+$a28-ui-ux-assistant review this dashboard and make it feel premium
 ```
 
 Example requests:
 
 ```text
-$ui-ux-assistant audit this layout for broken spacing and mobile issues
-$ui-ux-assistant redesign this form flow so it feels polished and easier to complete
-$ui-ux-assistant use screenshots or Playwright if available and review the UI strictly
+$a28-ui-ux-assistant audit this layout for broken spacing and mobile issues
+$a28-ui-ux-assistant redesign this form flow so it feels polished and easier to complete
+$a28-ui-ux-assistant use screenshots or Playwright if available and review the UI strictly
 ```
 
 ## Optional UI Audit Script

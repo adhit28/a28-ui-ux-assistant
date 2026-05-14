@@ -1,9 +1,11 @@
 ---
-name: ui-ux-assistant
+name: a28-ui-ux-assistant
 description: Assist Codex with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, modern/wow/pixel-perfect polish, and abstract creative direction.
 ---
 
 # UI UX Assistant
+
+Created by Adhit as part of the `a28` custom skill set.
 
 ## Mission
 
