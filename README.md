@@ -1,6 +1,6 @@
 # A28 UI UX Assistant
 
-A Codex skill created by Adhit for premium UI/UX design assistance, layout critique, visual polish, responsive design, interaction QA, and product-quality frontend reviews.
+A Codex skill created by adhit28 for premium UI/UX design assistance, layout critique, visual polish, responsive design, interaction QA, and product-quality frontend reviews.
 
 ## What It Helps With
 
@@ -37,6 +37,13 @@ python3 scripts/ui_audit.py http://localhost:5173/dashboard
 ```
 
 It can capture viewport screenshots and report console errors, horizontal overflow, and small tap targets. Playwright must be installed in the active Python environment.
+
+Typical setup:
+
+```bash
+pip install playwright
+python -m playwright install chromium
+```
 
 ## Repository Topics
 
