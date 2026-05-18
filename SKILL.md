@@ -1,6 +1,6 @@
 ---
 name: a28-ui-ux-assistant
-description: Assist Codex with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, modern/wow/pixel-perfect polish, and abstract creative direction.
+description: Assist with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, modern/wow/pixel-perfect polish, and abstract creative direction.
 ---
 
 # UI UX Assistant
@@ -9,7 +9,7 @@ Part of the `a28` custom skill set, maintained by adhit28.
 
 ## Mission
 
-Help Codex produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes.
+Help the assistant produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes.
 
 Treat design as product quality: hierarchy, spacing, color, typography, flow, accessibility, motion, and implementation details must work together. Create wow through clarity, product specificity, strong composition, useful motion, meaningful imagery/data, and interaction feedback, not generic decoration.
 
@@ -22,7 +22,7 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - User flow, states, accessibility, interaction bugs: `references/interaction-qa.md`
 - Components, forms, tables, tokens, design-system craft: `references/component-craft.md`
 - Vague or abstract design direction, mood, brand feel, creative interpretation: `references/creative-direction.md`
-- Browser/MCP/Playwright/screenshot review: `references/tool-assisted-review.md`
+- Browser automation, MCP, Playwright, and screenshot review: `references/tool-assisted-review.md`
 - Pattern selection and inspiration categories: `references/pattern-library.md`
 - Scoring, critic mode, and go/no-go quality judgment: `references/design-rubric.md`
 - Before/after critique examples: `references/before-after-examples.md`
@@ -44,7 +44,7 @@ Default to one or two references. Load more only when the task spans multiple de
 6. Use spacing, alignment, type, color, contrast, and state design deliberately. Remove elements that do not clarify hierarchy, improve usability, or reinforce product meaning.
 7. Build responsive behavior from the start. Check narrow and wide viewports for wrapping, overflow, tap targets, sticky elements, modals, tables, and dense data.
 8. Treat interaction states as required: hover, focus, active, disabled, loading, empty, error, success, permission-limited, offline, and long-content states.
-9. Verify visually when feasible with available tools: MCP browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
+9. Verify visually when feasible with available tools: browser automation, MCP/browser tools, Playwright, screenshots, DOM inspection, console logs, accessibility snapshots, or OS screen capture.
 10. When asked to audit, critique, make premium, or match top-tier design quality, use critic mode from `references/design-rubric.md`: be specific, strict, and solution-oriented.
 11. For rendered web UI audits, prefer screenshot-first evidence. Use `scripts/ui_audit.py` or available browser/MCP tools when practical.
 12. For long or ambiguous UI tasks, ground decisions in inspected files, screenshots, docs, or user references. Track assumptions, unknowns, checkpoints, and verification; do not invent constraints or visual evidence.

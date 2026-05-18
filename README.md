@@ -1,6 +1,6 @@
 # A28 UI UX Assistant
 
-A Codex skill for premium UI/UX design assistance, layout critique, visual polish, responsive design, interaction QA, and product-quality frontend reviews. Maintained by adhit28.
+A portable AI-agent skill for premium UI/UX design assistance, layout critique, visual polish, responsive design, interaction QA, and product-quality frontend reviews, with Codex/OpenAI metadata included. Maintained by adhit28.
 
 ## What It Helps With
 
@@ -19,6 +19,8 @@ Invoke the skill from Codex:
 ```text
 $a28-ui-ux-assistant review this dashboard and make it feel premium
 ```
+
+For other LLM runtimes, use the same core `SKILL.md` workflow and check `adapters/` for runtime-specific notes.
 
 Example requests:
 
@@ -50,5 +52,5 @@ python -m playwright install chromium
 Suggested GitHub topics:
 
 ```text
-codex-skill ui-ux frontend design-review playwright screenshots accessibility
+ai-skill codex-skill claude-skill ui-ux frontend design-review playwright screenshots accessibility
 ```
