@@ -86,6 +86,14 @@ Responsive methods to consider:
 - **Show/hide:** reduce secondary metadata on small screens while keeping essential context.
 - **Re-architect:** split list/detail, filters/results, or canvas/inspector into different mobile steps when stacking would bury the task.
 
+Responsive implementation standards:
+
+- Prefer content-driven breakpoints over device-name breakpoints. Change layout when text, controls, tables, or media actually need a different structure.
+- Use container queries for reusable components when component width matters more than viewport width.
+- Use logical properties such as `inline-size`, `margin-inline`, and `padding-block` when the codebase supports internationalization or bidirectional layouts.
+- Avoid fixed viewport-height layouts that fail on mobile browser chrome. Use dynamic viewport units or safe-area-aware constraints when sticky bottom actions, full-height panels, or mobile sheets are present.
+- Keep touch targets at least 44px in the main mobile action path unless the existing platform standard defines a different minimum.
+
 ## Broken Layout Symptoms
 
 - Equal visual weight everywhere

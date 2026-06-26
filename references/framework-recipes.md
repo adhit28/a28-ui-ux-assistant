@@ -26,6 +26,7 @@ Use this reference when implementing UI improvements in a specific frontend stac
 - Use responsive prefixes intentionally; check mobile-first behavior.
 - Prefer design tokens in config for custom colors, shadows, radius, and spacing.
 - Avoid stacking many effects on a single element.
+- Use container-query utilities or local CSS when component-level responsiveness is clearer than viewport breakpoints.
 
 ## shadcn/ui
 
@@ -42,3 +43,4 @@ Use this reference when implementing UI improvements in a specific frontend stac
 - Use custom properties for repeated colors, spacing, radius, and shadows.
 - Add `min-width: 0` to flex/grid children that can overflow.
 - Avoid layout based on fixed pixel heights unless content is truly fixed-format.
+- Prefer logical properties for spacing and sizing when the layout may support RTL or localization.

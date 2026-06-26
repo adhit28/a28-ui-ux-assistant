@@ -9,6 +9,8 @@ Use this reference when converting design critique into frontend structure.
 - Set `min-width: 0` on flex/grid children that contain text or tables.
 - Use constrained content width for forms/detail pages; allow data tables/workbenches to use wider space.
 - Keep sticky bars from covering content with bottom padding or scroll margin.
+- Use content breakpoints and container queries where they reduce one-off viewport hacks.
+- Account for mobile browser chrome and safe areas when using full-height regions, sticky footers, drawers, or bottom navigation.
 
 ## Toolbar With Filters
 
@@ -65,3 +67,5 @@ Use this reference when converting design critique into frontend structure.
 - Prefer `gap` over scattered margins.
 - Prefer tokens/theme variables over hardcoded values.
 - Use `line-height`, `min-height`, and wrapping rules for labels/buttons/chips.
+- Prefer restructuring, shortening copy, or changing layout over shrinking text until it becomes hard to scan.
+- Check component behavior with the longest realistic label, largest likely number, and missing optional media.
