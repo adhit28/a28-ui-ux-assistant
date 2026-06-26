@@ -42,6 +42,7 @@ Before implementation, decide:
 
 - The screen archetype: workbench, master/detail, command center, hub, wizard, editorial, or mobile task flow.
 - Two plausible layout alternatives for complex screens, then choose the one that best supports task priority, content density, responsiveness, and implementation fit.
+- If creating multiple site/app categories, make their silhouettes visibly different. Do not reuse the same hero/media/cards/metrics formula across portfolio, SaaS, company, ecommerce, and brand pages.
 - The content hierarchy: primary object, primary action, secondary actions, live/status information, optional metadata.
 - The layout system: grid, gutters, max width, section rhythm, responsive breakpoints, and density.
 - The visual system: type scale, spacing scale, color roles, radius/shadow levels, icon style, and asset strategy.
@@ -134,6 +135,7 @@ Use this fast composition test before coding:
 - Would realistic data still look intentional, or does the design depend on perfect demo copy?
 - Would a different archetype make the task easier, such as master/detail instead of dashboard tiles, workbench instead of forms, or compact command center instead of a hero?
 - What is the one visual or interaction detail users would remember, and does it make the product clearer rather than noisier?
+- Does the layout look meaningfully different from adjacent categories? A personal portfolio, SaaS dashboard, and company profile should be distinguishable from silhouette alone.
 
 ### 4. Compose and Implement
 

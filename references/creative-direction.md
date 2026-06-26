@@ -39,11 +39,24 @@ Good taste usually means fewer visual moves, executed more precisely. A surprisi
 - **Consumer/productivity:** friendly efficiency, lighter guidance, clear progress, forgiving recovery, warm empty states, subtle delight after completion.
 - **Commerce/booking:** inspectable visuals, trust signals, comparison, price/availability clarity, persistent selections, low-friction checkout.
 - **AI/devtools:** source context, preview/diff, log/status visibility, reversible actions, keyboard-friendly density, precise mono/data typography.
-- **Creative/portfolio/brand:** stronger visual voice, artful pacing, high-quality imagery, expressive type, asymmetry, memorable first viewport.
+- **Personal portfolio:** visible point of view, selected work evidence, process artifacts, expressive type/pacing, memorable project index, clear availability.
+- **Company profile:** institutional credibility, capabilities, operating footprint, certifications, leadership, audited metrics, durable visual tone.
+- **Creative/brand:** stronger visual voice, artful pacing, high-quality imagery, expressive type, asymmetry, memorable first viewport.
 - **Games/immersive:** state-rich visuals, responsive feedback, readable controls, motion with cause, clear win/loss/progress states.
 - **Education/habit:** progress, encouragement, milestones, forgiving tone, approachable visuals, continuity across sessions.
 
 If unsure, choose the quieter interpretation for high-stakes or repeated-use apps, and the more expressive interpretation for brand, creative, entertainment, and low-risk consumer experiences.
+
+## Anti-Sameness Check
+
+When two outputs share the same broad site type family, identify what must differ before designing:
+
+- **Subject:** individual person, product, institution, marketplace, place, event, or tool.
+- **Proof:** case studies, UI preview, audited metrics, testimonials, certifications, inventory, outcomes, or live state.
+- **Silhouette:** editorial manifesto, workbench, proof stack, product demo, map, case wall, comparison grid, timeline, or immersive media.
+- **Voice:** personal, operational, institutional, persuasive, playful, technical, or cinematic.
+
+If the subject and proof differ but the silhouette is the same, redesign the structure. Do not rely on palette changes to create category distinction.
 
 ## Vibe Translations
 

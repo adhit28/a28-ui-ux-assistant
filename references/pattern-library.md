@@ -33,6 +33,62 @@ Choose patterns by what the app helps users do, not by what looks impressive in 
 
 If a pattern fights the app's real usage frequency, stakes, or content shape, choose a different pattern.
 
+## Silhouette Discipline
+
+Before designing a page, choose a silhouette: the large-scale shape of the first viewport and next section. Different app/site types need different silhouettes.
+
+- Do not default every website to `top nav + split hero + image card + metric row + three cards`.
+- If producing several site types for comparison, force silhouette diversity: one can be editorial, one workbench-like, one institutional/proof-led, one commerce grid, one immersive.
+- Judge silhouette before styling. If the wireframe already feels generic, color and imagery will not save it.
+- Make the first viewport reveal the category: a portfolio should feel like a person's body of work; a company profile should feel like an institution with proof; a SaaS page should feel like a product/workflow.
+
+## Portfolio vs Company Profile
+
+Personal portfolios and company profiles are not interchangeable brand pages.
+
+### Personal Portfolio
+
+Purpose: make one person's taste, judgment, process, and selected work memorable.
+
+Better silhouettes:
+
+- **Editorial manifesto:** oversized personal statement, small proof column, project index peeking below.
+- **Case-study wall:** asymmetric project thumbnails with one expanded featured case and visible role/outcome.
+- **Studio desk / lab notebook:** artifact preview, annotations, process fragments, timeline, and current availability.
+- **Interactive resume:** experience rail, selected work canvas, skill clusters, testimonials, and contact action.
+- **Personal narrative:** short chapters by year/theme, each tied to a project and visible artifact.
+
+Signature moments:
+
+- A distinctive project index, annotated artifact, personal operating principles, handpicked case-study evidence, or availability/status treatment.
+- Typography and pacing can be expressive. The person's point of view should be visible, not just their headshot.
+
+Avoid:
+
+- Corporate metric strips, generic facility imagery, anonymous office photos, and institutional trust language.
+- Making all projects identical cards unless the card grid itself has a strong editorial system.
+
+### Company Profile
+
+Purpose: make an organization credible, capable, and easy to evaluate.
+
+Better silhouettes:
+
+- **Institutional proof stack:** capability summary, certifications, operating footprint, client sectors, and audited metrics.
+- **Capability matrix:** services by industry, region, compliance, capacity, and delivery model.
+- **Operations map:** facilities, supply chain, service areas, process timeline, and escalation structure.
+- **Leadership and governance:** executive profile, principles, board/advisors, policies, and proof points.
+- **Investor/vendor profile:** company facts, financial/operational signals, risk controls, documents, and contact path.
+
+Signature moments:
+
+- A capability matrix, facility/service map, certification ledger, timeline, client-sector band, or audited performance snapshot.
+- Visual tone should feel accountable and durable. Expressiveness should come from proof, structure, and photography, not personal flair.
+
+Avoid:
+
+- Portfolio-style personal voice, dramatic individual hero treatment, vague brand poetry, and case-study layouts that obscure what the company actually does.
+
 ## Pattern Choices
 
 ### Dashboards
