@@ -50,11 +50,20 @@ Personal portfolios and company profiles are not interchangeable brand pages.
 
 Purpose: make one person's taste, judgment, process, and selected work memorable.
 
+Research-backed priorities:
+
+- Make the reader understand the person's specialty, strengths, process, and design style quickly.
+- Curate a few strong projects instead of showing everything. Prefer 3-5 case studies when enough work exists.
+- For each featured project, expose problem, role, constraints, process, solution rationale, outcome, tradeoffs, and learning.
+- Show real work artifacts where possible: sketches, whiteboards, prototype frames, research notes, annotated flows, rejected concepts, and final screens.
+- Keep the homepage scannable for recruiters and peers who will not read every word.
+- Make the person's future-fit visible: what kind of work they want more of, not only what they have done before.
+
 Better silhouettes:
 
-- **Editorial manifesto:** oversized personal statement, small proof column, project index peeking below.
-- **Case-study wall:** asymmetric project thumbnails with one expanded featured case and visible role/outcome.
-- **Studio desk / lab notebook:** artifact preview, annotations, process fragments, timeline, and current availability.
+- **Case-study dossier:** compact personal intro plus 3-5 project dossiers with role, constraint, artifacts, outcome, and learning.
+- **Process-first portfolio:** large annotated artifact or prototype flow, with project index and method notes around it.
+- **Editorial manifesto:** personal thesis, small proof column, and a selected-work index peeking into the first viewport.
 - **Interactive resume:** experience rail, selected work canvas, skill clusters, testimonials, and contact action.
 - **Personal narrative:** short chapters by year/theme, each tied to a project and visible artifact.
 
@@ -67,10 +76,21 @@ Avoid:
 
 - Corporate metric strips, generic facility imagery, anonymous office photos, and institutional trust language.
 - Making all projects identical cards unless the card grid itself has a strong editorial system.
+- Huge personal statements that hide work evidence below the fold.
+- Polished screenshots without role, constraints, process, or outcome.
 
 ### Company Profile
 
 Purpose: make an organization credible, capable, and easy to evaluate.
+
+Research-backed priorities:
+
+- Establish trust through professional design quality, clear organization, and unambiguous navigation labels.
+- Disclose evaluation information upfront: what the company does, who it serves, where it operates, contact path, constraints, pricing/engagement model when relevant, and documentation access.
+- Provide comprehensive, correct, current content that shows expertise and full range of services.
+- Use proof that can be evaluated: certifications, locations, leadership, clients/sectors, process, case evidence, operating metrics, policies, external links, press, reviews, or third-party validation.
+- Prefer real process/team/facility imagery over generic end-state or stock-like images.
+- Show who users will work with and how delivery happens, especially for high-trust services.
 
 Better silhouettes:
 
@@ -88,6 +108,9 @@ Signature moments:
 Avoid:
 
 - Portfolio-style personal voice, dramatic individual hero treatment, vague brand poetry, and case-study layouts that obscure what the company actually does.
+- Generic metrics without definitions or context.
+- Anonymous imagery that does not show people, process, facilities, product, or evidence.
+- Hiding practical evaluation details behind a contact form.
 
 ## Pattern Choices
 

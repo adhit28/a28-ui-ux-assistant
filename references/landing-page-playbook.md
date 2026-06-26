@@ -20,8 +20,8 @@ Use for product, brand, portfolio, venue, event, object-focused, and conversion 
 
 Do not use the same landing-page structure for every site type.
 
-- **Personal portfolio:** lead with the person's point of view and work evidence. Use expressive pacing, project artifacts, selected case studies, process fragments, and availability. The first viewport should make the person memorable, not just employable.
-- **Company profile:** lead with institutional credibility and evaluation criteria. Use audited facts, capability matrix, operating footprint, certifications, leadership, client sectors, and contact/document actions. The first viewport should make the organization easy to trust and categorize.
+- **Personal portfolio:** lead with the person's role, specialty, point of view, selected work evidence, and one inspectable proof artifact. Avoid oversized self-description unless case-study evidence is visible in or near the first viewport.
+- **Company profile:** lead with institutional credibility and practical evaluation criteria. The first viewport should answer what the company does, for whom, where or at what scale, why it is credible, and how to contact or evaluate it further.
 - **SaaS/product:** lead with the product workflow, user problem, and product proof. Use UI preview, task flow, outcome metrics, integration proof, and primary CTA. The first viewport should make the product's job obvious.
 - **Commerce/booking:** lead with product/place/offer inspection, price or availability, trust signals, and reversible selection.
 - **Event/venue:** lead with place, date, audience, atmosphere, logistics, and proof of experience.

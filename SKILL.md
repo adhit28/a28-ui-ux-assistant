@@ -24,6 +24,7 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - Vague or abstract design direction, mood, brand feel, creative interpretation: `references/creative-direction.md`
 - Browser automation, MCP, Playwright, and screenshot review: `references/tool-assisted-review.md`
 - Pattern selection and inspiration categories: `references/pattern-library.md`
+- Website type defaults, common page structures, and sitemap starting points: `references/website-structures.md`
 - Scoring, critic mode, and go/no-go quality judgment: `references/design-rubric.md`
 - Before/after critique examples: `references/before-after-examples.md`
 - Practical implementation recipes: `references/implementation-recipes.md`
