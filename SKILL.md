@@ -9,9 +9,9 @@ Part of the `a28` custom skill set, maintained by adhit28.
 
 ## Mission
 
-Help the assistant produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes. The output should compete with strong human-crafted frontend work: clear hierarchy, confident composition, high utility, and visual restraint.
+Help the assistant produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes. The output should compete with strong human-crafted frontend work: clear hierarchy, confident composition, high utility, visual restraint, and a product-specific sense of taste.
 
-Treat design as product quality: hierarchy, spacing, color, typography, flow, accessibility, motion, and implementation details must work together. Create premium feel through clarity, product specificity, strong composition, useful motion, meaningful imagery/data, and interaction feedback, not generic decoration.
+Treat design as product quality: hierarchy, spacing, color, typography, flow, accessibility, motion, and implementation details must work together. Create premium feel through clarity, product specificity, strong composition, useful motion, meaningful imagery/data, and interaction feedback, not generic decoration. When the product context allows it, include one tasteful signature moment that makes the interface feel notably better than expected.
 
 ## Efficient Use
 
@@ -45,6 +45,7 @@ Before implementation, decide:
 - The content hierarchy: primary object, primary action, secondary actions, live/status information, optional metadata.
 - The layout system: grid, gutters, max width, section rhythm, responsive breakpoints, and density.
 - The visual system: type scale, spacing scale, color roles, radius/shadow levels, icon style, and asset strategy.
+- The art direction: the emotional intent, signature visual moment, restraint rules, and what must remain quiet.
 - The failure states: empty, loading, error, long text, permissions, offline, and mobile overflow.
 
 After implementation, inspect the rendered UI when tools are available and revise at least once if hierarchy, spacing, alignment, responsiveness, or visual polish is weak. Do not call a UI complete based only on source edits when a browser check is practical.
@@ -66,6 +67,7 @@ After implementation, inspect the rendered UI when tools are available and revis
 13. Prefer in-thread checkpoints. Use scratch files only for long tasks, handoffs, audit matrices, or large visual inventories; keep them temporary, avoid committing unless asked, and summarize conclusions.
 14. Use observed or stated user behavior to guide UX decisions. Infer behavior from product context, workflows, roles, data density, repeated actions, and failure states; if behavior is not observable, state assumptions briefly. Let this shape hierarchy, density, defaults, shortcuts, confirmations, progressive disclosure, empty/error states, and recovery paths.
 15. Prefer a few strong, explainable decisions over many weak flourishes: one focal composition, one primary accent, one radius system, one shadow model, one icon style, and a compact type scale.
+16. Make delight earned. Add a memorable visual or interaction detail only when it clarifies the product, improves confidence, reveals state, rewards completion, or strengthens brand feel.
 
 ## Workflow
 
@@ -106,6 +108,16 @@ Match the domain:
 
 Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
 
+Choose one signature moment when it fits the product:
+
+- A striking first-viewport composition using real product, data, map, object, workflow, or generated bitmap imagery.
+- A domain-specific visual treatment, such as a race timeline, model output diff, booking path, portfolio canvas, financial risk band, or live operational status strip.
+- A refined microinteraction, such as a confident selected state, optimistic save feedback, smooth inspector reveal, useful hover preview, or completion transition.
+- A distinctive but restrained material system, such as crisp glass, editorial contrast, tactile controls, precise mono data typography, or warm consumer surfaces.
+- A memorable empty/loading/error state that feels native to the product and helps the user recover.
+
+Keep everything around the signature moment quieter so it can land. If every region is expressive, the design loses taste.
+
 Use this fast composition test before coding:
 
 - Can a new user tell what object or workflow the screen is about within 3 seconds?
@@ -114,6 +126,7 @@ Use this fast composition test before coding:
 - Is there a clear difference between page, section, component, and metadata hierarchy?
 - Would realistic data still look intentional, or does the design depend on perfect demo copy?
 - Would a different archetype make the task easier, such as master/detail instead of dashboard tiles, workbench instead of forms, or compact command center instead of a hero?
+- What is the one visual or interaction detail users would remember, and does it make the product clearer rather than noisier?
 
 ### 4. Compose and Implement
 

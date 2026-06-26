@@ -14,6 +14,18 @@ Premium feel comes from clarity plus craft, not decoration. Prioritize:
 - Microcopy that feels precise and helpful
 - Complete states and smooth transitions that never hide information
 
+## Artistic Taste
+
+Use art direction to make the interface feel considered and memorable.
+
+- Create one signature moment, not many competing moments.
+- Tie the memorable detail to product meaning: object preview, live state, data shape, user progress, domain material, or completion feedback.
+- Use contrast intentionally: quiet chrome around expressive content, calm surfaces around vivid data, precise type around rich imagery.
+- Make asymmetry feel composed by balancing visual weight, not by randomly offsetting sections.
+- Use texture, glass, gradients, blur, illustration, or motion only when they reinforce brand or comprehension.
+- Let negative space frame important content. Do not fill quiet areas just because they are empty.
+- Keep the final result inspectable: users should understand the product faster because of the art direction.
+
 ## Aesthetic Calibration
 
 Make the interface look designed, not merely styled.
@@ -95,6 +107,8 @@ Use these upgrades when a screen feels correct but ordinary:
 - Use one memorable product-specific visual detail, not many generic decorative effects.
 - Refine microcopy in empty/error/success states so it sounds like the product, not a template.
 - Make interaction feedback feel immediate: pressed states, optimistic updates, smooth but short transitions.
+- Replace a generic top region with a composed product signal: current object, live state, key visualization, primary artifact, or high-quality subject image.
+- Add a small moment of craft to the highest-value interaction: selection, save, publish, compare, inspect, generate, book, or complete.
 
 ## Anti-Generic Pass
 
@@ -105,6 +119,7 @@ Run this pass before finalizing any polished UI:
 - Replace vague icons with familiar library icons plus labels/tooltips where needed.
 - Reduce competing accents until the primary action and selected/current state are visually dominant.
 - Check whether the screen could belong to any product. If yes, add specificity through content structure, data formatting, workflow affordances, and meaningful assets rather than louder styling.
+- Check whether the signature moment competes with usability. If yes, simplify it until the task becomes clearer.
 
 ## Color Failure Modes
 

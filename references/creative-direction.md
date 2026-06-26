@@ -19,6 +19,18 @@ For vague direction, decide:
 4. Interaction strategy: hover/focus feedback, motion, state transitions, progressive disclosure, and empty/error tone.
 5. Guardrails: what would make the design generic, distracting, inaccessible, or off-brand.
 
+## Taste Framework
+
+Use taste as disciplined selection, not extra styling.
+
+1. Name the desired reaction: trust, momentum, precision, calm, play, drama, craft, or warmth.
+2. Pick one signature moment that creates that reaction.
+3. Make the signature moment product-specific: real data, object, workflow, status, domain metaphor, or meaningful imagery.
+4. Suppress nearby noise so the moment has contrast.
+5. Remove any effect that does not survive realistic data, mobile, loading, empty, and error states.
+
+Good taste usually means fewer visual moves, executed more precisely. A surprising UI should feel inevitable after seeing it, not arbitrary.
+
 ## Vibe Translations
 
 - Premium: disciplined spacing, restrained palette, strong typography, precise copy, high-quality imagery/data, fewer but better accents.
@@ -43,6 +55,7 @@ For vague direction, decide:
 - Motion: use short transitions that explain cause, direction, or completion; avoid ambient motion that competes with work.
 - Copy: make labels and states match the desired tone without becoming vague or cute at the expense of clarity.
 - States: apply the same mood to empty, loading, disabled, error, success, and permission-limited states.
+- Signature detail: make one part feel unusually considered, such as an inspectable preview, rich status treatment, precise chart, elegant transition, or object-specific header.
 
 ## Avoid
 
@@ -50,6 +63,7 @@ For vague direction, decide:
 - Decorative blobs, generic gradients, and random animations as substitutes for direction.
 - Making "premium" mean low contrast, huge whitespace, or hidden controls.
 - Making "playful" mean childish when the domain requires trust.
+- Making every region expressive; surprise needs contrast and quiet supporting structure.
 - Asking for clarification when a reasonable design interpretation can be made from context.
 
 ## Example Translations
