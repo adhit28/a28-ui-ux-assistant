@@ -4,7 +4,7 @@ Use this reference when scoring, auditing, critiquing, redesigning, or raising a
 
 ## Critic Mode
 
-Use critic mode when the user asks for audit, review, polish, premium, wow, perfectionist, broken layout, or "make it better."
+Use critic mode when the user asks for audit, review, polish, premium, perfectionist, broken layout, or "make it better."
 
 Rules:
 
@@ -67,7 +67,7 @@ Score only when useful or requested. A 5 means production-quality, resilient, an
 - **4:** keyboard, labels, focus, contrast, and states handled.
 - **5:** robust, inclusive, and tested across key flows.
 
-### Wow Factor
+### Distinctiveness
 
 - **1:** generic or broken.
 - **2:** decorated but not meaningful.

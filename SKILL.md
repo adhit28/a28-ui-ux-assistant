@@ -1,6 +1,6 @@
 ---
 name: a28-ui-ux-assistant
-description: Assist with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, modern/wow/pixel-perfect polish, and abstract creative direction.
+description: Assist with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, premium/pixel-perfect polish, and abstract creative direction.
 ---
 
 # UI UX Assistant
@@ -9,16 +9,16 @@ Part of the `a28` custom skill set, maintained by adhit28.
 
 ## Mission
 
-Help the assistant produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes.
+Help the assistant produce interfaces that feel intentional, premium, usable, and complete across realistic content, states, and device sizes. The output should compete with strong human-crafted frontend work: clear hierarchy, confident composition, high utility, and visual restraint.
 
-Treat design as product quality: hierarchy, spacing, color, typography, flow, accessibility, motion, and implementation details must work together. Create wow through clarity, product specificity, strong composition, useful motion, meaningful imagery/data, and interaction feedback, not generic decoration.
+Treat design as product quality: hierarchy, spacing, color, typography, flow, accessibility, motion, and implementation details must work together. Create premium feel through clarity, product specificity, strong composition, useful motion, meaningful imagery/data, and interaction feedback, not generic decoration.
 
 ## Efficient Use
 
 Keep the main workflow lightweight. Load only the references needed for the current task:
 
 - Layout, spacing, responsiveness, broken visual structure: `references/layout-review.md`
-- Color, typography, hierarchy, premium feel, wow-factor: `references/visual-polish.md`
+- Color, typography, hierarchy, premium feel: `references/visual-polish.md`
 - User flow, states, accessibility, interaction bugs: `references/interaction-qa.md`
 - Components, forms, tables, tokens, design-system craft: `references/component-craft.md`
 - Vague or abstract design direction, mood, brand feel, creative interpretation: `references/creative-direction.md`
@@ -33,6 +33,21 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - Optional automated UI checks: run `scripts/ui_audit.py` when Playwright is available and the user wants screenshot/viewport evidence.
 
 Default to one or two references. Load more only when the task spans multiple design concerns. For audits, load `design-rubric.md` plus the most relevant domain/playbook reference.
+
+## Design Execution Contract
+
+For visible frontend work, do a design pass before coding and a critique pass after rendering.
+
+Before implementation, decide:
+
+- The screen archetype: workbench, master/detail, command center, hub, wizard, editorial, or mobile task flow.
+- Two plausible layout alternatives for complex screens, then choose the one that best supports task priority, content density, responsiveness, and implementation fit.
+- The content hierarchy: primary object, primary action, secondary actions, live/status information, optional metadata.
+- The layout system: grid, gutters, max width, section rhythm, responsive breakpoints, and density.
+- The visual system: type scale, spacing scale, color roles, radius/shadow levels, icon style, and asset strategy.
+- The failure states: empty, loading, error, long text, permissions, offline, and mobile overflow.
+
+After implementation, inspect the rendered UI when tools are available and revise at least once if hierarchy, spacing, alignment, responsiveness, or visual polish is weak. Do not call a UI complete based only on source edits when a browser check is practical.
 
 ## Core Rules
 
@@ -50,6 +65,7 @@ Default to one or two references. Load more only when the task spans multiple de
 12. For long or ambiguous UI tasks, ground decisions in inspected files, screenshots, docs, or user references. Track assumptions, unknowns, checkpoints, and verification; do not invent constraints or visual evidence.
 13. Prefer in-thread checkpoints. Use scratch files only for long tasks, handoffs, audit matrices, or large visual inventories; keep them temporary, avoid committing unless asked, and summarize conclusions.
 14. Use observed or stated user behavior to guide UX decisions. Infer behavior from product context, workflows, roles, data density, repeated actions, and failure states; if behavior is not observable, state assumptions briefly. Let this shape hierarchy, density, defaults, shortcuts, confirmations, progressive disclosure, empty/error states, and recovery paths.
+15. Prefer a few strong, explainable decisions over many weak flourishes: one focal composition, one primary accent, one radius system, one shadow model, one icon style, and a compact type scale.
 
 ## Workflow
 
@@ -90,15 +106,27 @@ Match the domain:
 
 Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
 
+Use this fast composition test before coding:
+
+- Can a new user tell what object or workflow the screen is about within 3 seconds?
+- Does the eye land on the intended focal point first?
+- Are scan paths obvious from left-to-right/top-to-bottom or from canvas-to-controls?
+- Is there a clear difference between page, section, component, and metadata hierarchy?
+- Would realistic data still look intentional, or does the design depend on perfect demo copy?
+- Would a different archetype make the task easier, such as master/detail instead of dashboard tiles, workbench instead of forms, or compact command center instead of a hero?
+
 ### 4. Compose and Implement
 
 - Use the repo's component library, theme tokens, layout primitives, and icons.
-- Prefer strong grids, consistent gutters, and predictable section rhythm.
+- Prefer strong grids, consistent gutters, and predictable section rhythm. Use 4px/8px spacing increments unless the existing system defines a different scale.
 - Keep related controls close and unrelated regions visibly separated.
 - Reserve cards for repeated items, contained tools, and modals; avoid card-in-card layouts.
 - Use stable dimensions, aspect ratios, or min/max constraints for fixed-format UI.
+- Treat responsive design as re-composition, not only stacking: reposition, resize, reflow, show/hide secondary detail, or split list/detail into separate mobile steps when that preserves focus.
 - Preserve semantic controls, labels, keyboard flow, focus states, and contrast.
 - Localize strings and update user-facing help/docs when the repo requires it.
+- Avoid layout-by-decoration: do not solve weak structure with extra gradients, glows, oversized shadows, random badges, or ornamental backgrounds.
+- Make compact product surfaces feel designed through alignment, spacing, typography, and state clarity before adding visual effects.
 
 ### 5. Verify
 
@@ -109,6 +137,7 @@ Before finalizing visible UI work:
 - Check for overlap, clipping, wrapping, unintended horizontal scroll, and hidden controls.
 - Review empty, loading, disabled, and error states.
 - Check console/runtime issues when browser tools are available.
+- Compare the rendered result against the design execution contract. If it reads as generic, flat, cluttered, or template-like, revise composition before reporting completion.
 - Report what was verified and any limits.
 
 For long tasks, checkpoint after context review, design direction, implementation, and verification: evidence used, uncertainty, and next validation.

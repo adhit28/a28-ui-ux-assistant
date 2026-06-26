@@ -2,9 +2,9 @@
 
 Use this reference for color balance, typography, visual hierarchy, premium feel, and memorable presentation.
 
-## What Creates Wow
+## What Creates Premium Feel
 
-Wow comes from clarity plus craft, not decoration. Prioritize:
+Premium feel comes from clarity plus craft, not decoration. Prioritize:
 
 - Immediate recognition of the product/task
 - A confident focal point
@@ -13,6 +13,18 @@ Wow comes from clarity plus craft, not decoration. Prioritize:
 - High-quality imagery, charts, data presentation, or interactive feedback
 - Microcopy that feels precise and helpful
 - Complete states and smooth transitions that never hide information
+
+## Aesthetic Calibration
+
+Make the interface look designed, not merely styled.
+
+- Start with a neutral, durable base. Add accent color only where it guides action, selection, status, or brand recognition.
+- Use contrast in four layers: scale, weight, spacing, and color. Avoid relying on color alone to create hierarchy.
+- Test hierarchy mentally in grayscale. If priority disappears without accent colors, strengthen size, position, grouping, weight, or spacing.
+- Keep type scales tight in apps and tools. Large display type belongs in true heroes, product showcases, and major empty states.
+- Choose one memorable detail that fits the product: a data visualization, object preview, command surface, rich state badge, domain-specific iconography, or contextual imagery.
+- Avoid visual novelty that cannot survive realistic data, localization, dark/light themes, or mobile.
+- Prefer crisp, inspectable imagery and product-specific visuals over abstract gradients, blurred backgrounds, and generic stock-like decoration.
 
 ## Color Balance
 
@@ -41,6 +53,8 @@ Guidelines:
 - Keep labels shorter and quieter than values.
 - Make numbers easy to compare with tabular numerals when available.
 - Avoid negative letter spacing and viewport-based font scaling.
+- In dense UI, default to smaller line-height and clearer grouping instead of oversized text.
+- Keep headings literal and object-specific; vague headings like `Overview`, `Insights`, or `Dashboard` need supporting context or replacement.
 
 ## Depth and Surfaces
 
@@ -68,6 +82,7 @@ Check:
 - Important values have units and clear formatting.
 - Error colors are visible but not visually louder than primary actions unless blocking.
 - Animations are short, purposeful, and disabled or reduced when appropriate.
+- The first viewport has one dominant signal, one clear action path, and no equal-weight decorative competition.
 
 ## Premium Feel Without Overdesign
 
@@ -81,6 +96,16 @@ Use these upgrades when a screen feels correct but ordinary:
 - Refine microcopy in empty/error/success states so it sounds like the product, not a template.
 - Make interaction feedback feel immediate: pressed states, optimistic updates, smooth but short transitions.
 
+## Anti-Generic Pass
+
+Run this pass before finalizing any polished UI:
+
+- Remove decorative blobs, generic glows, random gradients, and repeated colorful cards unless they have a product-specific job.
+- Replace filler copy with real labels, realistic counts, domain terms, or concise status language.
+- Replace vague icons with familiar library icons plus labels/tooltips where needed.
+- Reduce competing accents until the primary action and selected/current state are visually dominant.
+- Check whether the screen could belong to any product. If yes, add specificity through content structure, data formatting, workflow affordances, and meaningful assets rather than louder styling.
+
 ## Color Failure Modes
 
 - Too many saturated colors: restrict saturated color to action, selection, or meaningful status.
@@ -89,28 +114,3 @@ Use these upgrades when a screen feels correct but ordinary:
 - Monochrome fatigue: add neutral contrast, material contrast, or a secondary accent in small doses.
 - Dark UI glare: avoid large pure-white text blocks and high-chroma borders everywhere.
 - Light UI flatness: add hierarchy with surface contrast, typography, and subtle borders before shadows.
-
-## Template Inspiration Categories
-
-Adapt patterns from strong references without copying visuals directly:
-
-- Stripe: clarity, restrained gradients, hierarchy, documentation quality
-- Linear: dense app UI, shortcuts, command-oriented workflows, subdued dark surfaces
-- Vercel: clean developer-product composition, strong whitespace, sharp typography
-- Notion: approachable productivity flows and progressive disclosure
-- Apple product pages: dramatic product focus, disciplined spacing, premium imagery
-- Airbnb: trust-building marketplace flows and polished cards
-- Figma: collaborative tool patterns, panels, canvas, inspectable controls
-- Shopify admin: practical commerce dashboards, forms, and stateful workflows
-- GitHub: dense developer workflows, tables, review states, strong information architecture
-- Duolingo: playful progress feedback and habit-forming interaction
-
-## Reference Translation Prompts
-
-When using inspiration, ask:
-
-- What is the reference doing with hierarchy?
-- How does it create trust or excitement?
-- Which parts are brand-specific and should not be copied?
-- What would break if real product data replaced the perfect template content?
-- How can the same principle be expressed using the current app's components and tokens?

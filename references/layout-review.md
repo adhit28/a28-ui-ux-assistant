@@ -12,6 +12,20 @@ Ask these questions in order:
 4. Does the layout still work with realistic data, long labels, errors, and empty states?
 5. Does mobile preserve task flow instead of merely stacking desktop panels?
 
+## Composition Standards
+
+Strong frontend design starts with structure, not decoration.
+
+- Choose one dominant layout idea per screen: split workbench, master/detail, centered task flow, command center, object detail, or editorial reveal.
+- For complex screens, compare at least two layout structures before committing. Evaluate each by semantic structure, emphasis, order, grouping, alignment, responsive behavior, and amount of visible work.
+- Establish a visible reading path. Use size, position, grouping, and contrast so the eye does not bounce between equal-weight regions.
+- Make the primary object large or central enough to anchor the screen. Do not let navigation, filters, or decorative areas overpower the work.
+- Keep controls near the content they affect. Toolbars should feel attached to the canvas/table/form they operate on.
+- Use asymmetric layouts only when the imbalance is intentional and supported by content weight.
+- Give dense screens rhythm through alignment and grouping, not large empty margins.
+- Use whitespace as a relationship tool: tight inside groups, wider between regions, widest between page sections.
+- Favor semantic grouping before visual containers. Proximity, similarity, and shared alignment should communicate relationships before borders or cards are added.
+
 ## Spacing Standards
 
 - Use consistent increments, usually 4px or 8px based on the existing system.
@@ -19,6 +33,8 @@ Ask these questions in order:
 - Prefer `gap` in flex/grid layouts over scattered margins.
 - Keep section spacing larger than component spacing so hierarchy is visible.
 - Tighten vertical rhythm in dashboards and admin tools; use more whitespace for brand, editorial, and onboarding surfaces.
+- Use spacing as hierarchy: small gaps for item internals, medium gaps for component groups, large gaps for regions and sections.
+- Avoid equal spacing everywhere. Equal spacing implies equal relationship and equal priority.
 
 Common practical ranges:
 
@@ -34,6 +50,9 @@ Common practical ranges:
 
 - Align titles, content starts, and action groups to the same grid line.
 - Avoid centered text in dense operational UIs; it slows scanning.
+- Prefer explicit grid/flex tracks over ad hoc widths. Name repeated layout primitives when the repo pattern supports it.
+- Use columns, gutters, and margins deliberately. The most important regions should usually claim the strongest grid span or most stable position.
+- Preserve key lines across header, toolbar, content, and actions so the eye can scan vertically and horizontally.
 - Use equal-height cards only when comparison matters; otherwise allow content to define height.
 - Use stable widths for toolbars, icon buttons, counters, chips, and tabular controls.
 - Do not let badges, filters, or action buttons change layout when content updates.
@@ -59,6 +78,14 @@ Look for:
 - Primary action pushed below secondary controls
 - Dense cards becoming unreadable after stacking
 
+Responsive methods to consider:
+
+- **Reposition:** move regions to preserve the natural scan path at wider widths.
+- **Resize:** change region width, margins, and image/chart scale while preserving readability.
+- **Reflow:** convert one column to multiple columns or multiple panes when space supports it.
+- **Show/hide:** reduce secondary metadata on small screens while keeping essential context.
+- **Re-architect:** split list/detail, filters/results, or canvas/inspector into different mobile steps when stacking would bury the task.
+
 ## Broken Layout Symptoms
 
 - Equal visual weight everywhere
@@ -76,10 +103,23 @@ Look for:
 - Replace scattered cards with a two-column master/detail layout for complex workflows.
 - Move secondary metadata into compact rows, chips, accordions, or side panels.
 - Convert large filter blocks into a toolbar with collapsible advanced filters.
+- Convert generic dashboard tiles into task-led regions: exceptions, next actions, live status, recently changed objects, or compare-and-decide tables.
 - Use tabs only for peer-level views, not for required sequential steps.
 - Use steppers or progress indicators for multi-step flows where order matters.
 - Use split buttons or menus for rare secondary actions.
 - Use sticky local action bars for long forms where save/cancel would otherwise be lost.
+
+## Premium Layout Bar
+
+Before considering layout finished, it should pass these checks:
+
+- **Intentional first viewport:** the first screen shows the product object, current state, and primary action without explanatory filler.
+- **Clear density:** power-user surfaces are compact and scannable; brand surfaces are spacious and image/data-led; neither feels accidentally sparse.
+- **No generic card grids:** cards are used only where they improve recognition, comparison, or containment.
+- **Stable real content:** long names, missing values, filters, counts, warnings, and loading states do not shift the whole composition.
+- **Responsive re-composition:** mobile changes the structure where needed instead of blindly stacking desktop regions.
+- **Strong key lines:** major text starts, controls, data, and actions align in ways that make scanning feel effortless.
+- **Hierarchy by structure:** the layout still reads correctly if decorative color, shadows, and imagery are temporarily removed.
 
 ## Layout Archetypes
 
