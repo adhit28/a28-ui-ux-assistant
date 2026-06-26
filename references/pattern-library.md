@@ -20,6 +20,19 @@ Poor reference use:
 - Use a template that only works with perfect marketing content.
 - Ignore existing design system constraints.
 
+## Domain Fit
+
+Choose patterns by what the app helps users do, not by what looks impressive in isolation.
+
+- Repeated-use work apps need scan speed, stability, and predictable controls.
+- High-stakes apps need explicit state, provenance, recovery, and conservative visual confidence.
+- Consumer apps need approachability, progressive disclosure, and rewarding feedback.
+- Brand and portfolio surfaces can spend more visual energy on first impression, pacing, and imagery.
+- Games and immersive tools need immediate state readability, fast feedback, and clear controls before ornament.
+- AI and developer tools need inspectability: source context, diffs, logs, previews, and reversible actions.
+
+If a pattern fights the app's real usage frequency, stakes, or content shape, choose a different pattern.
+
 ## Pattern Choices
 
 ### Dashboards

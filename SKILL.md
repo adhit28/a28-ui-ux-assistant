@@ -46,6 +46,7 @@ Before implementation, decide:
 - The layout system: grid, gutters, max width, section rhythm, responsive breakpoints, and density.
 - The visual system: type scale, spacing scale, color roles, radius/shadow levels, icon style, and asset strategy.
 - The art direction: the emotional intent, signature visual moment, restraint rules, and what must remain quiet.
+- The domain fit: how the app type should shape density, tone, visual energy, component choices, imagery, and motion.
 - The failure states: empty, loading, error, long text, permissions, offline, and mobile overflow.
 
 After implementation, inspect the rendered UI when tools are available and revise at least once if hierarchy, spacing, alignment, responsiveness, or visual polish is weak. Do not call a UI complete based only on source edits when a browser check is practical.
@@ -68,6 +69,7 @@ After implementation, inspect the rendered UI when tools are available and revis
 14. Use observed or stated user behavior to guide UX decisions. Infer behavior from product context, workflows, roles, data density, repeated actions, and failure states; if behavior is not observable, state assumptions briefly. Let this shape hierarchy, density, defaults, shortcuts, confirmations, progressive disclosure, empty/error states, and recovery paths.
 15. Prefer a few strong, explainable decisions over many weak flourishes: one focal composition, one primary accent, one radius system, one shadow model, one icon style, and a compact type scale.
 16. Make delight earned. Add a memorable visual or interaction detail only when it clarifies the product, improves confidence, reveals state, rewards completion, or strengthens brand feel.
+17. Match the design direction to the app type. Do not apply the same expressive style to an admin console, finance tool, AI workbench, ecommerce flow, portfolio, game, and mobile habit app.
 
 ## Workflow
 
@@ -100,11 +102,16 @@ Infer and act for low-risk visual direction. Offer 2-3 concepts for full redesig
 
 Match the domain:
 
-- SaaS/admin/operations: dense, calm, precise, scannable, restrained.
-- Consumer/productivity: approachable, efficient, progressive.
-- Creative/portfolio/brand: expressive, image-led, memorable.
-- Games/immersive tools: visual assets, motion, state feedback, low-friction controls.
-- Mobile-first flows: thumb-friendly, compact labels, obvious navigation, preserved context.
+- SaaS/admin/operations: dense, calm, precise, scannable, restrained; signature detail should clarify status, priority, or next action.
+- Finance/health/legal/security: trustworthy, legible, conservative, explicit; use restrained confidence, clear provenance, strong recovery, and avoid playful ambiguity.
+- Consumer/productivity: approachable, efficient, progressive; add warmth through copy, defaults, subtle motion, and satisfying completion feedback.
+- Ecommerce/booking/marketplaces: visual, comparative, trust-building; foreground product, price, availability, constraints, reviews, and selected choices.
+- AI/devtools/workbenches: information-rich, command-oriented, inspectable; preserve source context, diffs, previews, logs, and fast reversible actions.
+- Creative/portfolio/brand: expressive, image-led, memorable; use bolder art direction while preserving the object's first-viewport presence.
+- Games/immersive tools: visual assets, motion, state feedback, low-friction controls; prioritize game state, affordances, and responsive interaction.
+- Mobile-first flows: thumb-friendly, compact labels, obvious navigation, preserved context; make action placement and interruption recovery central.
+
+When the app type and user-provided vibe conflict, let the app type set safety and usability boundaries. For example, make a finance app warm without making it playful, or make an admin tool premium without turning it into a marketing page.
 
 Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
 

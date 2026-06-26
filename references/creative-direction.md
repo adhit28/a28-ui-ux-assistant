@@ -24,12 +24,26 @@ For vague direction, decide:
 Use taste as disciplined selection, not extra styling.
 
 1. Name the desired reaction: trust, momentum, precision, calm, play, drama, craft, or warmth.
-2. Pick one signature moment that creates that reaction.
-3. Make the signature moment product-specific: real data, object, workflow, status, domain metaphor, or meaningful imagery.
-4. Suppress nearby noise so the moment has contrast.
-5. Remove any effect that does not survive realistic data, mobile, loading, empty, and error states.
+2. Calibrate the reaction to the app type and user stakes.
+3. Pick one signature moment that creates that reaction.
+4. Make the signature moment product-specific: real data, object, workflow, status, domain metaphor, or meaningful imagery.
+5. Suppress nearby noise so the moment has contrast.
+6. Remove any effect that does not survive realistic data, mobile, loading, empty, and error states.
 
 Good taste usually means fewer visual moves, executed more precisely. A surprising UI should feel inevitable after seeing it, not arbitrary.
+
+## App-Type Calibration
+
+- **Operational/admin:** quiet confidence, dense scanning, compact command surfaces, restrained accents, status clarity, exception-first hierarchy.
+- **Finance/health/legal/security:** credibility, explicit labels, readable numbers, provenance, confirmations, visible risk states, conservative motion.
+- **Consumer/productivity:** friendly efficiency, lighter guidance, clear progress, forgiving recovery, warm empty states, subtle delight after completion.
+- **Commerce/booking:** inspectable visuals, trust signals, comparison, price/availability clarity, persistent selections, low-friction checkout.
+- **AI/devtools:** source context, preview/diff, log/status visibility, reversible actions, keyboard-friendly density, precise mono/data typography.
+- **Creative/portfolio/brand:** stronger visual voice, artful pacing, high-quality imagery, expressive type, asymmetry, memorable first viewport.
+- **Games/immersive:** state-rich visuals, responsive feedback, readable controls, motion with cause, clear win/loss/progress states.
+- **Education/habit:** progress, encouragement, milestones, forgiving tone, approachable visuals, continuity across sessions.
+
+If unsure, choose the quieter interpretation for high-stakes or repeated-use apps, and the more expressive interpretation for brand, creative, entertainment, and low-risk consumer experiences.
 
 ## Vibe Translations
 
@@ -56,6 +70,7 @@ Good taste usually means fewer visual moves, executed more precisely. A surprisi
 - Copy: make labels and states match the desired tone without becoming vague or cute at the expense of clarity.
 - States: apply the same mood to empty, loading, disabled, error, success, and permission-limited states.
 - Signature detail: make one part feel unusually considered, such as an inspectable preview, rich status treatment, precise chart, elegant transition, or object-specific header.
+- Domain fit: change the same mood by app type. `Premium` in an admin tool means quiet precision; `premium` in a portfolio may mean dramatic imagery and type; `premium` in healthcare means trust and calm.
 
 ## Avoid
 
