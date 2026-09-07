@@ -1,0 +1,41 @@
+# A28 UI/UX Assistant
+
+## Overview
+
+A reusable Codex skill for planning, implementing, and reviewing web and app interfaces. It gives an agent a structured UI/UX workflow that covers visual hierarchy, layout, responsive behavior, interaction states, accessibility basics, and design-system consistency. Maintained by adhit28.
+
+## Why Use It
+
+Use this skill when a UI needs more than a functional implementation. It helps turn an ambiguous request such as “make this feel more polished” into specific, testable design decisions: a layout archetype, hierarchy, token-based spacing and typography, responsive behavior, and complete component states. Its consistency gate is intended to catch common visual defects such as mismatched control heights, arbitrary spacing, alignment drift, clipping, and generic card-heavy layouts before delivery.
+
+The skill does not provide a component library, visual assets, or automatic design approval. It works with the project’s existing tokens, components, tools, and constraints; visual verification depends on the available runtime and browser tooling.
+
+## What It Helps With
+
+- Designing or refining screens, dashboards, forms, landing pages, and design-system components
+- Translating abstract direction into concrete UI decisions
+- Reviewing layout, typography, color, spacing, hierarchy, and responsive behavior
+- Checking interaction, empty, loading, error, disabled, and long-content states
+- Producing evidence-based browser or screenshot reviews when those tools are available
+
+## Use in Codex
+
+```text
+Use $a28-ui-ux-assistant to redesign this dashboard for faster daily triage.
+Keep our existing component library, make the primary action obvious, and verify desktop and mobile layouts.
+```
+
+For a critique without code changes:
+
+```text
+Use $a28-ui-ux-assistant to audit this page for hierarchy, responsive-layout,
+and interaction-state issues. Report evidence and recommended fixes only.
+```
+
+## Requirements and Scope
+
+This is an instruction package for a coding agent, not a design tool, component library, or hosted service. It does not replace user research, brand strategy, accessibility conformance testing, or product decisions that require stakeholder input.
+
+## AI Model Support
+
+This package declares no model-specific requirement. In Codex, use the model configured for the session, provided it can load skills. Outside Codex, a coding agent may use the Markdown instructions when it can read `SKILL.md` and access the relevant project files and optional browser tools. Model quality and available tools affect the result; the skill does not add model capabilities, credentials, or integrations.
