@@ -1,8 +1,8 @@
 # Design Foundations
 
-Concrete, copy-ready primitives. Load this whenever you write or restyle UI. Its job is to stop "too basic" and "sloppy" output by replacing ad-hoc values (`p-3` here, `14px` there, `gap-5` elsewhere) with one enforced system.
+Concrete starting values for a missing or inconsistent design system. Use shared roles and scales to prevent accidental drift between equivalent components.
 
-Rule of thumb: **every dimension you type should come from a scale below, not from your head.** If a value is not on a scale, it is a bug until proven otherwise.
+These tables are defaults, not a whitelist. Custom scales, fluid type and spacing, content-driven dimensions, full-bleed layouts, sharp corners, multiple brand colors, and optical corrections are valid design choices. Judge them by legibility, hierarchy, cohesion, and behavior with real content.
 
 If the project already defines tokens (Tailwind config, CSS variables, theme file, design system), use those instead. These are the defaults for greenfield work or when no system exists.
 
@@ -10,7 +10,7 @@ Use this as a lookup table: jump to the scale you need rather than reading end t
 
 ## Spacing Scale (4px base)
 
-Use only these steps. Never invent in-between values.
+Use this 4px scale when it fits. An existing or deliberately chosen rhythm takes precedence; reuse it for equivalent roles.
 
 | Token | px | Tailwind | Typical use |
 |-------|----|----------|-------------|
@@ -28,14 +28,14 @@ Use only these steps. Never invent in-between values.
 | 20 | 80 | `20` | major landing section gaps |
 | 24 | 96 | `24` | hero vertical padding (desktop) |
 
-Enforcement:
+Consistency guidance:
 - Pick **one** padding value per surface type (all default cards use the same one).
-- Related items share the smaller gap; unrelated groups get a larger gap. The jump between "related" and "unrelated" gaps should be at least 2 steps (e.g. 8 inside a group, 24 between groups).
+- Related items share a smaller gap; unrelated groups get a perceptibly larger gap. Choose the difference for the content and density; 8 inside a group and 24 between groups is one example.
 - Never mix 12 and 16 as "the same" padding on sibling elements. Choose one.
 
 ## Type Ramp
 
-A tight, modular scale (~1.2–1.25 ratio). Apps stay in the small-to-medium range; display sizes are for true heroes only.
+A compact, modular starting scale (~1.2–1.25 ratio). Dense tools often benefit from smaller type; editorial, brand, or accessible reading experiences may need a different ramp. Fluid type is useful when bounded to preserve reading and control layouts.
 
 | Role | Size / line-height | Weight | Notes |
 |------|--------------------|--------|-------|
@@ -48,15 +48,15 @@ A tight, modular scale (~1.2–1.25 ratio). Apps stay in the small-to-medium ran
 | Body-sm | 14 / 1.45 | 400–500 | dense UI, table cells, secondary |
 | Caption | 12–13 / 1.4 | 500 | labels, metadata, badges |
 
-Enforcement:
-- Max 2 font families. Max ~6 sizes actually used on one screen.
-- Labels are smaller and quieter (lower contrast / medium weight) than the value they describe.
+Consistency guidance:
+- A small set of families and sizes simplifies hierarchy. Add roles only when they have a distinct purpose; the table is not a font-count limit.
+- Usually make supporting labels quieter than key values, while keeping field labels, instructions, and warnings clearly readable.
 - Use tabular numerals for any column of numbers meant to be compared.
 - Body text line length: 60–75 characters. Constrain prose with `max-w-prose` / `max-w-[65ch]`.
 
 ## Radius Tiers
 
-Pick one scale per product and stick to it.
+Pick shape roles that fit the product. The tiers below are one starting set; a sharp, pill-based, or expressive shape system can be equally coherent.
 
 | Tier | px | Use |
 |------|----|-----|
@@ -65,7 +65,7 @@ Pick one scale per product and stick to it.
 | lg | 12–16 | modals, large panels, media |
 | full | 9999 | pills, avatars, circular icon buttons |
 
-Enforcement: a button and the card it sits in should not use conflicting radii from unrelated tiers. Nested radius should be equal or smaller than its parent, never larger.
+Consistency guidance: equivalent components share shape roles. For nested rounded surfaces, account for inset spacing so corners look concentric; do not apply a numeric comparison to unrelated elements such as a pill button inside a rectangular card.
 
 ## Elevation / Shadow Tiers
 
@@ -85,16 +85,16 @@ Enforcement: never stack border + heavy shadow + gradient + glow on one element.
 
 Define these roles once, then reference them. Do not scatter raw hex values through components.
 
-- `bg` / `surface` / `surface-raised` — three neutral luminance steps
+- `bg` / `surface` / `surface-raised` — distinguish background, content, and elevated layers as needed
 - `border` / `border-strong`
 - `text` / `text-muted` / `text-subtle`
-- `primary` / `primary-foreground` (the one action accent)
-- `success` / `warning` / `danger` / `info` (status only, never as brand)
+- `primary` / `primary-foreground` — the leading action role; add secondary brand or data roles when useful
+- `success` / `warning` / `danger` / `info` — clear status roles, distinguishable from brand emphasis
 - `focus-ring` (usually a translucent primary)
 
-Enforcement:
-- One primary accent. Status colors are reserved for status, never for decoration.
-- Keep large areas neutral. Color earns its place by marking action, selection, or status.
+Consistency guidance:
+- Keep action, brand, data, and status roles distinguishable. Multiple colors are valid; do not make warnings ambiguous or communicate state with color alone.
+- Neutral surfaces suit many repeated-use tools. Immersive color, illustration, or vivid surfaces can fit a brand or consumer experience while preserving hierarchy.
 - Target WCAG AA: 4.5:1 for body text, 3:1 for large text and UI boundaries.
 - Every interactive element needs a visible focus ring using `focus-ring`.
 
@@ -108,19 +108,19 @@ Consistent control heights are the single biggest fix for "sloppy." Pick a size 
 | md | 40px | 16px | 14–16 | default |
 | lg | 48px | 20px | 16 | primary CTAs, mobile |
 
-Enforcement:
-- All controls in the same row/toolbar share the same size.
+Consistency guidance:
+- Comparable controls in a row/toolbar share a size; a leading action or secondary utility can differ deliberately.
 - Inputs and their adjacent buttons must match height exactly.
 - Icon-only buttons are square at the control height (32/40/48).
 - Minimum touch target on mobile: 44×44px.
 
-## Layout & Grid
+## Layout & Grid Defaults
 
 - Content max-width: 1200–1280px for app shells; 640–720px for reading/forms.
 - Page gutters: 16px mobile, 24px tablet, 32–48px desktop.
-- Use a 12-column grid for complex pages; simple flex/stack for the rest.
-- Standard breakpoints: 640 / 768 / 1024 / 1280 / 1536.
-- Align everything to the grid. A single element 3px off the column edge reads as "sloppy" even when nothing else is wrong.
+- A 12-column grid is one option for complex pages. Content-based tracks, intrinsic layouts, asymmetric grids, or full-bleed workspaces may fit better.
+- Starting breakpoints: 640 / 768 / 1024 / 1280 / 1536. Introduce reflow where the content needs it, rather than targeting device labels alone.
+- Align related content to shared axes; deliberate asymmetry and optical corrections can improve balance. Inspect the rendered relationships rather than demanding a single grid for every region.
 
 ## Density Presets
 
@@ -130,19 +130,19 @@ Choose one per surface up front, then keep it consistent:
 - **Default** (most apps): control size md, card padding 20–24, section gap 32–40, body text.
 - **Spacious** (marketing, onboarding, focus flows): control size lg, generous section gaps 64–96, larger type.
 
-Do not mix presets on the same surface. A compact table next to spacious hero padding on the same panel is the classic sloppy tell.
+Keep density consistent within an equivalent component family. Different regions may vary deliberately: a spacious orientation area can lead into a compact comparison table. The transition should communicate role rather than feel accidental.
 
 ## Minimum Bar Before Calling UI "Done"
 
 If any of these are false, the result will read as basic or sloppy — fix before reporting:
 
-- All padding/margins come from the spacing scale.
-- All control heights in a group match.
+- Repeated spacing follows shared tokens or rules; custom and fluid values serve a clear role.
+- Comparable control heights in a group match; deliberate priority differences remain aligned.
 - Inputs align with adjacent buttons.
 - One consistent radius tier per component family.
-- One primary accent; status colors used only for status.
-- Type uses the ramp; labels are quieter than values.
-- Everything sits on the grid; no stray off-alignment.
+- Color roles preserve action priority and unambiguous status.
+- Type follows a coherent hierarchy; labels and values remain readable.
+- Related content shares alignment axes; offsets improve the composition rather than compensate for mistakes.
 - Visible focus states on all interactive elements.
 - Empty / loading / error states exist for user-facing flows.
 - Realistic (long, empty, huge) content does not break the layout.

@@ -10,28 +10,30 @@ Do not skip this because the code "looks fine." Most inconsistency is invisible 
 2. Fix every failure. Do not report "minor spacing could be improved" — fix it.
 3. If a value is off-scale on purpose, keep it but be ready to justify it.
 
+Check consistency against the project's system or the chosen direction, not against one prescribed aesthetic. Custom scales, fluid values, multiple brand colors, asymmetric composition, and different density by region are valid when coherent. Correct accidental inconsistencies; do not flatten meaningful variation into uniform styling. Accessibility and state/recovery checks still apply to every direction.
+
 ## Spacing Consistency
 
-- [ ] Every padding/margin/gap value comes from the spacing scale (0,4,8,12,16,20,24,32,40,48,64,80,96). No stray `13px`, `p-[15px]`, `gap-[18px]`.
-- [ ] Sibling cards/panels use **identical** padding, not "close" values (no card at 16 next to a card at 20).
-- [ ] Related items use one gap; unrelated groups use a larger gap; the two are clearly different (≥2 steps apart), not both 16.
-- [ ] Vertical rhythm between sections is consistent, not hand-tuned per section.
+- [ ] Repeated padding/margin/gap roles use shared tokens or rules. Distinguish intentional custom/fluid values from accidental outliers.
+- [ ] Equivalent cards/panels use consistent padding; differences correspond to different roles or composition.
+- [ ] Spacing communicates grouping: related items sit closer than unrelated groups at the chosen density.
+- [ ] Section rhythm is purposeful. Variation supports pacing or content hierarchy rather than drifting arbitrarily.
 - [ ] No compensating negative margins hacking around a spacing mistake.
 
 Quick scan (adapt to stack):
 ```
-grep -nE "\[[0-9]+px\]|[0-9]+px" <files>        # off-scale literals in Tailwind/CSS
-grep -nE "p[trblxy]?-[0-9]+|gap-[0-9]+|m[trblxy]?-[0-9]+" <files>  # list every spacing value, look for outliers
+rg -n "\[[0-9]+px\]|[0-9]+px" <files>        # candidate literals; inspect their role, do not reject automatically
+rg -n "p[trblxy]?-[0-9]+|gap-[0-9]+|m[trblxy]?-[0-9]+" <files>  # compare spacing roles across equivalent components
 ```
 
 ## Size Consistency
 
-- [ ] All buttons/inputs/selects in the same row or toolbar share one control height (32/40/48).
+- [ ] Comparable buttons/inputs/selects share the chosen control-height rules; intentional priority differences remain aligned and usable.
 - [ ] Inputs and adjacent buttons match height exactly.
 - [ ] Icon-only buttons are square at the control height.
 - [ ] Icon sizes are consistent within a group (e.g. all 16 or all 20, not mixed).
 - [ ] Avatar/thumbnail sizes come from a fixed set, not arbitrary per-instance values.
-- [ ] Repeated components (cards, rows, list items) share fixed or min/max dimensions so realistic content does not make them jitter.
+- [ ] Repeated components have stable layout rules. Use fixed/min/max sizing when comparison needs it and content-driven heights when reading needs it.
 
 ## Alignment Consistency
 
@@ -43,13 +45,13 @@ grep -nE "p[trblxy]?-[0-9]+|gap-[0-9]+|m[trblxy]?-[0-9]+" <files>  # list every 
 
 ## Style / Token Consistency
 
-- [ ] One radius tier per component family; nested radius ≤ parent radius.
+- [ ] Shape roles are consistent per component family; nested surface corners account for inset spacing, with unrelated pills/controls assessed by role.
 - [ ] One shadow system; no border+shadow+gradient+glow pile-ups.
-- [ ] One primary accent; status colors used only for status.
+- [ ] Brand, action, data, and status colors have clear roles; multiple accents preserve hierarchy and unambiguous warnings.
 - [ ] No hardcoded hex/rgb that bypasses theme tokens/roles.
-- [ ] Type comes from the ramp; no random one-off font sizes.
-- [ ] Labels are consistently quieter (weight/color) than the values they describe.
-- [ ] One density preset per surface (no compact table wedged into a spacious panel).
+- [ ] Type follows the chosen hierarchy, including bounded fluid sizes where useful; equivalent roles do not drift.
+- [ ] Labels and values have clear priority while instructions, field labels, and warnings remain readable.
+- [ ] Density is consistent within each role; transitions between spacious and compact regions have a purpose.
 
 ## State Consistency
 
@@ -62,7 +64,7 @@ grep -nE "p[trblxy]?-[0-9]+|gap-[0-9]+|m[trblxy]?-[0-9]+" <files>  # list every 
 ## Resilience Pass
 
 - [ ] Long text (names, titles, translated strings) wraps or truncates gracefully, with a way to see full value.
-- [ ] Empty data does not collapse the layout; filters hide when there is nothing to filter.
+- [ ] Empty data does not collapse the layout; preserve active filters and a recovery path when filtering returns no results.
 - [ ] Large data (many rows/cards, huge numbers) stays formatted and scrollable, no overflow.
 - [ ] No unintended horizontal scroll at 360, 768, 1280.
 - [ ] Mobile keeps the primary action reachable; nothing critical hidden behind hover.

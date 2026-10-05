@@ -2,7 +2,7 @@
 
 Use this reference when creating or redesigning websites, landing pages, portfolios, company profiles, marketing sites, and public-facing product pages.
 
-Default rule: choose the website type first, then choose structure, proof, imagery, and style. Treat these defaults as the starting point unless the user specifies another direction.
+Choose structure, proof, imagery, and style from the audience's task and actual content. The categories below suggest common needs; their numbered structures are content inventories, not mandatory section order. Combine, reorder, or omit items where the product warrants it. An unconventional structure can work when evaluation and navigation remain clear.
 
 ## Structure Before Style
 
@@ -149,7 +149,7 @@ Use style references as reusable visual languages, not templates:
 - **Workbench / command center:** dominant product object, side panels, logs, controls, preview, and status. Good for AI tools, devtools, dashboards, editors, and operational apps.
 - **Commerce editorial:** product-first media, comparison, tactile purchase controls, trust and policy details near decisions. Good for product launches, ecommerce, booking, and marketplaces.
 
-Use one primary style reference and one supporting accent at most. If the result feels generic, change the page structure or proof strategy before adding effects.
+Use references selectively and reconcile their roles rather than mixing styles indiscriminately. There is no fixed reference count: keep only influences that improve this product's direction. If the result feels generic, examine content and structure before adding effects.
 
 ## Default Website Checklist
 

@@ -1,6 +1,6 @@
 # Pattern Library
 
-Use this reference to choose proven UI patterns and adapt design inspiration responsibly.
+Use this reference to choose proven UI patterns and adapt design inspiration responsibly. These patterns are options, not an exhaustive menu or prescribed page structure. For visual comparisons and adaptation tradeoffs, read [Design Judgment](design-judgment.md).
 
 ## Rule for References
 
@@ -38,7 +38,7 @@ If a pattern fights the app's real usage frequency, stakes, or content shape, ch
 Before designing a page, choose a silhouette: the large-scale shape of the first viewport and next section. Different app/site types need different silhouettes.
 
 - Do not default every website to `top nav + split hero + image card + metric row + three cards`.
-- If producing several site types for comparison, force silhouette diversity: one can be editorial, one workbench-like, one institutional/proof-led, one commerce grid, one immersive.
+- If producing several site types for comparison, let different tasks and evidence produce appropriate silhouettes: editorial, workbench-like, institutional/proof-led, commerce grid, immersive, or another fit. Do not force novelty when a shared structure serves the same task well.
 - Judge silhouette before styling. If the wireframe already feels generic, color and imagery will not save it.
 - Make the first viewport reveal the category: a portfolio should feel like a person's body of work; a company profile should feel like an institution with proof; a SaaS page should feel like a product/workflow.
 
@@ -158,9 +158,9 @@ Use when users inspect one object and act on it.
 Use when persuasion is the job.
 
 - First viewport must show the product, place, object, person, or offer clearly.
-- H1 should be the brand/product/place/person name or literal offer/category.
-- Use supporting copy for value proposition.
-- Hint at next section content in the first viewport.
+- Make the offer identifiable through the headline, supporting copy, imagery, or their combination. An expressive H1 is valid when the surrounding content makes the subject clear.
+- Use supporting copy to resolve the audience's next question.
+- Provide a clear path into further content; a section peek is one option, not a requirement.
 - Prefer meaningful imagery or immersive interaction over abstract decoration.
 
 ### Tools and Editors

@@ -5,16 +5,18 @@ Use for product, brand, portfolio, venue, event, object-focused, and conversion 
 ## Priorities
 
 - Show the product, offer, place, person, or result immediately.
-- Make the H1 literal and specific.
-- Use supporting copy for value proposition.
+- Make the offering understandable through headline, supporting copy, and imagery together. Expressive headlines are valid when the subject and value remain clear.
+- Use supporting copy for the user's next evaluation question.
 - Give users proof before asking for commitment.
 
-## Structure
+## Structure Options
 
-- First viewport: product/offer signal, H1, concise support, CTA, proof.
-- Next section peeks into first viewport.
-- Follow with problem/result, features, proof, details, CTA.
-- Use meaningful imagery or interactive previews.
+Compose around what the audience needs to notice, understand, and trust. A product demo, editorial story, comparison, immersive scene, or direct catalog can each work; choose the structure for the offer rather than filling fixed section slots.
+
+- Establish the subject and a clear next step early. Place proof where it resolves uncertainty before commitment.
+- Sequence information by the audience's questions; omit sections that add no useful evidence.
+- A visible section peek can encourage exploration, but a full-height scene or compact catalog can work without one.
+- Use imagery or interactive previews when they help inspection or reinforce the direction; text-led composition is valid too.
 
 ## Category-Specific Direction
 
@@ -33,11 +35,11 @@ Do not use the same landing-page structure for every site type.
 - Shorten generic copy.
 - Remove decorative sections that do not answer user objections.
 - Use stronger content hierarchy before adding more effects.
-- If two site categories look alike, change the page archetype before changing colors. Swap the section order, proof type, media role, navigation behavior, and first-viewport silhouette.
+- If two site categories look alike because a template ignores their differences, revisit content priority, proof, media role, and navigation before styling. Preserve shared structure when it genuinely fits both tasks.
 
 ## Quality Checks
 
 - Is the offering clear in 3 seconds?
-- Is the primary visual specific and inspectable?
-- Does the first viewport hint at what comes next?
+- Is the focal content specific, and is imagery inspectable when it carries evidence?
+- Is the next step or exploration path clear?
 - Does every section earn its space?

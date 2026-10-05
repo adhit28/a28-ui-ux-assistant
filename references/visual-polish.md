@@ -18,7 +18,7 @@ Premium feel comes from clarity plus craft, not decoration. Prioritize:
 
 Use art direction to make the interface feel considered and memorable.
 
-- Create one signature moment, not many competing moments.
+- Use a signature moment when it benefits the direction; quiet precision can carry the design without a conspicuous flourish.
 - Tie the memorable detail to product meaning: object preview, live state, data shape, user progress, domain material, or completion feedback.
 - Use contrast intentionally: quiet chrome around expressive content, calm surfaces around vivid data, precise type around rich imagery.
 - Make asymmetry feel composed by balancing visual weight, not by randomly offsetting sections.
@@ -64,9 +64,9 @@ Guidelines:
 - Avoid hero-scale type inside compact panels, tables, cards, and sidebars.
 - Keep labels shorter and quieter than values.
 - Make numbers easy to compare with tabular numerals when available.
-- Avoid negative letter spacing and viewport-based font scaling.
+- Tune tracking for the chosen typeface and role. Bounded fluid type such as `clamp()` can support responsive composition; check readability, wrapping, and zoom rather than banning viewport units.
 - In dense UI, default to smaller line-height and clearer grouping instead of oversized text.
-- Keep headings literal and object-specific; vague headings like `Overview`, `Insights`, or `Dashboard` need supporting context or replacement.
+- Keep task labels and operational headings clear and object-specific. Expressive editorial or brand headings are valid when nearby copy or imagery makes the subject understandable.
 
 ## Depth and Surfaces
 

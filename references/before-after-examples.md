@@ -2,6 +2,8 @@
 
 Use this reference to translate weak UI into stronger direction. Keep examples compact and adapt the principle, not the literal design.
 
+Each "Better" example addresses the stated problem; it is not the only valid result. Choose structure from the actual task. See [Design Judgment](design-judgment.md) for visual studies where different compositions are both useful under different constraints.
+
 ## Dashboard
 
 Weak:
@@ -68,7 +70,7 @@ Better:
 - Right-align numbers and durations.
 - Use consistent status chips and muted missing values.
 - Keep important row actions visible or in a predictable overflow menu.
-- On mobile, use row cards with the same priority order.
+- On mobile, use row cards when reading individual records dominates. Preserve a scrollable comparison table with clear context when comparing columns is essential.
 
 ## AI Interface
 

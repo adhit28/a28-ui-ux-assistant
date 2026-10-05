@@ -26,6 +26,7 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - Vague or abstract design direction, mood, brand feel, creative interpretation: `references/creative-direction.md`
 - Browser automation, MCP, Playwright, and screenshot review: `references/tool-assisted-review.md`
 - Pattern selection and inspiration categories: `references/pattern-library.md`
+- Choosing composition, learning from visual references, and preserving creative freedom: `references/design-judgment.md`
 - Website type defaults, common page structures, and sitemap starting points: `references/website-structures.md`
 - Scoring, critic mode, and go/no-go quality judgment: `references/design-rubric.md`
 - Before/after critique examples: `references/before-after-examples.md`
@@ -37,11 +38,19 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 
 Load lean: one or two references per task, not the whole set. Pick by phase, not by topic:
 
-- Writing/restyling UI: `design-foundations.md` (the concrete scales). It replaces most of `layout-review.md` + `visual-polish.md` + `component-craft.md` for greenfield work; load those only for their deeper guidance when foundations is not enough.
+- Writing/restyling UI: use the project's tokens; load `design-foundations.md` when a foundation is missing or inconsistent. For substantial new screens or redesigns, use `design-judgment.md` to choose composition before styling. Load deeper layout/component guidance only as needed.
 - Finishing UI: `consistency-checklist.md` before reporting done.
 - Auditing: `design-rubric.md` plus one domain/playbook reference.
 
 Do not load `design-foundations.md` and `consistency-checklist.md` at the same time unless you are both building and finishing in one pass.
+
+## Design Judgment and Creative Freedom
+
+Separate requirements from defaults. Accessible controls, readable content, clear task paths, honest state feedback, responsive resilience, and coherent repeated components are requirements. Layout archetypes, scales, palettes, section order, symmetry, density, and signature moments are adjustable design choices.
+
+The reference tables and playbooks are starting hypotheses, not templates or an exhaustive list of valid designs. Let the user's direction, existing product, content, and workflow determine which choices fit. Preserve the purpose of a guideline when changing its form: a different spacing rhythm can still group content clearly; a vivid palette can still establish action priority.
+
+Use references to understand relationships and tradeoffs, then compose for the actual task. Judge originality by product fit and considered decisions, not by forced novelty. A simple conventional interface can be excellent. See `references/design-judgment.md` for contrasting visual studies and an evidence-based refinement loop.
 
 ## Design Execution Contract
 
@@ -49,10 +58,10 @@ For visible frontend work, do a design pass before coding and a critique pass af
 
 Before implementation, decide:
 
-- The foundation values you will use: adopt the project's existing tokens, or set an explicit spacing scale, type ramp, radius tier, shadow system, color roles, control-size scale, and density preset from `references/design-foundations.md`. Commit to these numbers before writing UI so every dimension comes from a scale instead of being invented per element.
-- The screen archetype: workbench, master/detail, command center, hub, wizard, editorial, or mobile task flow.
-- Two plausible layout alternatives for complex screens, then choose the one that best supports task priority, content density, responsiveness, and implementation fit.
-- If creating multiple site/app categories, make their silhouettes visibly different. Do not reuse the same hero/media/cards/metrics formula across portfolio, SaaS, company, ecommerce, and brand pages.
+- The foundation values you will use: adopt the project's tokens or establish coherent roles for spacing, type, radius, elevation, color, and controls. `references/design-foundations.md` supplies defaults; adapt them for brand, density, fluid sizing, and optical balance. Refine values after rendering instead of locking in a poor fit.
+- The screen archetype: consider workbench, master/detail, command center, hub, wizard, editorial, mobile task flow, or a structure derived from the content. Do not force a screen into this list.
+- For complex new screens or redesigns, compare plausible compositions by task priority, content density, responsiveness, and implementation fit. A focused repair can preserve the current layout.
+- If creating multiple site/app categories, let their content and tasks shape their silhouettes. Do not reuse a hero/media/cards/metrics formula by habit or force differences where a shared structure serves the same task.
 - The content hierarchy: primary object, primary action, secondary actions, live/status information, optional metadata.
 - The layout system: grid, gutters, max width, section rhythm, responsive breakpoints, and density.
 - The visual system: type scale, spacing scale, color roles, radius/shadow levels, icon style, and asset strategy.
@@ -78,12 +87,12 @@ After implementation, run the consistency gate (`references/consistency-checklis
 12. For long or ambiguous UI tasks, ground decisions in inspected files, screenshots, docs, or user references. Track assumptions, unknowns, checkpoints, and verification; do not invent constraints or visual evidence.
 13. Prefer in-thread checkpoints. Use scratch files only for long tasks, handoffs, audit matrices, or large visual inventories; keep them temporary, avoid committing unless asked, and summarize conclusions.
 14. Use observed or stated user behavior to guide UX decisions. Infer behavior from product context, workflows, roles, data density, repeated actions, and failure states; if behavior is not observable, state assumptions briefly. Let this shape hierarchy, density, defaults, shortcuts, confirmations, progressive disclosure, empty/error states, and recovery paths.
-15. Prefer a few strong, explainable decisions over many weak flourishes: one focal composition, one primary accent, one radius system, one shadow model, one icon style, and a compact type scale.
+15. Prefer a few strong, explainable decisions over many weak flourishes. Establish clear visual priority and coherent roles for color, type, shape, elevation, and icons; the number and style of those roles should fit the product.
 16. Make delight earned. Add a memorable visual or interaction detail only when it clarifies the product, improves confidence, reveals state, rewards completion, or strengthens brand feel.
 17. Match the design direction to the app type. Do not apply the same expressive style to an admin console, finance tool, AI workbench, ecommerce flow, portfolio, game, and mobile habit app.
-18. Never invent dimensions. Every padding, margin, gap, size, radius, and font value must come from an explicit scale (`references/design-foundations.md`) or the project's tokens. Off-scale one-off values are a defect unless deliberately justified. This is the primary defense against sloppy, inconsistent spacing and sizing.
-19. Keep controls and surfaces consistent. All controls in a group share one height; inputs align with adjacent buttons; sibling cards share identical padding; one radius tier and one shadow system per component family; one density preset per surface.
-20. Refuse the default-basic result. A plain stack of centered cards, a single accent gradient, uniform padding everywhere, and stock section order is a starting point, not a deliverable. Before finishing, ensure the screen has real hierarchy, an intentional focal point, a product-specific detail, and complete states. If it could belong to any product, it is not done.
+18. Avoid accidental dimension drift. Repeated elements should use shared tokens or rules. Custom scales, fluid values, content-driven sizes, and optical corrections are valid when they serve the composition; use `references/design-foundations.md` as a fallback, not a whitelist.
+19. Keep comparable controls and surfaces consistent. Inputs align with adjacent buttons; equivalent cards share padding and style. Different component roles can use different sizes, density, or treatments when their relationship remains clear.
+20. Avoid generic output produced without considering the task. Before finishing, check hierarchy, realistic content, product-specific affordances, and complete states. A simple stack, familiar layout, or restrained palette is valid when it serves the user; do not add decoration or novelty just to appear designed.
 
 ## Workflow
 
@@ -128,7 +137,7 @@ Match the domain:
 
 When the app type and user-provided vibe conflict, let the app type set safety and usability boundaries. For example, make a finance app warm without making it playful, or make an admin tool premium without turning it into a marketing page.
 
-Avoid defaulting to purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or generic stock-style sections.
+Avoid choosing purple-blue gradients, beige monochrome, oversized cards, nested cards, decorative blobs, or stock-style sections by habit. Any treatment should earn its place through brand, content, or interaction needs; it is not forbidden solely because it is familiar.
 
 Choose one signature moment when it fits the product:
 
@@ -154,7 +163,7 @@ Use this fast composition test before coding:
 ### 4. Compose and Implement
 
 - Use the repo's component library, theme tokens, layout primitives, and icons.
-- Prefer strong grids, consistent gutters, and predictable section rhythm. Draw every spacing, size, radius, and type value from the scales in `references/design-foundations.md` unless the existing system defines a different one. Do not hand-tune per-element values.
+- Prefer strong alignment, coherent gutters, and purposeful rhythm. Use shared tokens for repeated elements; adapt scales, fluid sizing, and deliberate offsets to the composition instead of imposing the foundation defaults on every product.
 - Fix control sizing early: choose one control-size scale and one density preset per surface, then apply them to every button, input, and select. Consistent control heights and matching input/button alignment remove most "sloppy" tells before they appear.
 - Keep related controls close and unrelated regions visibly separated.
 - Reserve cards for repeated items, contained tools, and modals; avoid card-in-card layouts.
@@ -187,7 +196,7 @@ A strong result should be:
 - **Purposeful:** the screen's job and primary action are clear.
 - **Composed:** alignment, rhythm, whitespace, and density feel intentional.
 - **Coherent:** colors, typography, icons, borders, radius, shadows, and motion belong to one system.
-- **Consistent:** spacing, control sizes, alignment, and tokens are uniform; every value traces to a scale, with no ad-hoc padding or mismatched sizing.
+- **Consistent:** comparable components share spacing, sizing, and style rules; differences express role, content, or intentional composition rather than accidental drift.
 - **Resilient:** realistic data, long text, empty states, errors, loading, permissions, and mobile layouts do not break it.
 - **Usable:** users can start, complete, recover, and continue without guessing.
 - **Distinctive:** it fits the product instead of looking like a generic template.

@@ -25,7 +25,7 @@ Use taste as disciplined selection, not extra styling.
 
 1. Name the desired reaction: trust, momentum, precision, calm, play, drama, craft, or warmth.
 2. Calibrate the reaction to the app type and user stakes.
-3. Pick one signature moment that creates that reaction.
+3. Decide whether a signature moment helps create that reaction. Quiet precision can be the whole direction; do not add a spectacle to satisfy a quota.
 4. Make the signature moment product-specific: real data, object, workflow, status, domain metaphor, or meaningful imagery.
 5. Suppress nearby noise so the moment has contrast.
 6. Remove any effect that does not survive realistic data, mobile, loading, empty, and error states.
@@ -56,7 +56,9 @@ When two outputs share the same broad site type family, identify what must diffe
 - **Silhouette:** editorial manifesto, workbench, proof stack, product demo, map, case wall, comparison grid, timeline, or immersive media.
 - **Voice:** personal, operational, institutional, persuasive, playful, technical, or cinematic.
 
-If the subject and proof differ but the silhouette is the same, redesign the structure. Do not rely on palette changes to create category distinction.
+If the silhouette ignores meaningful differences in subject, proof, or task, reconsider it. Shared structure can be appropriate; changing colors alone cannot fix a poor content model, and forced novelty cannot improve a good one.
+
+For contrasting composition studies, reference adaptation, and deciding which visual risks to take, read [Design Judgment](design-judgment.md).
 
 ## Vibe Translations
 

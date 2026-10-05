@@ -66,7 +66,7 @@ Impact:
 Fix:
 
 - Replace abstract art with product, place, object, or result imagery.
-- Make H1 literal and move value proposition into support copy.
+- Make the offering clear through headline, supporting copy, and imagery together; keep an expressive headline when the context makes it understandable.
 - Add proof near the CTA and reveal the next section.
 
 ## Example 5: Broken Mobile Table
@@ -82,6 +82,6 @@ Impact:
 
 Fix:
 
-- Convert rows into mobile cards with identifier/status/key metric/action.
+- Use mobile cards with identifier/status/key metric/action when record inspection dominates; retain a usable scrollable table when cross-row comparison is the task.
 - Keep overflow menu visible.
 - Preserve filters and sort state above the list.
