@@ -38,6 +38,7 @@ Cover states that are likely for the component or flow:
 - Provide helper text only where it removes ambiguity.
 - Keep validation specific and actionable.
 - Preserve user input after failed submit.
+- For affected forms, check input type and autocomplete, keyboard or password-manager paste, and whether failed submission takes the user to an actionable error. For a save flow, test that pending feedback prevents duplicate submission and failure leaves the form usable.
 - Make submit disabled only when the user understands why, or show errors on submit.
 - For long forms, keep save/cancel available near the end or in a sticky footer.
 
@@ -53,7 +54,7 @@ Cover states that are likely for the component or flow:
 
 - Use native buttons, links, inputs, and selects when possible.
 - Ensure visible focus states.
-- Ensure controls are reachable and usable by keyboard.
+- Ensure controls are reachable and usable by keyboard. Tab through changed sticky regions, dialogs, and menus to check that overlays do not cover focus. Verify focus returns to the trigger or next meaningful control on close.
 - Pair icon-only controls with accessible labels and visual tooltips when helpful.
 - Do not use color alone to communicate status.
 - Check contrast for text, placeholder text, disabled text, icons, and focus rings.
@@ -75,7 +76,7 @@ Cover states that are likely for the component or flow:
 
 When possible:
 
-- Run the app locally if needed and permitted by the project instructions.
+- Use an available preview. Start a local server only when explicitly requested.
 - Use browser automation or screenshots for visual verification.
 - Test at mobile and desktop viewport sizes.
 - Click the primary flow manually or with automation.
@@ -105,5 +106,7 @@ When asked to review UI/UX, lead with concrete findings:
 - **Issue:** what is broken or weak.
 - **Impact:** why users will struggle or why the design feels less polished.
 - **Fix:** specific change to make.
+
+Include a source location when code confirms the cause, or give the route, state, and reproduction steps when the issue is verified in the browser. Check only the guidance relevant to the requested surface. [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md)
 
 Avoid vague feedback like "make it cleaner" unless paired with exact spacing, hierarchy, grouping, or component changes.

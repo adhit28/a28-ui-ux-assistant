@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Capture quick UI audit evidence with Playwright when available.
 
-Outputs screenshots plus a JSON report containing console errors, horizontal
-overflow, and small tap target findings across common viewports.
+Outputs screenshots and a JSON report with console and page errors, horizontal
+overflow, and small tap target observations across common viewports.
 """
 
 import argparse
 import asyncio
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -22,15 +23,45 @@ DEFAULT_VIEWPORTS = {
 }
 
 
+CHECKS_SCRIPT = """(minTarget) => {
+    const doc = document.documentElement;
+    const body = document.body;
+    const overflow = Math.max(doc.scrollWidth, body ? body.scrollWidth : 0) - doc.clientWidth;
+    const selectors = 'button,a,input,select,textarea,[role="button"],[tabindex]:not([tabindex="-1"])';
+    const smallTargets = [...document.querySelectorAll(selectors)]
+      .map((el) => {
+        const rect = el.getBoundingClientRect();
+        const style = window.getComputedStyle(el);
+        const label = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || el.id || el.name || el.tagName).trim();
+        return {
+          label: label.slice(0, 80),
+          tag: el.tagName.toLowerCase(),
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+          visible: rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none'
+        };
+      })
+      .filter((item) => item.visible && (item.width < minTarget || item.height < minTarget))
+      .slice(0, 50);
+    return {
+      title: document.title,
+      viewport: { width: doc.clientWidth, height: window.innerHeight },
+      scrollWidth: Math.max(doc.scrollWidth, body ? body.scrollWidth : 0),
+      horizontalOverflow: Math.max(0, Math.round(overflow)),
+      smallTargets
+    };
+}"""
+
+
 def parse_viewport(value):
-    if "=" not in value or "x" not in value:
+    match = re.fullmatch(r"([a-zA-Z0-9][a-zA-Z0-9._-]*)=([0-9]+)[xX]([0-9]+)", value)
+    if not match:
         raise argparse.ArgumentTypeError("Use label=WIDTHxHEIGHT, e.g. mobile=390x844")
-    label, size = value.split("=", 1)
-    width, height = size.lower().split("x", 1)
-    try:
-        return label, (int(width), int(height))
-    except ValueError as exc:
-        raise argparse.ArgumentTypeError("Viewport dimensions must be integers") from exc
+    label, width, height = match.groups()
+    dimensions = (int(width), int(height))
+    if min(dimensions) < 1:
+        raise argparse.ArgumentTypeError("Viewport dimensions must be positive")
+    return label, dimensions
 
 
 def build_parser():
@@ -53,7 +84,17 @@ def build_parser():
         "--wait",
         type=int,
         default=1500,
-        help="Milliseconds to wait after page load before checks.",
+        help="Optional settling time in milliseconds after navigation and readiness checks.",
+    )
+    parser.add_argument(
+        "--ready-selector",
+        help="Playwright selector for a visible element that signals the intended view is ready.",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=30000,
+        help="Maximum wait for individual navigation, readiness, and screenshot operations in milliseconds.",
     )
     parser.add_argument(
         "--full-page",
@@ -71,7 +112,7 @@ def build_parser():
 
 async def audit(args):
     try:
-        from playwright.async_api import async_playwright
+        from playwright.async_api import Error, async_playwright
     except ImportError:
         print(
             "Playwright is not installed for this Python. Install it or use available MCP/browser tools.",
@@ -89,76 +130,80 @@ async def audit(args):
     }
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        try:
+            browser = await p.chromium.launch()
+        except Error as exc:
+            print(f"Could not start Playwright Chromium: {exc}", file=sys.stderr)
+            return 2
+
         try:
             for label, (width, height) in viewports.items():
-                page = await browser.new_page(viewport={"width": width, "height": height})
+                page = None
                 console_messages = []
-                page.on(
-                    "console",
-                    lambda msg: console_messages.append(
-                        {"type": msg.type, "text": msg.text[:500]}
-                    ),
-                )
-                response = await page.goto(args.url, wait_until="networkidle")
-                await page.wait_for_timeout(args.wait)
-                screenshot_path = out_dir / f"{label}.png"
-                await page.screenshot(path=str(screenshot_path), full_page=args.full_page)
-
-                checks = await page.evaluate(
-                    """(minTarget) => {
-                        const doc = document.documentElement;
-                        const body = document.body;
-                        const overflow = Math.max(doc.scrollWidth, body ? body.scrollWidth : 0) - doc.clientWidth;
-                        const selectors = 'button,a,input,select,textarea,[role="button"],[tabindex]:not([tabindex="-1"])';
-                        const smallTargets = [...document.querySelectorAll(selectors)]
-                          .map((el) => {
-                            const rect = el.getBoundingClientRect();
-                            const style = window.getComputedStyle(el);
-                            const label = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || el.id || el.name || el.tagName).trim();
-                            return {
-                              label: label.slice(0, 80),
-                              tag: el.tagName.toLowerCase(),
-                              width: Math.round(rect.width),
-                              height: Math.round(rect.height),
-                              visible: rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none'
-                            };
-                          })
-                          .filter((item) => item.visible && (item.width < minTarget || item.height < minTarget))
-                          .slice(0, 50);
-                        return {
-                          title: document.title,
-                          viewport: { width: doc.clientWidth, height: window.innerHeight },
-                          scrollWidth: Math.max(doc.scrollWidth, body ? body.scrollWidth : 0),
-                          horizontalOverflow: Math.max(0, Math.round(overflow)),
-                          smallTargets
-                        };
-                    }""",
-                    args.tap_target,
-                )
-
-                report["viewports"][label] = {
+                page_errors = []
+                result = {
                     "size": {"width": width, "height": height},
-                    "status": response.status if response else None,
-                    "screenshot": str(screenshot_path),
-                    "consoleErrors": [
-                        item for item in console_messages if item["type"] in {"error", "warning"}
-                    ][:50],
-                    "checks": checks,
+                    "status": None,
+                    "screenshot": None,
+                    "checks": None,
                 }
-                await page.close()
+                report["viewports"][label] = result
+
+                try:
+                    page = await browser.new_page(viewport=result["size"])
+                    page.set_default_timeout(args.timeout)
+                    page.on(
+                        "console",
+                        lambda msg, messages=console_messages: messages.append(
+                            {"type": msg.type, "text": msg.text[:500]}
+                        ),
+                    )
+                    page.on(
+                        "pageerror", lambda error, errors=page_errors: errors.append(str(error)[:500])
+                    )
+                    response = await page.goto(args.url, wait_until="domcontentloaded")
+                    result["status"] = response.status if response else None
+                    if args.ready_selector:
+                        await page.locator(args.ready_selector).first.wait_for(state="visible")
+                    if args.wait:
+                        await page.wait_for_timeout(args.wait)
+                    screenshot_path = out_dir / f"{label}.png"
+                    await page.screenshot(path=str(screenshot_path), full_page=args.full_page)
+                    result["screenshot"] = str(screenshot_path)
+                    result["checks"] = await page.evaluate(CHECKS_SCRIPT, args.tap_target)
+                except Error as exc:
+                    result["error"] = str(exc)
+                finally:
+                    if page is not None:
+                        try:
+                            await page.close()
+                        except Error as exc:
+                            result.setdefault("error", str(exc))
+                    result["consoleErrors"] = [
+                        item for item in console_messages if item["type"] in {"error", "warning"}
+                    ][:50]
+                    result["pageErrors"] = page_errors[:50]
         finally:
-            await browser.close()
+            try:
+                await browser.close()
+            except Error as exc:
+                report["error"] = f"Could not close Chromium: {exc}"
 
     report_path = out_dir / "report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(str(report_path))
-    return 0
+    has_errors = "error" in report or any("error" in result for result in report["viewports"].values())
+    return 1 if has_errors else 0
 
 
 def main():
     parser = build_parser()
     args = parser.parse_args()
+    labels = [label.casefold() for label, _ in args.viewport or []]
+    if len(labels) != len(set(labels)):
+        parser.error("--viewport labels must be unique, ignoring case")
+    if args.wait < 0 or args.timeout < 1 or args.tap_target < 1:
+        parser.error("--wait must be non-negative; --timeout and --tap-target must be positive")
     raise SystemExit(asyncio.run(audit(args)))
 
 

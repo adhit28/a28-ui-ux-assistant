@@ -28,6 +28,8 @@ For existing UI, prefer screenshot-first review before giving final design judgm
 7. Capture screenshots when visual quality or broken layout is the question.
 8. Summarize exact viewports, flows, and states tested.
 
+Use the [UI audit helper](../scripts/ui_audit.py) against an available URL when its Python Playwright package and Chromium headless shell are already installed. For client-rendered pages use `--ready-selector` with an element that becomes visible after the intended view is ready. `--timeout` bounds navigation, readiness, and screenshot waits. The report separates console warnings/errors, uncaught page errors, and incomplete viewport checks. Exit status 1 indicates an incomplete viewport or a browser cleanup error. The report retains completed captures. Review screenshots and reported observations before assigning severity. [Playwright navigation API](https://playwright.dev/python/docs/api/class-page#page-goto)
+
 Recommended viewport set:
 
 - 360x740 mobile

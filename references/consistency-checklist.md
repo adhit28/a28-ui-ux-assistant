@@ -1,14 +1,14 @@
 # Consistency Checklist
 
-A mandatory pre-completion gate. Run it before reporting any visible UI work as done. It exists to catch the exact failures that make output look "too basic" or "sloppy": inconsistent padding, mismatched sizes, off-grid alignment, and drifting styles.
+Before handing off a visible UI change, check the components, states, and nearby layout it affects. For a broad redesign, check the full surface.
 
 Do not skip this because the code "looks fine." Most inconsistency is invisible while writing and obvious once rendered. Prefer to verify against the actual rendered UI or the source values, not memory.
 
 ## How to Run It
 
-1. Grep/scan your own output for the specific tells below.
-2. Fix every failure. Do not report "minor spacing could be improved" — fix it.
-3. If a value is off-scale on purpose, keep it but be ready to justify it.
+1. Inspect the affected output for the checks below.
+2. Correct in-scope findings during implementation. During an audit, record the issue and its evidence.
+3. Keep deliberate exceptions that fit the project's design system or the user’s direction.
 
 Check consistency against the project's system or the chosen direction, not against one prescribed aesthetic. Custom scales, fluid values, multiple brand colors, asymmetric composition, and different density by region are valid when coherent. Correct accidental inconsistencies; do not flatten meaningful variation into uniform styling. Accessibility and state/recovery checks still apply to every direction.
 
@@ -71,4 +71,4 @@ rg -n "p[trblxy]?-[0-9]+|gap-[0-9]+|m[trblxy]?-[0-9]+" <files>  # compare spacin
 
 ## Verdict
 
-Only report the UI as done when every box is checked or every exception is deliberate and justified. If you could not verify some boxes (no browser/render access), say which ones and why, rather than implying they pass.
+Report any unresolved findings the user needs to know about. Identify applicable checks you could not verify and what evidence was unavailable.

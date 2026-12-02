@@ -15,6 +15,8 @@ For example: "Dispatchers scan exceptions repeatedly, so lead with a compact pri
 
 For an ambiguous redesign, compare genuinely different compositions before committing: changing the information priority, work area, or navigation is more useful than changing a card's color. Keep this lightweight; implement the chosen direction, not a collection of alternatives the user did not request.
 
+Before building a substantial new screen, replace the product name in the sketch with one from a different domain. If the sketch still serves that different product unchanged, improve one decision tied to this brief: feature the object users work with, surface the data they compare, or put the next decision in the area they already scan. With real content in place, retain dividers, labels, numbering, and motion where they show grouping, order, or a change of state. [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)
+
 ## Read a Reference for Its Reasoning
 
 Use the user's references first when provided. Seek additional references only when they resolve a specific uncertainty; browsing inspiration is not required for every task. Prefer relevant rendered products and complete flows over isolated beauty shots when evaluating usability.

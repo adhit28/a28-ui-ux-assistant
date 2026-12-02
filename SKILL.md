@@ -54,9 +54,9 @@ Use references to understand relationships and tradeoffs, then compose for the a
 
 ## Design Execution Contract
 
-For visible frontend work, do a design pass before coding and a critique pass after rendering.
+For a new screen or substantial redesign, do a design pass before coding and a critique pass after rendering. For a focused repair, identify the intended behavior, reuse the existing design rules, and verify the affected components.
 
-Before implementation, decide:
+For a new screen or substantial redesign, decide:
 
 - The foundation values you will use: adopt the project's tokens or establish coherent roles for spacing, type, radius, elevation, color, and controls. `references/design-foundations.md` supplies defaults; adapt them for brand, density, fluid sizing, and optical balance. Refine values after rendering instead of locking in a poor fit.
 - The screen archetype: consider workbench, master/detail, command center, hub, wizard, editorial, mobile task flow, or a structure derived from the content. Do not force a screen into this list.
@@ -69,7 +69,7 @@ Before implementation, decide:
 - The domain fit: how the app type should shape density, tone, visual energy, component choices, imagery, and motion.
 - The failure states: empty, loading, error, long text, permissions, offline, and mobile overflow.
 
-After implementation, run the consistency gate (`references/consistency-checklist.md`) and fix every failure — required for any visible UI change, browser or not. Then inspect the rendered UI when tools are available and revise at least once if hierarchy, spacing, alignment, responsiveness, or polish is weak. Do not report complete while a gate item fails or while a practical browser check is skipped.
+After implementation, apply `references/consistency-checklist.md` to the changed UI and nearby behavior the change could affect. Fix regressions and in-scope failures. In an audit, report findings and evidence. Use rendered checks when an authorized preview and browser are available, and identify any checks you could only assess in source.
 
 ## Core Rules
 
@@ -164,7 +164,7 @@ Use this fast composition test before coding:
 
 - Use the repo's component library, theme tokens, layout primitives, and icons.
 - Prefer strong alignment, coherent gutters, and purposeful rhythm. Use shared tokens for repeated elements; adapt scales, fluid sizing, and deliberate offsets to the composition instead of imposing the foundation defaults on every product.
-- Fix control sizing early: choose one control-size scale and one density preset per surface, then apply them to every button, input, and select. Consistent control heights and matching input/button alignment remove most "sloppy" tells before they appear.
+- For a new or substantially redesigned surface, choose control sizes and density early. For a focused repair, align affected controls with the established sizing rules and check related elements for regressions.
 - Keep related controls close and unrelated regions visibly separated.
 - Reserve cards for repeated items, contained tools, and modals; avoid card-in-card layouts.
 - Use stable dimensions, aspect ratios, or min/max constraints for fixed-format UI.
@@ -178,13 +178,13 @@ Use this fast composition test before coding:
 
 Before finalizing visible UI work:
 
-- Run the full consistency gate in `references/consistency-checklist.md`. Fix every failure; do not merely note it. This step is required even without a browser.
+- Apply the consistency gate to the requested scope, using source checks where rendering is unavailable.
 - Check at least one mobile and one desktop viewport when tools are available.
 - Confirm the primary action is obvious and works.
 - Check for overlap, clipping, wrapping, unintended horizontal scroll, and hidden controls.
-- Review empty, loading, disabled, and error states.
+- Review the empty, loading, disabled, and error states relevant to the changed flow.
 - Check console/runtime issues when browser tools are available.
-- Compare the rendered result against the design execution contract. If it reads as generic, flat, cluttered, or template-like, revise composition before reporting completion.
+- Compare the rendered result with the requested design change. For a new or substantially redesigned screen, revise the composition if the hierarchy or product focus falls short.
 - Report what was verified and any limits.
 
 For long tasks, checkpoint after context review, design direction, implementation, and verification: evidence used, uncertainty, and next validation.
