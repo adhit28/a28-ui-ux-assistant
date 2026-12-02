@@ -54,22 +54,15 @@ Use references to understand relationships and tradeoffs, then compose for the a
 
 ## Design Execution Contract
 
-For a new screen or substantial redesign, do a design pass before coding and a critique pass after rendering. For a focused repair, identify the intended behavior, reuse the existing design rules, and verify the affected components.
+For a new screen or redesign, decide the content hierarchy and composition before choosing components or writing code. Scale the design pass to the scope. For a focused repair, identify the intended behavior, reuse the existing design rules, and verify the affected components.
 
-For a new screen or substantial redesign, decide:
+1. **Lead with the user's primary object and decision.** Identify what they came to inspect, compare, create, or change. Give it the most useful space in the first viewport and place the next action, relevant status, and supporting information where the decision happens.
+2. **Sketch with representative content.** Use the actual headline, labels, images, and data when available. Use realistic examples for missing content and let its length, density, and proportions shape the layout. Plan for the relevant long, dense, empty, loading, error, permission, and offline states as part of the design.
+3. **Choose the composition.** When the structure is meaningfully open, sketch two different arrangements using the same content. Change the reading order, navigation, or main work area. Choose based on the task, content density, and responsive behavior. Establish the grid, gutters, maximum width, and rhythm, then decide what stays primary on narrow screens. Use [Design Judgment](references/design-judgment.md) for examples.
+4. **Turn brand intent into visual choices.** Use the project's tokens and assets where they exist. Define the roles of typography, color, spacing, radius, elevation, icons, imagery, and control sizing for the chosen composition. For a calm, precise operations screen, use aligned tabular numbers, compact spacing for repeated data, and distinct colors for meaningful status changes. Use [Design Foundations](references/design-foundations.md) when the project needs defaults.
+5. **Give one distinctive detail a job.** When it helps the task, choose a visual or interaction detail that clarifies a decision or state, then keep supporting areas quiet. An inventory row can show current stock and its reorder threshold on a shared scale so the user can see how close it is to running out.
 
-- The foundation values you will use: adopt the project's tokens or establish coherent roles for spacing, type, radius, elevation, color, and controls. `references/design-foundations.md` supplies defaults; adapt them for brand, density, fluid sizing, and optical balance. Refine values after rendering instead of locking in a poor fit.
-- The screen archetype: consider workbench, master/detail, command center, hub, wizard, editorial, mobile task flow, or a structure derived from the content. Do not force a screen into this list.
-- For complex new screens or redesigns, compare plausible compositions by task priority, content density, responsiveness, and implementation fit. A focused repair can preserve the current layout.
-- If creating multiple site/app categories, let their content and tasks shape their silhouettes. Do not reuse a hero/media/cards/metrics formula by habit or force differences where a shared structure serves the same task.
-- The content hierarchy: primary object, primary action, secondary actions, live/status information, optional metadata.
-- The layout system: grid, gutters, max width, section rhythm, responsive breakpoints, and density.
-- The visual system: type scale, spacing scale, color roles, radius/shadow levels, icon style, and asset strategy.
-- The art direction: the emotional intent, signature visual moment, restraint rules, and what must remain quiet.
-- The domain fit: how the app type should shape density, tone, visual energy, component choices, imagery, and motion.
-- The failure states: empty, loading, error, long text, permissions, offline, and mobile overflow.
-
-After implementation, apply `references/consistency-checklist.md` to the changed UI and nearby behavior the change could affect. Fix regressions and in-scope failures. In an audit, report findings and evidence. Use rendered checks when an authorized preview and browser are available, and identify any checks you could only assess in source.
+For a new screen or substantial redesign, critique the rendered result. After implementation, apply `references/consistency-checklist.md` to the changed UI and nearby behavior the change could affect. Fix regressions and in-scope failures. In an audit, report findings and evidence. Use rendered checks when an authorized preview and browser are available, and identify any checks you could only assess in source.
 
 ## Core Rules
 
@@ -119,7 +112,7 @@ If the user gives vibe-based guidance like "more premium", "cinematic", "alive",
 - Interaction strategy: feedback, motion, progressive disclosure, and state emphasis.
 - Constraints: what to avoid so the result does not become generic decoration.
 
-Infer and act for low-risk visual direction. Offer 2-3 concepts for full redesigns or brand-defining work. Ask a clarifying question only when audience, product purpose, or hard brand constraints are unknowable and materially affect the outcome.
+Infer and act for low-risk visual direction. For a full redesign or brand-defining work, present options when the direction is open and the user's choice would materially change the outcome. Ask a clarifying question only when audience, product purpose, or hard brand constraints are unknowable and materially affect the outcome.
 
 ### 3. Choose Direction
 
