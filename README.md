@@ -32,6 +32,10 @@ Use $a28-ui-ux-assistant to audit this page for hierarchy, responsive-layout,
 and interaction-state issues. Report evidence and recommended fixes only.
 ```
 
+## Token Usage
+
+Using this skill can increase input-token usage when an agent loads its instructions or reads optional references. The amount depends on the task and what the agent reads. For focused tasks, the agent can limit reference reads to the relevant sections.
+
 ## Requirements and Scope
 
 This is an instruction package for a coding agent, not a design tool, component library, or hosted service. It does not replace user research, brand strategy, accessibility conformance testing, or product decisions that require stakeholder input.
