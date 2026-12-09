@@ -34,13 +34,17 @@ Keep the main workflow lightweight. Load only the references needed for the curr
 - Framework-specific implementation choices: `references/framework-recipes.md`
 - Screenshot critique examples: `references/screenshot-review-examples.md`
 - Domain playbooks: `references/saas-dashboard-playbook.md`, `references/forms-playbook.md`, `references/landing-page-playbook.md`, `references/mobile-ui-playbook.md`, `references/data-table-playbook.md`, `references/ai-interface-playbook.md`
+- UX research, standards, or evidence for a specific design decision or audit finding. Read the relevant section of [UX Practices](references/ux-practices.md).
+- Style selection when a new direction is open or the user asks for options. Use [Visual Style Catalog](references/visual-style-catalog.md) to match the task, surface, and brand to suitable directions and verify their tradeoffs.
 - Optional automated UI checks: run `scripts/ui_audit.py` when Playwright is available and the user wants screenshot/viewport evidence.
 
-Load lean: one or two references per task, not the whole set. Pick by phase, not by topic:
+Start with one or two references for the current phase:
 
 - Writing/restyling UI: use the project's tokens; load `design-foundations.md` when a foundation is missing or inconsistent. For substantial new screens or redesigns, use `design-judgment.md` to choose composition before styling. Load deeper layout/component guidance only as needed.
 - Finishing UI: `consistency-checklist.md` before reporting done.
 - Auditing: `design-rubric.md` plus one domain/playbook reference.
+
+Skip the research references when the existing design system or a focused playbook already answers the question. For routine fixes, follow the established visual direction.
 
 Do not load `design-foundations.md` and `consistency-checklist.md` at the same time unless you are both building and finishing in one pass.
 
