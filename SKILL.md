@@ -74,7 +74,7 @@ For a new screen or substantial redesign, critique the rendered result. After im
 ## Core Rules
 
 1. Start from the product context: audience, primary task, user behavior, density, brand tone, data complexity, and device constraints.
-2. Inspect the existing app before changing UI. Preserve design systems, components, tokens, routes, state patterns, translations, and accessibility conventions unless a redesign is requested.
+2. **Prioritize reuse in implementation.** Inspect the existing UI before writing markup or styles. Reuse the same existing component or template for equivalent UI across controls, content, layouts, and states. Share existing style rules when only presentation matches. Use supported props or variants for specific content, actions, and styling. Preserve the existing design system, routes, state patterns, translations, and accessibility conventions within the scope of the request.
 3. Design the usable experience first. Avoid marketing filler when the request is for an app, tool, dashboard, or workflow.
 4. When direction is vague or abstract, infer a concrete design strategy from context, state only high-impact assumptions briefly, and proceed unless the ambiguity creates real product risk.
 5. Establish one clear focal point per screen. Secondary actions, metadata, and controls must support the primary task.
@@ -162,7 +162,7 @@ Use this fast composition test before coding:
 
 ### 4. Compose and Implement
 
-- Use the repo's component library, theme tokens, layout primitives, and icons.
+- Trace nearby equivalents to their components and CSS or utility classes. Start with the repo's layout primitives and icons. Use [Shared Components and Styles](references/component-craft.md#shared-components-and-styles) when deciding what to share.
 - Prefer strong alignment, coherent gutters, and purposeful rhythm. Use shared tokens for repeated elements; adapt scales, fluid sizing, and deliberate offsets to the composition instead of imposing the foundation defaults on every product.
 - For a new or substantially redesigned surface, choose control sizes and density early. For a focused repair, align affected controls with the established sizing rules and check related elements for regressions.
 - Keep related controls close and unrelated regions visibly separated.

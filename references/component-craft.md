@@ -71,6 +71,25 @@ Guidelines:
 - Avoid mixing multiple radius scales, icon weights, shadow styles, or border treatments.
 - Use semantic color names when possible: success, warning, danger, info, primary, muted.
 
+## Shared Components and Styles
+
+Trace an existing equivalent to its component, styles, tokens, and interaction states. Follow the project's established styling conventions. Share the smallest unit that should stay in sync.
+
+| What should stay in sync | What to reuse |
+| --- | --- |
+| A design value or theme role | An existing token, theme value, or CSS custom property. |
+| Presentation or layout across elements | An existing layout primitive, scoped CSS class, utility recipe, or visual variant. Keep common declarations in one place. |
+| Markup, semantics, and interaction states | The existing component or template. Pass in content and actions, and use a purpose-named variant for intentional differences. |
+
+Reusing the same rule or component lets a single change update equivalent instances and reduces drift in spacing, styling, and states. When the current change introduces a repeated pattern and no existing implementation fits, define the smallest shared component, template, or style at the nearest common scope. Keep one-off layouts and independently changing patterns local. Prefer native controls and CSS layout where they meet the need. Add wrappers, JavaScript, or dependencies only when they serve a concrete requirement.
+
+- **Repeated structure and behavior.** Render more customer cards, list rows, field groups, or empty states through the existing component or template. Pass each instance its own content, data, or action. A matching footer **Save** uses the existing button variant and preserves the intended form association.
+- **Shared layout.** When different sections should keep the same gutters, reuse the container, spacing token, or scoped layout rule. Keep each section's content structure appropriate to its purpose.
+
+- **Shared styling.** A **Save** action and a **View report** link can share sizing and focus styles. Use a native button and an anchor with an `href` so each retains its expected behavior.
+
+When changing a shared component or style, check the affected uses at relevant sizes and states. Use a scoped variant when the change applies to a subset of callers and existing variants cannot express it.
+
 ## Motion and Feedback
 
 - Keep common UI transitions short: usually 120-240ms.

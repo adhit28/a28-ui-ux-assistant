@@ -45,6 +45,7 @@ rg -n "p[trblxy]?-[0-9]+|gap-[0-9]+|m[trblxy]?-[0-9]+" <files>  # compare spacin
 
 ## Style / Token Consistency
 
+- [ ] Inspect imports, repeated markup, variants, and style definitions for equivalent UI across the changed files. Share components, templates, or style rules at the level that should stay in sync. Check semantics, states, and responsive behavior for affected uses.
 - [ ] Shape roles are consistent per component family; nested surface corners account for inset spacing, with unrelated pills/controls assessed by role.
 - [ ] One shadow system; no border+shadow+gradient+glow pile-ups.
 - [ ] Brand, action, data, and status colors have clear roles; multiple accents preserve hierarchy and unambiguous warnings.
