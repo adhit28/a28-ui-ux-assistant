@@ -24,6 +24,10 @@ For meaningful visual edits, preserve a safe baseline before editing when feasib
 
 For long or ambiguous work, ground decisions in inspected files, screenshots, documentation or user references. Track evidence, assumptions, uncertainties and next checks in the thread after context review, design direction, implementation and verification. Reserve temporary scratch files for lengthy work, handoffs, audit matrices or large visual inventories. Summarize conclusions and keep scratch files out of commits unless requested.
 
+For every new file, follow project instructions, tooling and nearby examples for naming and placement. Reuse folders and leave unrelated files in place.
+
+Keep drafts and raw captures in a private task folder outside the project with separate before/after paths. Reuse the project’s existing external report folder and layout across skills. Otherwise use the sibling `<project>-reports/ui-comparison/YYYY-MM-DD/` for approved HTML comparisons. Use unique filenames. Keep evidence and reports out of commits and deployments.
+
 ## Make design decisions
 
 **Understand the task.** Identify the audience, entry point, primary action, success moment and path to completion. Consider frequency, repeated actions, interruptions, mistakes and recovery. Use observed or stated behavior first. When needed, infer it from roles, workflows, data density and failure modes. State consequential assumptions briefly. Let them guide defaults, shortcuts, confirmations, disclosure and recovery.

@@ -10,7 +10,7 @@ import asyncio
 import json
 import re
 import sys
-from datetime import datetime
+import tempfile
 from pathlib import Path
 
 
@@ -72,7 +72,7 @@ def build_parser():
     parser.add_argument(
         "--out",
         default=None,
-        help="Output directory. Defaults to ./ui-audit-YYYYmmdd-HHMMSS",
+        help="Fresh evidence directory. Defaults to a private system temporary directory.",
     )
     parser.add_argument(
         "--viewport",
@@ -110,6 +110,22 @@ def build_parser():
     return parser
 
 
+def evidence_directory(output, labels):
+    if output:
+        folder = Path(output).expanduser()
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        for name in ["report.json", *(f"{label}.png" for label in labels)]:
+            target = folder / name
+            if target.exists() or target.is_symlink():
+                raise FileExistsError(f"Choose a fresh --out directory. Found {target}")
+        return folder
+
+    temp = Path(tempfile.gettempdir()).resolve()
+    if Path.cwd() in (temp, *temp.parents) or any((p / ".git").exists() for p in (temp, *temp.parents)):
+        raise ValueError("Choose a fresh --out directory outside the project.")
+    return Path(tempfile.mkdtemp(prefix="ui-audit-", dir=temp))
+
+
 async def audit(args):
     try:
         from playwright.async_api import Error, async_playwright
@@ -120,9 +136,8 @@ async def audit(args):
         )
         return 2
 
-    out_dir = Path(args.out or f"ui-audit-{datetime.now().strftime('%Y%m%d-%H%M%S')}")
-    out_dir.mkdir(parents=True, exist_ok=True)
     viewports = dict(args.viewport or DEFAULT_VIEWPORTS.items())
+    out_dir = evidence_directory(args.out, viewports)
     report = {
         "url": args.url,
         "outDir": str(out_dir),
@@ -131,7 +146,7 @@ async def audit(args):
 
     async with async_playwright() as p:
         try:
-            browser = await p.chromium.launch()
+            browser = await p.chromium.launch(chromium_sandbox=True)
         except Error as exc:
             print(f"Could not start Playwright Chromium: {exc}", file=sys.stderr)
             return 2
@@ -168,7 +183,9 @@ async def audit(args):
                     if args.wait:
                         await page.wait_for_timeout(args.wait)
                     screenshot_path = out_dir / f"{label}.png"
-                    await page.screenshot(path=str(screenshot_path), full_page=args.full_page)
+                    pixels = await page.screenshot(full_page=args.full_page)
+                    with screenshot_path.open("xb") as capture:
+                        capture.write(pixels)
                     result["screenshot"] = str(screenshot_path)
                     result["checks"] = await page.evaluate(CHECKS_SCRIPT, args.tap_target)
                 except Error as exc:
@@ -190,7 +207,8 @@ async def audit(args):
                 report["error"] = f"Could not close Chromium: {exc}"
 
     report_path = out_dir / "report.json"
-    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    with report_path.open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2)
     print(str(report_path))
     has_errors = "error" in report or any("error" in result for result in report["viewports"].values())
     return 1 if has_errors else 0
@@ -204,7 +222,10 @@ def main():
         parser.error("--viewport labels must be unique, ignoring case")
     if args.wait < 0 or args.timeout < 1 or args.tap_target < 1:
         parser.error("--wait must be non-negative; --timeout and --tap-target must be positive")
-    raise SystemExit(asyncio.run(audit(args)))
+    try:
+        raise SystemExit(asyncio.run(audit(args)))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

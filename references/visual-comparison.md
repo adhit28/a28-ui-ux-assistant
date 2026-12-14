@@ -18,18 +18,21 @@ Keep normal visual and interaction checks automatic within the user's permission
 
 ## Generate after opt-in
 
-The [generator](../scripts/generate_comparison.py) needs Python 3 and Pillow. Run it from the skill folder with a new output filename outside the repository. Use the task’s approved output location. Replace these illustrative values with observed evidence.
+The [generator](../scripts/generate_comparison.py) needs Python 3 and Pillow. Run it from the target checkout or specify its root as below. For a non-Git project specify the project directory. Use the approved captures from the task’s private workspace. Replace the illustrative values with observed evidence.
 
 ```sh
-python3 scripts/generate_comparison.py --approved \
+python3 scripts/generate_comparison.py --approved --project-root "$PROJECT_ROOT" \
   --title "Order filters" \
-  --pair "Desktop · 1280 × 800" /tmp/before/desktop.png /tmp/after/desktop.png \
-  --pair "Phone · 390 × 844" /tmp/before/phone.png /tmp/after/phone.png \
+  --pair "Desktop · 1280 × 800" "$WORK/before/desktop.png" "$WORK/after/desktop.png" \
+  --pair "Phone · 390 × 844" "$WORK/before/phone.png" "$WORK/after/phone.png" \
   --change "Moved status below search on phones to keep Reset visible." \
   --check "Search, reset and keyboard navigation passed at both widths." \
-  --limit "Tablet layout was outside the requested scope." \
-  --out /tmp/order-filters.html
+  --limit "Tablet layout was outside the requested scope."
 ```
+
+Check project instructions and established destinations first. Reuse one existing external report folder and its layout across tasks and skills. Pass `--reports-dir` with that existing folder and `--out` with a new HTML path inside it to follow custom conventions. With only `--reports-dir`, the generator puts one uniquely named file directly in the chosen folder. Leave historical files in place. If several locations are plausible, confirm the intended one before writing.
+
+The generator prints the new path. By default it shares one sibling `<project>-reports/` across skills and runs, beside the outermost Git checkout or non-Git project. Comparisons go in `ui-comparison/YYYY-MM-DD/` with a time and unique suffix. Omit `--out` for automatic placement. To keep a custom filename, pass a new `.html` path in that dated layout. Use the default for projects whose previous reports were inside the checkout. If the sibling is unavailable, report the constraint and agree on one external location before proceeding. Never put reports in Git or a served project directory.
 
 Pass `--approved` only after the user opts in. It records the caller’s confirmation. Include just the requested pairs. Each label must be unique and both PNGs in a pair must have equal pixel dimensions. Repeat `--change`, `--check` or `--limit` for additional observations. The generator embeds image pixels and supplied text, so exclude sensitive details and raw logs. It cannot detect sensitive pixels or confirm consent itself.
 

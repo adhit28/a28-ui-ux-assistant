@@ -82,6 +82,8 @@ When an MCP exposes browser, screenshot, or design-inspection capabilities:
 - Record the concrete evidence gathered: viewport, page URL/path, interaction, screenshot name/path if available, and observed issue.
 - If MCP results conflict with code inspection, trust the live rendered result and investigate why.
 
+By default the audit helper prints the path to `report.json` in a new private temporary directory alongside the screenshots. For matched captures pass separate fresh `--out` directories such as `"$WORK/before"` and `"$WORK/after"` outside the project. Existing output files are protected. Treat URLs, logs and local paths in the JSON as private. This evidence does not generate an HTML report.
+
 ## Reporting Format
 
 For tool-assisted reviews, include:

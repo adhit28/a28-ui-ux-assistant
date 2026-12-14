@@ -6,7 +6,9 @@ import base64
 import io
 import json
 import os
+import secrets
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 
@@ -36,9 +38,13 @@ def parse_args():
     parser.add_argument("--change", required=True, action="append", type=nonempty)
     parser.add_argument("--check", required=True, action="append", type=nonempty)
     parser.add_argument("--limit", action="append", type=nonempty, default=[])
-    parser.add_argument("--out", required=True, type=Path, help="New .html file")
+    parser.add_argument("--project-root", type=Path, default=Path.cwd(),
+                        help="Target project (default: current directory)")
+    parser.add_argument("--reports-dir", type=Path,
+                        help="Reuse an established external report directory and layout")
+    parser.add_argument("--out", type=Path, help="New .html file within the report directory")
     args = parser.parse_args()
-    if args.out.suffix.lower() != ".html":
+    if args.out and args.out.suffix.lower() != ".html":
         parser.error("Use an .html output filename.")
     labels = [label.casefold() for label, _, _ in args.pair]
     if len(set(labels)) != len(labels):
@@ -82,11 +88,55 @@ def make_report(args):
     return TEMPLATE.read_text(encoding="utf-8").replace("{{COMPARISON_DATA}}", serialized)
 
 
+def git_roots(path):
+    # A linked worktree has a .git file. Include enclosing checkouts as well.
+    return [p for p in (path, *path.parents) if (p / ".git").exists()]
+
+
+def report_path(args):
+    project = args.project_root.expanduser().resolve(strict=True)
+    if not project.is_dir():
+        raise ValueError("Expected a project directory.")
+    roots = git_roots(project)
+    if roots:
+        project = roots[-1]
+    if args.reports_dir:
+        root = args.reports_dir.expanduser().resolve(strict=True)
+        if not root.is_dir():
+            raise ValueError("Expected an existing external report directory.")
+    else:
+        root = project.with_name(project.name + "-reports")
+        if root.is_symlink():
+            raise ValueError("Specify the real external report directory with --reports-dir.")
+
+    now = datetime.now()
+    dated = root / "ui-comparison" / now.date().isoformat()
+    if args.out:
+        requested = args.out.expanduser()
+        parent = requested.parent.resolve()
+        if not args.reports_dir and parent != dated:
+            raise ValueError(f"Use {dated} or specify an existing external --reports-dir.")
+        path = parent / requested.name
+    else:
+        folder = root if args.reports_dir else dated
+        path = folder / f"{now:%H%M%S}-{secrets.token_hex(4)}.html"
+
+    parent = path.parent.resolve()
+    # Check directory identity too, including case aliases on macOS.
+    if (any(p.exists() and p.samefile(project) for p in (root, *root.parents))
+            or (root.exists() and any(p.samefile(root) for p in project.parents))
+            or root not in (parent, *parent.parents) or parent != path.parent or git_roots(parent)):
+        raise ValueError("Keep reports in one external folder outside the project and Git.")
+    return path
+
+
 def save_new(path, document):
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     # Expose only a complete file, without replacing another run's output.
     with tempfile.TemporaryDirectory(dir=path.parent) as scratch:
         staged = Path(scratch) / "report.html"
         staged.write_text(document, encoding="utf-8")
+        staged.chmod(0o600)
         os.link(staged, path)
 
 
@@ -95,14 +145,15 @@ def main():
     try:
         from PIL import Image
 
-        save_new(args.out, make_report(args))
+        path = report_path(args)
+        save_new(path, make_report(args))
     except ImportError:
         raise SystemExit("Pillow is required to process screenshot pixels.")
     except FileExistsError:
         raise SystemExit("Output already exists. Choose a new report filename.")
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
+    except (OSError, RuntimeError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
         raise SystemExit(f"Cannot generate comparison: {error}")
-    print(args.out)
+    print(path)
 
 
 if __name__ == "__main__":
