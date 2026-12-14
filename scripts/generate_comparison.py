@@ -35,6 +35,12 @@ def parse_args():
         "--pair", action="append", required=True, nargs=3, type=nonempty,
         metavar=("LABEL", "BEFORE.png", "AFTER.png"),
     )
+    parser.add_argument("--view", action="append", nargs=3, type=nonempty, default=[],
+                        metavar=("LABEL", "PAGE", "DEVICE"),
+                        help="Group a pair by page and device (Mobile, Tablet or Desktop)")
+    for kind in ("change", "check"):
+        parser.add_argument("--view-" + kind, action="append", nargs=2, type=nonempty,
+                            default=[], metavar=("LABEL", "TEXT"))
     parser.add_argument("--change", required=True, action="append", type=nonempty)
     parser.add_argument("--check", required=True, action="append", type=nonempty)
     parser.add_argument("--limit", action="append", type=nonempty, default=[])
@@ -49,6 +55,20 @@ def parse_args():
     labels = [label.casefold() for label, _, _ in args.pair]
     if len(set(labels)) != len(labels):
         parser.error("Each view needs a unique label.")
+
+    args.details = {key: {} for key in labels}
+    for label, page, device in args.view:
+        details = args.details.get(label.casefold())
+        if details is None or details:
+            parser.error("Each --view must name an existing pair exactly once.")
+        if device.lower() not in ("mobile", "tablet", "desktop"):
+            parser.error("Use Mobile, Tablet or Desktop for the device.")
+        details.update(page=page, device=device.capitalize())
+    for kind in ("change", "check"):
+        for label, note in getattr(args, "view_" + kind):
+            if label.casefold() not in args.details:
+                parser.error(f"Unknown pair for --view-{kind}.")
+            args.details[label.casefold()].setdefault(kind + "s", []).append(note)
     return args
 
 
@@ -74,7 +94,8 @@ def make_report(args):
         other_size, right = read_capture(after)
         if size != other_size:
             raise ValueError(f"Capture dimensions differ for {label}. Use the same viewport and crop.")
-        views.append({"label": label, "width": size[0], "before": left, "after": right})
+        views.append({"label": label, "width": size[0], "height": size[1],
+                      "before": left, "after": right, **args.details[label.casefold()]})
 
     data = {
         "title": args.title,

@@ -1,0 +1,172 @@
+"""Optional offline browser checks. Requires Playwright and Chromium headless shell."""
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+try:
+    from playwright.sync_api import expect, sync_playwright
+except ImportError:
+    sync_playwright = None
+
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "generate_comparison.py"
+
+
+@unittest.skipUnless(sync_playwright, "Playwright is optional")
+class ViewerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        pw = sync_playwright().start()
+        cls.addClassCleanup(pw.stop)
+        cls.browser = pw.chromium.launch(chromium_sandbox=True)
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.project = Path(temp.name) / "example"
+        self.project.mkdir()
+        self.page = self.browser.new_page(offline=True)
+        self.page.set_default_timeout(4000)
+        self.addCleanup(self.page.close)
+        self.errors = []
+        self.page.on("pageerror", lambda exc: self.errors.append(str(exc)))
+        self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        self.page.on("request", lambda r: self.errors.append(r.url) if not r.url.startswith(("file:", "data:")) else None)
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
+
+    def generate(self, count):
+        args = [sys.executable, str(SCRIPT), "--approved", "--title", "Example",
+                "--change", "Spacing", "--check", "Rendered", "--limit", "Offline"]
+        sizes = [(1280, 800), (768, 1024), (390, 2400)]
+        for width, height in sizes:
+            for color in ("red", "blue"):
+                Image.new("RGB", (width, height), color).save(self.project / f"{width}-{color}.png")
+        for index in range(count):
+            label = f"Screen {index}"
+            width, _ = sizes[index % 3]
+            args.extend(["--pair", label, f"{width}-red.png", f"{width}-blue.png"])
+            if count > 1:
+                args.extend(["--view", label, f"Page {index // 3}", ("Desktop", "Tablet", "Mobile")[index % 3]])
+        if count > 1:
+            args.extend(["--view-change", "Screen 2", "Larger controls", "--view-check", "Screen 2", "<b>Checked</b>"])
+        report = subprocess.check_output(args, cwd=self.project, text=True).strip()
+        self.page.goto(Path(report).as_uri())
+
+    def test_single_legacy_pair_and_responsive_layout(self):
+        p = self.page
+        self.generate(1)
+        for width in (320, 390, 768, 1440):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 820})
+                self.assertEqual(p.locator("article:visible").count(), 1)
+                self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                p.click(".preview")
+                self.assertTrue(p.is_disabled("#prev") and p.is_disabled("#next"))
+                for mode in ("slider", "paired"):
+                    p.click("#" + mode)
+                    self.assertEqual(p.locator("dialog").evaluate("el => el.scrollWidth"), width)
+                    self.assertTrue(p.is_visible("#local") == (mode == "slider"))
+                    self.assertTrue(p.evaluate("""async () => {
+                      const images = [...document.querySelectorAll('.pane img')];
+                      await Promise.all(images.map(img => img.decode()));
+                      return images.every((img, i) => img.naturalWidth === 1280 &&
+                        document.links[i].href === img.src && document.links[i].download);
+                    }"""))
+                p.keyboard.press("Escape")
+                self.assertFalse(p.is_visible("dialog"))
+        p.click("#notesToggle")
+        self.assertEqual(p.locator("#notes li").all_text_contents(), ["Spacing", "Rendered", "Offline"])
+
+    def test_gallery_filtering_lazy_loading_and_shared_split(self):
+        p = self.page
+        self.generate(30)
+        self.assertEqual(p.locator("details[open]").count(), 10)
+        self.assertEqual(p.locator("article:visible").count(), 30)
+        p.wait_for_selector(".shots img[src]")
+        self.assertLess(p.locator(".shots img[src]").count(), 60)
+        p.click("summary")
+        self.assertEqual(p.locator("article:visible").count(), 27)
+        p.click("summary")
+        p.click("#density")
+        self.assertGreater(p.locator("article").nth(1).bounding_box()["x"], p.locator("article").first.bounding_box()["x"])
+        for side in ("before", "after", "both"):
+            p.click(f'[data-side="{side}"]')
+            self.assertEqual(p.locator(".shots img:visible").count(), 60 if side == "both" else 30)
+        p.click("#compare")
+        p.locator("#global").press("Home")
+        p.locator("#global").press("ArrowRight")
+        self.assertTrue(p.eval_on_selector_all(".shots img:last-child",
+            "all => all.every(img => getComputedStyle(img).clipPath.endsWith(' 1%)'))"))
+        p.click("#allBefore")
+        self.assertEqual(p.input_value("#global"), "100")
+        p.click("#allAfter")
+        self.assertEqual(p.input_value("#global"), "0")
+        p.select_option("#device", "Mobile")
+        self.assertEqual(p.locator("article:visible").count(), 10)
+        p.fill("#search", "larger")
+        self.assertEqual(p.locator("article:visible").count(), 1)
+        self.assertIn("<b>Checked</b>", p.inner_text(".annotation"))
+        p.click("#focus")
+        self.assertEqual(p.locator("#picker option").count(), 1)
+        p.click("#close")
+        p.fill("#search", "missing")
+        self.assertTrue(p.is_disabled("#focus"))
+        p.click("#clear")
+        self.assertEqual(p.locator("article:visible").count(), 30)
+        p.locator(".preview").last.scroll_into_view_if_needed()
+        expect(p.locator('[data-index="29"]').first).to_have_js_property("naturalWidth", 390)
+        self.assertEqual(p.locator(".toolbar").bounding_box()["y"], 0)
+
+    def test_focus_navigation_zoom_pan_and_download(self):
+        p = self.page
+        self.generate(3)
+        p.click("#compare")
+        p.click("#focus")
+        p.keyboard.press("ArrowRight")
+        self.assertEqual(p.input_value("#picker"), "Screen 1")
+        p.click("#next")
+        self.assertEqual(p.input_value("#picker"), "Screen 2")
+        p.locator("#local").press("Home")
+        p.locator("#local").press("ArrowRight")
+        self.assertEqual(p.input_value("#local"), "1")
+        self.assertEqual(p.input_value("#global"), "50")
+        handle = p.locator("#handle").bounding_box()
+        rect = p.locator("#canvas").bounding_box()
+        p.mouse.move(handle["x"] + 22, handle["y"] + 22)
+        p.mouse.down()
+        p.mouse.move(rect["x"] + rect["width"] * .75, handle["y"] + 22)
+        p.mouse.up()
+        self.assertAlmostEqual(int(p.input_value("#local")), 75, delta=1)
+        p.click("#paired")
+        p.click("#plus")
+        self.assertEqual(p.inner_text("#zoomValue"), "200%")
+        panes = p.locator(".pane")
+        panes.last.evaluate("el => el.scrollTo(90, 320)")
+        expect(panes.first).to_have_js_property("scrollTop", 320)
+        box = panes.first.bounding_box()
+        p.mouse.move(box["x"] + 180, box["y"] + 200)
+        p.mouse.down()
+        p.mouse.move(box["x"] + 130, box["y"] + 80)
+        p.mouse.up()
+        for pane in (panes.first, panes.last):
+            expect(pane).to_have_js_property("scrollTop", 440)
+            expect(pane).to_have_js_property("scrollLeft", 140)
+        p.click("#fit")
+        self.assertEqual(p.inner_text("#zoomValue"), "100%")
+        with p.expect_download() as event:
+            p.click("#right")
+        with Image.open(event.value.path()) as image:
+            self.assertEqual(image.size, (390, 2400))
+            self.assertEqual(image.getpixel((0, 0)), (0, 0, 255))
+        p.select_option("#picker", "Screen 0")
+        self.assertTrue(p.is_disabled("#prev"))
+        p.keyboard.press("Escape")
+        self.assertTrue(p.is_visible("#shared"))

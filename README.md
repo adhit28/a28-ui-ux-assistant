@@ -34,7 +34,11 @@ and interaction-state issues. Report evidence and recommended fixes only.
 
 ## Optional before and after reports
 
-For meaningful visual changes, you can request or accept an offline HTML report with a slider, side-by-side views and full-resolution PNG downloads. The [comparison guide](references/visual-comparison.md) covers consent, evidence and the local Python generator. Only report generation needs Pillow. Run the generator from the target project or pass `--project-root`. It prints a unique path under the sibling `<project>-reports/ui-comparison/YYYY-MM-DD/`. Reuse an existing external report folder and naming scheme with `--reports-dir` and `--out`. Temporary audit captures default to private system storage. Committing or publishing a report requires separate permission.
+For meaningful visual changes, you can request or accept one offline HTML report for all approved screens. **Overview** shows every pair side by side with search, device filters, page groups and density controls. **Compare** moves one slider across all matching pairs. **Focus** opens a single comparison with zoom, synchronized scrolling, keyboard navigation and full-resolution PNG downloads.
+
+The [comparison guide](references/visual-comparison.md) covers consent, evidence and the local Python generator. Only report generation needs Pillow. Run the generator from the target project or pass `--project-root`. It prints a unique path under the sibling `<project>-reports/ui-comparison/YYYY-MM-DD/`. Reuse an existing external report folder and naming scheme with `--reports-dir` and `--out`. Temporary audit captures default to private system storage. Committing or publishing a report requires separate permission.
+
+Run `python3 -B -m unittest discover -s tests` from the skill directory with Pillow installed. The offline viewer tests also use Python Playwright and Chromium headless shell. They skip when Playwright is absent. The generated HTML needs only a modern browser.
 
 ## Token Usage
 

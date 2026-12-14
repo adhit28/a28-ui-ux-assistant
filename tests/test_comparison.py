@@ -136,6 +136,33 @@ class ComparisonTest(unittest.TestCase):
         self.assertNotEqual(self.generate("--approved", auto=True).returncode, 0)
         self.assertFalse((self.folder / "ui-comparison").exists())
 
+    def test_details_bind_by_label_and_are_inert(self):
+        note = "</script><script>throw 123</script>"
+        result = self.generate("--approved", "--pair", "Wide", "old.png", "new.png",
+                               "--view", "PHONE", "Inbox", "mobile",
+                               "--view-change", "Phone", "First", "--view-change", "Phone", note,
+                               "--view-check", "Wide", "Keyboard")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = self.output.read_text()
+        self.assertNotIn(note, page)
+        data = json.loads(page.split('type="application/json">', 1)[1].split("</script>", 1)[0])
+        phone, wide = data["views"]
+        self.assertEqual((phone["page"], phone["device"], phone["height"]), ("Inbox", "Mobile", 10))
+        self.assertEqual(phone["changes"], ["First", note])
+        self.assertNotIn("checks", phone)
+        self.assertEqual(wide["checks"], ["Keyboard"])
+        self.assertNotIn("changes", wide)
+        self.assertEqual(data["changes"], ["Spacing"])
+
+    def test_invalid_details_create_no_reports(self):
+        view = ["--view", "Phone", "Inbox", "Mobile"]
+        for options in [view + view, view[:-1] + ["unknown"], ["--view", "Other", "Inbox", "Mobile"],
+                        ["--view-change", "Missing", "Text"], ["--view-check", "Phone", " "]]:
+            with self.subTest(options=options):
+                result = self.generate("--approved", *options)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(self.root.exists())
+
     def test_existing_output_is_preserved(self):
         self.output.parent.mkdir(parents=True)
         self.output.write_text("existing work")

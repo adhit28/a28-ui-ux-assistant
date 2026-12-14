@@ -25,10 +25,18 @@ python3 scripts/generate_comparison.py --approved --project-root "$PROJECT_ROOT"
   --title "Order filters" \
   --pair "Desktop · 1280 × 800" "$WORK/before/desktop.png" "$WORK/after/desktop.png" \
   --pair "Phone · 390 × 844" "$WORK/before/phone.png" "$WORK/after/phone.png" \
+  --view "Desktop · 1280 × 800" "Orders" Desktop \
+  --view "Phone · 390 × 844" "Orders" Mobile \
+  --view-change "Phone · 390 × 844" "Reset stays next to status." \
+  --view-check "Phone · 390 × 844" "No horizontal overflow at 390 px." \
   --change "Moved status below search on phones to keep Reset visible." \
   --check "Search, reset and keyboard navigation passed at both widths." \
   --limit "Tablet layout was outside the requested scope."
 ```
+
+Keep all approved screens in one report. Use `--view LABEL PAGE DEVICE` for each known page and device, especially for high-resolution or cropped captures. Match labels to `--pair` and choose Mobile, Tablet or Desktop. Without this option pairs appear under Screens, with device inferred from PNG width (below 600 px, 600–1023 px or 1024 px and up). This estimate can differ from the actual viewport.
+
+Use repeatable `--view-change LABEL TEXT` and `--view-check LABEL TEXT` for screen-specific evidence. Keep report-wide changes, verification and limitations in `--change`, `--check` and `--limit`. Include only observed results. Existing commands work without the new options.
 
 Check project instructions and established destinations first. Reuse one existing external report folder and its layout across tasks and skills. Pass `--reports-dir` with that existing folder and `--out` with a new HTML path inside it to follow custom conventions. With only `--reports-dir`, the generator puts one uniquely named file directly in the chosen folder. Leave historical files in place. If several locations are plausible, confirm the intended one before writing.
 
@@ -36,4 +44,10 @@ The generator prints the new path. By default it shares one sibling `<project>-r
 
 Pass `--approved` only after the user opts in. It records the caller’s confirmation. Include just the requested pairs. Each label must be unique and both PNGs in a pair must have equal pixel dimensions. Repeat `--change`, `--check` or `--limit` for additional observations. The generator embeds image pixels and supplied text, so exclude sensitive details and raw logs. It cannot detect sensitive pixels or confirm consent itself.
 
-Open the report offline, check the approved views and controls, and deliver the local file link. If generation is unavailable, describe the gap and give the verification results. Get separate explicit permission before committing, uploading, publishing or sharing the report externally. General code commit or deployment instructions do not include comparison reports.
+## Verify the offline viewer
+
+- **Overview** opens with all pairs visible in collapsible page groups. Check the Before, Both and After switches, compact grid, search, device filter and report notes.
+- **Compare** uses one slider for every matching pair. Check both endpoints, an intermediate position and a screen farther down the page.
+- **Focus** opens a full-window viewer from a screen or the toolbar. Check its independent slider, side-by-side scrolling, zoom, pan and original-size PNG downloads. Use the picker or previous and next buttons. Left and right arrows navigate when outside a picker, slider or scrollable pane. Escape returns to the gallery.
+
+Open the file offline, verify the approved views and controls, and deliver the local file link. If generation is unavailable, describe the gap and give the verification results. Get separate explicit permission before committing, uploading, publishing or sharing the report externally. General code commit or deployment instructions do not include comparison reports.
