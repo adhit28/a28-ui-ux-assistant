@@ -34,7 +34,9 @@ and interaction-state issues. Report evidence and recommended fixes only.
 
 ## Optional before and after reports
 
-For meaningful visual changes, you can request or accept one offline HTML report for all approved screens. **Overview** shows every pair side by side with search, device filters, page groups and density controls. **Compare** moves one slider across all matching pairs. **Focus** opens a single comparison with zoom, synchronized scrolling, keyboard navigation and full-resolution PNG downloads.
+For meaningful visual changes, you can request or accept one offline HTML report for all approved screens. **Overview** opens with a summary, section links, captioned screenshot pairs and verification notes. Narrow screens stack the images. **Compare** synchronizes the slider across matching pairs and keeps captions visible. Hover, focus or tap **Details** for the supporting evidence. **Focus** keeps the selected screen’s notes alongside zoom, synchronized scrolling, keyboard navigation and full-resolution PNG downloads.
+
+Supply plain text with `--captions LABEL BEFORE_TEXT AFTER_TEXT`. The same captions follow the pair through all three modes. Existing commands can still use change and check notes alone.
 
 The [comparison guide](references/visual-comparison.md) covers consent, evidence and the local Python generator. Only report generation needs Pillow. Run the generator from the target project or pass `--project-root`. It prints a unique path under the sibling `<project>-reports/ui-comparison/YYYY-MM-DD/`. Reuse an existing external report folder and naming scheme with `--reports-dir` and `--out`. Temporary audit captures default to private system storage. Committing or publishing a report requires separate permission.
 

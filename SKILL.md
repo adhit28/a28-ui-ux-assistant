@@ -15,7 +15,7 @@ Accessible controls, readability, clear task paths, honest feedback, responsive 
 
 Inspect the existing UI and nearby equivalents before changing markup or styling. Start with the smallest scope that addresses the task.
 
-For meaningful visual edits, preserve a safe baseline before editing when feasible. Offer an interactive HTML comparison once per task when useful, respecting any existing choice. Follow [visual comparison](references/visual-comparison.md) for consent and reporting. Combine approved pairs in one offline report with Overview, Compare and Focus. Supply known page and device details and screen-specific evidence. Keep routine verification independent of report approval.
+For meaningful visual edits, preserve a safe baseline before editing when feasible. Offer an interactive HTML comparison once per task when useful, respecting any existing choice. Follow [visual comparison](references/visual-comparison.md) for consent and reporting. Use the bundled generator for one offline report. For each approved pair give the same label to `--pair` and `--captions`, describe what was visible before and after, and add the actual check with `--view-check`. Include known page and device details. The template handles Overview, Compare and Focus. Keep routine verification independent of report approval.
 
 - **Focused repair.** Identify the intended behavior and affected components. Follow the established visual direction, reuse its rules, and check the changed area and nearby behavior for regressions.
 - **Component improvement.** Trace the component, its variants and consumers. Consider an alternative arrangement if the current structure creates friction. Review realistic content, interaction states, responsive behavior and adjacent layout.

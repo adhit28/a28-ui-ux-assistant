@@ -38,6 +38,9 @@ def parse_args():
     parser.add_argument("--view", action="append", nargs=3, type=nonempty, default=[],
                         metavar=("LABEL", "PAGE", "DEVICE"),
                         help="Group a pair by page and device (Mobile, Tablet or Desktop)")
+    parser.add_argument("--captions", action="append", nargs=3, type=nonempty, default=[],
+                        metavar=("LABEL", "BEFORE_TEXT", "AFTER_TEXT"),
+                        help="Explain the observed problem and result for a matching --pair label")
     for kind in ("change", "check"):
         parser.add_argument("--view-" + kind, action="append", nargs=2, type=nonempty,
                             default=[], metavar=("LABEL", "TEXT"))
@@ -64,6 +67,13 @@ def parse_args():
         if device.lower() not in ("mobile", "tablet", "desktop"):
             parser.error("Use Mobile, Tablet or Desktop for the device.")
         details.update(page=page, device=device.capitalize())
+    for label, before, after in args.captions:
+        details = args.details.get(label.casefold())
+        if details is None:
+            parser.error("--captions needs the same label as a --pair.")
+        if "captions" in details:
+            parser.error("Use --captions only once per pair.")
+        details["captions"] = {"before": before, "after": after}
     for kind in ("change", "check"):
         for label, note in getattr(args, "view_" + kind):
             if label.casefold() not in args.details:
@@ -99,6 +109,7 @@ def make_report(args):
 
     data = {
         "title": args.title,
+        "date": datetime.now().date().isoformat(),
         "views": views,
         "changes": args.change,
         "checks": args.check,

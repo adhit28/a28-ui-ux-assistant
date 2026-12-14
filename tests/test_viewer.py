@@ -54,6 +54,7 @@ class ViewerTest(unittest.TestCase):
             width, _ = sizes[index % 3]
             args.extend(["--pair", label, f"{width}-red.png", f"{width}-blue.png"])
             if count > 1:
+                args.extend(["--captions", label, f"Old state {index}", f"New state {index}"])
                 args.extend(["--view", label, f"Page {index // 3}", ("Desktop", "Tablet", "Mobile")[index % 3]])
         if count > 1:
             args.extend(["--view-change", "Screen 2", "Larger controls", "--view-check", "Screen 2", "<b>Checked</b>"])
@@ -78,7 +79,7 @@ class ViewerTest(unittest.TestCase):
                       const images = [...document.querySelectorAll('.pane img')];
                       await Promise.all(images.map(img => img.decode()));
                       return images.every((img, i) => img.naturalWidth === 1280 &&
-                        document.links[i].href === img.src && document.links[i].download);
+                        document.querySelectorAll('a[download]')[i].href === img.src && document.querySelectorAll('a[download]')[i].download);
                     }"""))
                 p.keyboard.press("Escape")
                 self.assertFalse(p.is_visible("dialog"))
@@ -113,7 +114,10 @@ class ViewerTest(unittest.TestCase):
         self.assertEqual(p.locator("article:visible").count(), 10)
         p.fill("#search", "larger")
         self.assertEqual(p.locator("article:visible").count(), 1)
-        self.assertIn("<b>Checked</b>", p.inner_text(".annotation"))
+        p.locator("article:visible .more").hover()
+        self.assertIn("<b>Checked</b>", p.inner_text("#tip"))
+        self.assertEqual(p.locator("#tip b").count(), 0)
+        p.keyboard.press("Escape")
         p.click("#focus")
         self.assertEqual(p.locator("#picker option").count(), 1)
         p.click("#close")
@@ -124,6 +128,43 @@ class ViewerTest(unittest.TestCase):
         p.locator(".preview").last.scroll_into_view_if_needed()
         expect(p.locator('[data-index="29"]').first).to_have_js_property("naturalWidth", 390)
         self.assertEqual(p.locator(".toolbar").bounding_box()["y"], 0)
+
+    def test_explanations_follow_the_selected_screen(self):
+        p = self.page
+        self.generate(6)
+        self.assertEqual(p.locator("#index a").count(), 2)
+        p.click("summary")
+        p.locator("#index a").first.click()
+        self.assertTrue(p.locator("details").first.evaluate("el => el.open"))
+        p.fill("#search", "Old state 2")
+        card = p.locator("article:visible")
+        self.assertEqual(card.count(), 1)
+        self.assertIn("New state 2", card.inner_text())
+        self.assertIn("Larger controls", card.inner_text())
+        p.click('[data-side="before"]')
+        self.assertNotIn("New state 2", card.inner_text())
+        p.click("#compare")
+        self.assertIn("Old state 2", card.inner_text())
+        self.assertIn("New state 2", card.inner_text())
+        button = card.locator(".more")
+        button.hover()
+        expect(p.locator("#tip")).to_be_visible()
+        self.assertIn("Larger controls", p.inner_text("#tip"))
+        p.keyboard.press("Escape")
+        expect(p.locator("#tip")).to_be_hidden()
+        p.mouse.move(0, 0)
+        card.locator(".card-head").focus()
+        p.keyboard.press("Tab")
+        expect(p.locator("#tip")).to_be_visible()
+        p.keyboard.press("Escape")
+        p.fill("#search", "")
+        p.click("#focus")
+        p.select_option("#picker", "Screen 2")
+        self.assertIn("Old state 2", p.inner_text("#reading"))
+        self.assertIn("<b>Checked</b>", p.inner_text("#reading"))
+        p.click("#next")
+        self.assertIn("New state 3", p.inner_text("#reading"))
+        self.assertNotIn("Old state 2", p.inner_text("#reading"))
 
     def test_focus_navigation_zoom_pan_and_download(self):
         p = self.page

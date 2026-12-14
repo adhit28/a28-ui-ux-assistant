@@ -18,25 +18,28 @@ Keep normal visual and interaction checks automatic within the user's permission
 
 ## Generate after opt-in
 
-The [generator](../scripts/generate_comparison.py) needs Python 3 and Pillow. Run it from the target checkout or specify its root as below. For a non-Git project specify the project directory. Use the approved captures from the task’s private workspace. Replace the illustrative values with observed evidence.
+Run the [generator](../scripts/generate_comparison.py) from this skill’s folder with Python 3 and Pillow. Set `PROJECT_ROOT` to the target project and `WORK` to the private capture folder. The generator supplies the complete viewer. Provide PNGs and plain text only.
+
+1. After approval, copy the example. Replace every sample value with observed evidence. The first `--change` is the report summary. Use `--check` for the overall result and `--limit` for gaps.
+2. Repeat the block starting with `--pair` for each approved screen. Use one unique label per pair. Repeat that label exactly on its other lines.
+3. Write one short sentence per caption. Before describes the visible problem. After describes the visible result. Use `--view-check` for what you tried and what happened, including failures. Omit unsupported claims. Never infer a successful check from an image.
 
 ```sh
 python3 scripts/generate_comparison.py --approved --project-root "$PROJECT_ROOT" \
   --title "Order filters" \
-  --pair "Desktop · 1280 × 800" "$WORK/before/desktop.png" "$WORK/after/desktop.png" \
-  --pair "Phone · 390 × 844" "$WORK/before/phone.png" "$WORK/after/phone.png" \
-  --view "Desktop · 1280 × 800" "Orders" Desktop \
-  --view "Phone · 390 × 844" "Orders" Mobile \
-  --view-change "Phone · 390 × 844" "Reset stays next to status." \
-  --view-check "Phone · 390 × 844" "No horizontal overflow at 390 px." \
-  --change "Moved status below search on phones to keep Reset visible." \
-  --check "Search, reset and keyboard navigation passed at both widths." \
-  --limit "Tablet layout was outside the requested scope."
+  --change "Order filters now fit on small screens." \
+  --check "Tested search and reset in the local preview." \
+  --limit "Tablet layout was outside the requested scope." \
+  --pair "Order search" "$WORK/before/phone.png" "$WORK/after/phone.png" \
+  --view "Order search" "Orders" Mobile \
+  --captions "Order search" "Reset extended past the right edge." "Reset now fits beside Status." \
+  --view-change "Order search" "Search has its own row on phones." \
+  --view-check "Order search" "At 390 px, Reset cleared both filters without horizontal scrolling."
 ```
 
 Keep all approved screens in one report. Use `--view LABEL PAGE DEVICE` for each known page and device, especially for high-resolution or cropped captures. Match labels to `--pair` and choose Mobile, Tablet or Desktop. Without this option pairs appear under Screens, with device inferred from PNG width (below 600 px, 600–1023 px or 1024 px and up). This estimate can differ from the actual viewport.
 
-Use repeatable `--view-change LABEL TEXT` and `--view-check LABEL TEXT` for screen-specific evidence. Keep report-wide changes, verification and limitations in `--change`, `--check` and `--limit`. Include only observed results. Existing commands work without the new options.
+Use `--captions LABEL BEFORE_TEXT AFTER_TEXT` once per pair when both observations are available. Without captions the viewer keeps the supplied change and check text. Use repeatable `--view-change LABEL TEXT` and `--view-check LABEL TEXT` for screen-specific evidence. Keep report-wide changes, verification and limitations in `--change`, `--check` and `--limit`. Include only observed results. Existing commands work without the new options.
 
 Check project instructions and established destinations first. Reuse one existing external report folder and its layout across tasks and skills. Pass `--reports-dir` with that existing folder and `--out` with a new HTML path inside it to follow custom conventions. With only `--reports-dir`, the generator puts one uniquely named file directly in the chosen folder. Leave historical files in place. If several locations are plausible, confirm the intended one before writing.
 
@@ -46,8 +49,8 @@ Pass `--approved` only after the user opts in. It records the caller’s confirm
 
 ## Verify the offline viewer
 
-- **Overview** opens with all pairs visible in collapsible page groups. Check the Before, Both and After switches, compact grid, search, device filter and report notes.
-- **Compare** uses one slider for every matching pair. Check both endpoints, an intermediate position and a screen farther down the page.
-- **Focus** opens a full-window viewer from a screen or the toolbar. Check its independent slider, side-by-side scrolling, zoom, pan and original-size PNG downloads. Use the picker or previous and next buttons. Left and right arrows navigate when outside a picker, slider or scrollable pane. Escape returns to the gallery.
+- **Overview** opens with all pairs visible in collapsible page groups. Check section links, captions, verification blocks, Before/Both/After switches, compact grid, search, device filter and report notes.
+- **Compare** uses one slider for every matching pair. Check both endpoints and a screen farther down the page. Both captions stay visible. Hover, focus or tap Details to inspect the explanation and verification. Escape closes the popover.
+- **Focus** opens a full-window viewer from a screen or the toolbar. Confirm captions and checks follow the selected screen. Check its independent slider, side-by-side scrolling, zoom, pan and original-size PNG downloads. Use the picker or previous and next buttons. Left and right arrows navigate when outside a picker, slider or scrollable pane. Escape returns to the gallery.
 
 Open the file offline, verify the approved views and controls, and deliver the local file link. If generation is unavailable, describe the gap and give the verification results. Get separate explicit permission before committing, uploading, publishing or sharing the report externally. General code commit or deployment instructions do not include comparison reports.

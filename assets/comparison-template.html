@@ -7,8 +7,8 @@
   <title>Visual comparison</title>
   <style>
     :root {
-      --ink: #182f33; --muted: #50656a; --accent: #075f55; --edge: #d4dedd;
-      --paper: #f5f7f6; --wash: #e9efed; --gap: clamp(12px, 2vw, 24px);
+      --ink: #172539; --muted: #4c5d70; --accent: #153956; --edge: #d6dee7;
+      --paper: #f2f5f8; --wash: #e9eff5; --gap: clamp(12px, 2vw, 24px);
       --radius: 10px; --split: 50%;
       font: 15px/1.5 system-ui, sans-serif;
       color: var(--ink); background: var(--paper); accent-color: var(--accent);
@@ -37,9 +37,18 @@
     }
     svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .square { width: 44px; padding: 0; flex: none; }
-    .wrap { width: min(1480px, 100%); margin: auto; padding-inline: clamp(12px, 4vw, 64px); }
-    header.wrap { padding-block: 32px 22px; }
-    .brand, .caption { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .wrap { width: min(1220px, 100%); margin: auto; padding-inline: clamp(12px, 4vw, 64px); }
+    header { background: #13263b; color: white; border-bottom: 5px solid #ffc846; }
+    header .wrap { padding-block: 26px; }
+    header .brand { color: #ffda81; }
+    #notesToggle { background: transparent; border-color: #70849a; }
+    #notesToggle:hover { background: #25405d; }
+    #intro { color: #d9e6f4; margin-top: 10px; max-width: 78ch; font-size: 16px; }
+    #notes { padding-block: 20px; }
+    #index { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px 16px; }
+    #index a { border: 1px solid var(--edge); background: white; border-radius: 24px; color: var(--ink); text-decoration: none; padding: 10px 14px; font-size: 14px; }
+    #index a:hover { background: #fff0c0; }
+    .brand { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .brand svg { width: 22px; height: 22px; }
     h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.04em; margin-top: 10px; }
     h2 { font-size: 16px; }
@@ -72,22 +81,39 @@
       .compact .caption { font-size: 10px; letter-spacing: .04em; }
       .compact .annotation { padding: 10px; font-size: 12px; }
     }
-    article { border: 1px solid var(--edge); border-radius: 14px; background: white; overflow: hidden; }
+    article { padding: clamp(14px,2vw,26px); border: 1px solid var(--edge); border-radius: 14px; background: white; overflow: hidden; }
     article:hover { border-color: #8ca9a4; }
-    .card-head { width: 100%; text-align: left; justify-content: start; gap: 12px; padding: 14px 18px; border: 0; }
-    .card-head strong { flex-shrink: 1; font-size: 16px; font-weight: 650; }
+    .card-head { width: 100%; text-align: left; justify-content: start; gap: 12px; padding: 0; border: 0; }
+    .card-head strong { flex-shrink: 1; font-size: clamp(19px,2vw,26px); font-weight: 680; letter-spacing: -.025em; }
     .card-head .meta { flex: none; font-weight: 450; }
     .card-head svg:last-child { margin-left: auto; color: var(--accent); }
     .preview, .preview:hover { width: 100%; display: block; padding: 0; border: 0; border-radius: 0; background: white; cursor: zoom-in; }
     .card-head:focus-visible, .preview:focus-visible { outline-offset: -4px; }
     .labels { display: grid; grid-template-columns: 1fr 1fr; background: white; padding: 0 0 8px; }
-    .caption { text-align: center; }
-    .caption:first-child { color: var(--muted); }
+    .caption { text-align: left; font-size: 15px; font-weight: 650; }
+    .split .caption:last-child { text-align: right; }
     .preview > div { max-width: calc(2 * var(--native) + 1px); margin-inline: auto; }
     .split .preview > div, [data-show=before] .preview > div, [data-show=after] .preview > div { max-width: var(--native); }
-    .shots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--edge); border-top: 1px solid var(--edge); }
+    .shots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; overflow: hidden; }
     img { display: block; width: 100%; height: auto; user-select: none; }
     .shots img { background: white; }
+    #gallery:not(.split) .shots img {
+      height: clamp(210px,32vw,390px); object-fit: contain; border: 1px solid var(--edge);
+      background: #eff3f7; border-radius: 8px;
+    }
+    #gallery.compact:not(.split) .shots img { height: clamp(130px,18vw,260px); }
+    .preview .labels, .descriptions { gap: 16px; }
+    .preview { margin-top: 12px; }
+    .descriptions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .descriptions p, .explain { font: 400 15px/1.5 system-ui,sans-serif; color: var(--muted); text-align: left; margin-top: 8px; }
+    .explain { max-width: 92ch; }
+    .descriptions strong { color: var(--ink); margin-right: 6px; }
+    #gallery:not(.split) .descriptions strong { display: none; }
+    .compact article { padding: 12px; }
+    .compact .descriptions p { font-size: 13px; }
+    .split .shots img { height: auto; }
+    .split .descriptions { margin-top: 6px; }
+    #gallery:not(.split) .preview > div { max-width: none; }
     .split .shots, [data-show=before] .shots, [data-show=after] .shots { display: block; }
     .split .shots img:last-child, #canvas.split .pane:nth-child(2) {
       position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); pointer-events: none;
@@ -97,18 +123,52 @@
       transform: translateX(-50%); width: 3px; background: var(--accent);
       box-shadow: 0 0 0 1px white; pointer-events: none;
     }
-    [data-show=before] .preview :is(img,span):last-child, [data-show=after] .preview :is(img,span):first-child { display: none; }
-    [data-show=before] .labels, [data-show=after] .labels { display: block; }
-    .annotation { padding: 14px 18px; font-size: 14px; border-top: 1px solid var(--edge); }
+    [data-show=before] .labels span:last-child, [data-show=before] .shots img:last-child,
+    [data-show=before] .descriptions p:last-child, [data-show=after] .labels span:first-child,
+    [data-show=after] .shots img:first-child, [data-show=after] .descriptions p:first-child { display: none; }
+    [data-show=before] :is(.labels,.descriptions), [data-show=after] :is(.labels,.descriptions) { display: block; }
+    .annotation { padding: 12px 14px; border-radius: 8px; margin-top: 16px; font-size: 14px; color: #153e33; background: #eff6f4; }
     .annotation p + p { margin-top: 4px; }
-    .annotation strong { color: var(--accent); margin-right: 8px; }
+    .more { display: none; }
+    .split article > :is(.explain,.annotation) { display: none; }
+    .split article.no-captions > .explain { display: block; }
+    .split .more { display: flex; margin-top: 6px; }
+    @supports not selector(:popover-open) {
+      #tip, .split .more { display: none; }
+      .split article > :is(.explain,.annotation) { display: block; }
+    }
+    #tip {
+      position: fixed; inset: auto; margin: 0; width: min(390px, 94vw); border-radius: 12px;
+      border: 1px solid var(--edge); color: var(--ink); padding: 16px; box-shadow: 0 8px 36px #0a22372b;
+      overflow: auto; overscroll-behavior: contain;
+    }
+    #tip .explain:first-child { margin-top: 0; }
+    #reading { background: white; padding: 6px var(--gap) 12px; border-top: 1px solid var(--edge); max-height: 28dvh; overflow: auto; }
+    #reading .annotation { margin-top: 8px; padding-block: 8px; }
+    #reading .annotation strong { margin-right: 8px; }
+    #reading .annotation p:only-of-type { display: inline; }
+    @media (max-width: 670px) {
+      #gallery:not(.split):not(.compact) .preview { display: grid; grid-template-columns: 100%; gap: 6px; }
+      #gallery:not(.split):not(.compact) .preview > div { display: contents; }
+      #gallery:not(.split):not(.compact) .shots img { height: clamp(185px,68vw,350px); }
+      #gallery:not(.split):not(.compact) .preview p { margin-top: 0; }
+      #gallery:not(.split):not(.compact) .preview > div > :last-child { order: 1; }
+      [data-show=both]:not(.split):not(.compact) .caption:last-child { margin-top: 12px; }
+      .split .descriptions, #reading .descriptions { display: block; }
+      .compact .preview .labels, .compact .shots, .compact .descriptions { gap: 6px; }
+      .compact .descriptions { display: block; }
+      #gallery.compact .descriptions strong { display: inline; }
+      #reading .explain, #reading .descriptions p { font-size: 14px; }
+      #date { display: none; }
+    }
+
     #empty { padding: 60px 0; text-align: center; }
     #empty button { margin: 16px auto; }
     dialog {
       width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0;
       color: var(--ink); background: var(--paper); overflow: auto;
     }
-    dialog[open] { display: grid; grid-template-rows: auto auto minmax(160px,1fr) auto; }
+    dialog[open] { display: grid; grid-template-rows: auto auto minmax(160px,1fr) auto auto; }
     dialog .tools, dialog .nav, .foot { padding: 8px var(--gap); background: white; }
     dialog .nav { border-bottom: 1px solid var(--edge); }
     #picker { width: min(440px, 40%); flex: auto; text-overflow: ellipsis; }
@@ -141,13 +201,13 @@
       .tools { gap: 6px; }
     }
     @media (max-width: 680px) {
-      header.wrap { padding-block: 16px; }
+      header .wrap { padding-block: 16px; }
       .brand { font-size: 11px; }
       button, input, select, .download { padding-inline: 9px; font-size: 13px; }
       .segment button { padding-inline: 8px; }
       .bar .segment button { padding-inline: 10px; }
       .bar { padding-bottom: 6px; }
-      .card-head { padding: 12px; gap: 8px; flex-wrap: wrap; }
+      .card-head { padding: 0; gap: 8px; flex-wrap: wrap; }
       .card-head strong { max-width: calc(100% - 60px); }
       .card-head .meta { order: 2; width: 100%; padding-left: 26px; }
       .nav { gap: 4px; }
@@ -174,12 +234,15 @@
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="row between">
-      <div class="brand row"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 2v20M5 9h4M5 13h2M15 9h4M15 13h4"/></svg>Visual review</div>
+  <header>
+    <div class="wrap">
+      <div class="row between">
+      <div class="brand row"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 2v20M5 9h4M5 13h2M15 9h4M15 13h4"/></svg>Visual review <span id="date"></span></div>
       <button id="notesToggle" aria-expanded="false" aria-controls="notes" data-icon="list">Report notes</button>
     </div>
     <h1></h1>
+    <p id="intro"></p>
+    </div>
   </header>
   <div class="wrap notes" id="notes" hidden></div>
   <div class="toolbar">
@@ -210,9 +273,11 @@
     </div>
   </div>
   <main class="wrap">
+    <nav id="index" aria-label="Jump to a section"></nav>
     <div id="gallery" data-show="both"></div>
     <div id="empty" hidden>No matching screens<button id="clear">Clear filters</button></div>
   </main>
+  <div id="tip" popover="auto" role="region" aria-label="Comparison details" tabindex="0"></div>
   <dialog aria-label="Focus comparison" id="viewer">
     <div class="row nav">
       <button class="square" id="prev" data-icon="prev" aria-label="Previous screen" title="Previous screen (←)"></button>
@@ -245,6 +310,7 @@
       <input type="range" id="local" value="50" aria-label="Percentage of before image visible">
       <a class="download" id="right" download="after.png" data-icon="download" aria-label="Download full-size after PNG">After<span>PNG</span></a>
     </div>
+    <div id="reading" role="region" aria-label="Screen notes" tabindex="0"></div>
   </dialog>
   <script id="data" type="application/json">{{COMPARISON_DATA}}</script>
   <script>
@@ -252,6 +318,8 @@
     const report = JSON.parse($('data').textContent);
     $('data').remove();
     document.title = document.querySelector('h1').textContent = report.title;
+    $('date').textContent = '· ' + report.date;
+    $('intro').textContent = report.changes[0];
     const gallery = $('gallery'), viewer = $('viewer'), canvas = $('canvas');
     const picker = $('picker'), panes = [...canvas.querySelectorAll('.pane')];
     const icons = {
@@ -305,8 +373,91 @@
       }
     }, { rootMargin: '450px' }) : null;
 
+    function describe(view) {
+      const pair = element('div', 'descriptions');
+      if (!view.captions) return pair;
+      for (const side of ['before', 'after']) {
+        const line = element('p');
+        line.append(element('strong', '', side === 'before' ? 'Before' : 'After'), view.captions[side]);
+        pair.append(line);
+      }
+      return pair;
+    }
+
+    function explain(view) {
+      const changes = view.changes || [report.changes[0]];
+      return changes.map(text => element('p', 'explain', text));
+    }
+
+    function verification(view) {
+      const block = element('div', 'annotation');
+      block.append(element('strong', '', view.checks ? 'Verification' : 'Report checks'));
+      for (const check of view.checks || report.checks) block.append(element('p', '', check));
+      return block;
+    }
+
+    // One shared popover. Mouse and keyboard can preview it, a click or tap pins it.
+    const tip = $('tip');
+    let trigger, pinned, timeout;
+    function hideDetails() {
+      clearTimeout(timeout);
+      if (!trigger) return;
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger = null;
+      pinned = false;
+      if (tip.matches(':popover-open')) tip.hidePopover();
+    }
+    function showDetails(button, view, pin) {
+      hideDetails();
+      trigger = button;
+      pinned = pin;
+      tip.replaceChildren(...explain(view), verification(view));
+      button.setAttribute('aria-expanded', 'true');
+      tip.showPopover();
+      const box = button.getBoundingClientRect();
+      const toolbar = document.querySelector('.toolbar');
+      const above = box.top - (getComputedStyle(toolbar).position === 'sticky' ? toolbar.offsetHeight : 0);
+      const below = innerHeight - box.bottom;
+      const up = above > below;
+      tip.style.maxHeight = Math.max(96, Math.max(above, below) - 18) + 'px';
+      tip.style.left = Math.max(8, Math.min(box.left, innerWidth - tip.offsetWidth - 8)) + 'px';
+      tip.style.top = (up ? box.top - tip.offsetHeight - 4 : box.bottom + 4) + 'px';
+    }
+    function delayHide() {
+      clearTimeout(timeout);
+      if (!pinned) timeout = setTimeout(hideDetails, 180);
+    }
+    tip.onpointerenter = () => clearTimeout(timeout);
+    tip.onpointerleave = delayHide;
+    tip.ontoggle = () => { if (!tip.matches(':popover-open')) hideDetails(); };
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && trigger) {
+        event.preventDefault();
+        hideDetails();
+      }
+    });
+    window.addEventListener('resize', hideDetails);
+    window.addEventListener('scroll', hideDetails);
+    function bindDetails(button, view) {
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', 'tip');
+      button.setAttribute('aria-label', 'Details for ' + view.label);
+      button.onpointerenter = event => {
+        if (event.pointerType === 'mouse' && !pinned) showDetails(button, view, false);
+      };
+      button.onpointerleave = delayHide;
+      button.onfocus = () => {
+        if (button.matches(':focus-visible')) showDetails(button, view, false);
+      };
+      button.onblur = event => { if (!tip.contains(event.relatedTarget) && trigger === button) hideDetails(); };
+      button.onclick = () => {
+        if (trigger === button && pinned) hideDetails();
+        else showDetails(button, view, true);
+      };
+    }
+
     function card(view) {
-      const article = element('article');
+      const article = element('article', view.captions ? '' : 'no-captions');
       const head = element('button', 'card-head');
       const dimensions = view.device + ' · ' + view.width + ' × ' + view.height;
       head.append(icon(view.device), element('strong', '', view.label), element('span', 'meta', dimensions), icon('expand'));
@@ -316,7 +467,7 @@
       preview.tabIndex = -1;
       const labels = element('div', 'labels'), shots = element('div', 'shots');
       for (const side of ['before', 'after']) {
-        labels.append(element('span', 'caption', side));
+        labels.append(element('span', 'caption', side === 'before' ? 'Before' : 'After'));
         const img = new Image(view.width, view.height);
         img.alt = side + ' · ' + view.label;
         img.decoding = 'async';
@@ -328,17 +479,16 @@
       }
       preview.style.setProperty('--native', view.width + 'px');
       preview.append(labels, shots);
-      head.onclick = preview.onclick = () => openFocus(view);
-      article.append(head, preview);
-      const notes = element('div', 'annotation');
-      for (const [label, items] of [['Change', view.changes], ['Check', view.checks]]) {
-        for (const note of items || []) {
-          const line = element('p');
-          line.append(element('strong', '', label), note);
-          notes.append(line);
-        }
+      if (view.captions) {
+        const captions = describe(view);
+        captions.id = 'captions-' + view.index;
+        preview.append(captions);
+        head.setAttribute('aria-describedby', captions.id);
       }
-      if (notes.childElementCount) article.append(notes);
+      head.onclick = preview.onclick = () => openFocus(view);
+      const more = element('button', 'more', 'Details');
+      bindDetails(more, view);
+      article.append(head, more, ...explain(view), preview, verification(view));
       return article;
     }
 
@@ -355,17 +505,23 @@
         block.open = true;
         block.append(summary, grid);
         gallery.append(block);
-        groups.set(page, { block, grid, count, views: [] });
+        block.id = 'section-' + groups.size;
+        const link = element('a', '', page);
+        link.href = '#' + block.id;
+        link.onclick = () => { block.open = true; summary.focus({ preventScroll: true }); };
+        $('index').append(link);
+        groups.set(page, { block, grid, count, link, views: [] });
       }
       const group = groups.get(page);
       view.card = card(view);
-      view.search = [page, view.label, view.device, view.width, ...(view.changes || []), ...(view.checks || [])].join(' ').toLowerCase();
+      view.search = [page, view.label, view.device, view.width, ...Object.values(view.captions || {}), ...(view.changes || []), ...(view.checks || [])].join(' ').toLowerCase();
       group.views.push(view);
       group.grid.append(view.card);
     });
 
     function filter() {
       const query = $('search').value.trim().toLowerCase(), device = $('device').value;
+      hideDetails();
       filtered = [];
       picker.replaceChildren();
       for (const group of groups.values()) {
@@ -378,9 +534,10 @@
           picker.add(new Option(view.label));
         }
         group.count.textContent = count;
-        group.block.hidden = !count;
+        group.block.hidden = group.link.hidden = !count;
         if (count && (device || query)) group.block.open = true;
       }
+      $('index').hidden = groups.size < 2 || !filtered.length;
       const total = report.views.length;
       $('count').textContent = filtered.length + (filtered.length === total ? '' : ' of ' + total) + (total === 1 ? ' screen' : ' screens');
       $('focus').disabled = !filtered.length;
@@ -393,7 +550,10 @@
       filter();
       $('search').focus();
     };
-    $('density').onclick = () => pressed($('density'), gallery.classList.toggle('compact'));
+    $('density').onclick = () => {
+      hideDetails();
+      pressed($('density'), gallery.classList.toggle('compact'));
+    };
     for (const button of $('sides').children) {
       button.onclick = () => {
         gallery.dataset.show = button.dataset.side;
@@ -401,6 +561,7 @@
       };
     }
     function review(compare) {
+      hideDetails();
       pressed($('overview'), !compare);
       pressed($('compare'), compare);
       $('shared').hidden = !compare;
@@ -448,6 +609,8 @@
     function showView(index) {
       if (!filtered[index]) return;
       current = filtered[index];
+      $('reading').replaceChildren(...explain(current), describe(current), verification(current));
+      $('reading').scrollTop = 0;
       picker.selectedIndex = index;
       $('position').textContent = (index + 1) + ' / ' + filtered.length;
       $('prev').disabled = index === 0;
@@ -464,6 +627,7 @@
       sync(panes[0]);
     }
     function openFocus(view) {
+      hideDetails();
       viewer.showModal();
       showView(filtered.indexOf(view));
     }

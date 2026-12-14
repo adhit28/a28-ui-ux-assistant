@@ -154,9 +154,20 @@ class ComparisonTest(unittest.TestCase):
         self.assertNotIn("changes", wide)
         self.assertEqual(data["changes"], ["Spacing"])
 
+    def test_captions_are_optional_and_safe(self):
+        note = "</script><script>throw 123</script>"
+        result = self.generate("--approved", "--captions", "PHONE", note, "Visible")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = self.output.read_text()
+        self.assertNotIn(note, page)
+        data = json.loads(page.split('type="application/json">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(data["views"][0]["captions"], {"before": note, "after": "Visible"})
+
     def test_invalid_details_create_no_reports(self):
         view = ["--view", "Phone", "Inbox", "Mobile"]
-        for options in [view + view, view[:-1] + ["unknown"], ["--view", "Other", "Inbox", "Mobile"],
+        captions = ["--captions", "Phone", "First", "Second"]
+        for options in [captions * 2, ["--captions", "Other", "Before", "After"],
+                        captions[:-1] + [" "], view + view, view[:-1] + ["unknown"], ["--view", "Other", "Inbox", "Mobile"],
                         ["--view-change", "Missing", "Text"], ["--view-check", "Phone", " "]]:
             with self.subTest(options=options):
                 result = self.generate("--approved", *options)
