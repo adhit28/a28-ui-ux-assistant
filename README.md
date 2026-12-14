@@ -32,6 +32,10 @@ Use $a28-ui-ux-assistant to audit this page for hierarchy, responsive-layout,
 and interaction-state issues. Report evidence and recommended fixes only.
 ```
 
+## Optional before and after reports
+
+For meaningful visual changes, you can request or accept an offline HTML report with a slider, side-by-side views and full-resolution PNG downloads. The [comparison guide](references/visual-comparison.md) covers consent, evidence and the local Python generator. Only report generation needs Pillow. Committing or publishing a report requires separate permission.
+
 ## Token Usage
 
 Using this skill can increase input-token usage when an agent loads its instructions or reads optional references. The amount depends on the task and what the agent reads. For focused tasks, the agent can limit reference reads to the relevant sections.

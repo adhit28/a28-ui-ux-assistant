@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Visual comparison</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #192f35;
+      background: #f6f7f5;
+      font: 16px/1.55 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main { max-width: 1280px; margin: auto; padding: clamp(16px, 4vw, 52px); }
+    h1 { margin: 0 0 20px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -.035em; }
+    h2 { font-size: 18px; margin: 0 0 6px; }
+    button, select {
+      font: 600 14px system-ui, sans-serif;
+      cursor: pointer;
+      border: 1px solid #738586;
+      color: inherit;
+      background: white;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    select { max-width: 100%; text-overflow: ellipsis; }
+    button[aria-pressed=true] { color: white; background: #095b52; border-color: #095b52; }
+    button:hover, select:hover { border-color: #095b52; }
+    :focus-visible, .stage:has(input:focus-visible) { outline: 3px solid #185acc; outline-offset: 3px; }
+    .toolbar, .modes, .labels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toolbar, .labels { justify-content: space-between; }
+    .toolbar { padding-bottom: 16px; border-bottom: 1px solid #cbd4d1; }
+    .labels { margin: 14px 0 10px; font-weight: 650; }
+    .labels a { color: #095b52; font-size: 13px; font-weight: 500; margin-inline-start: 6px; }
+    .frame { margin: auto; max-width: var(--width); }
+    .stage { position: relative; border-radius: 6px; box-shadow: 0 0 0 1px #cad5d3; overflow: hidden; }
+    .stage img { display: block; width: 100%; }
+    .overlay #after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); }
+    .divider {
+      position: absolute;
+      inset: 0 auto 0 var(--split);
+      width: 3px;
+      transform: translateX(-50%);
+      background: #095b52;
+      box-shadow: 0 0 0 1px white;
+    }
+    .divider::after {
+      content: "‹  ›";
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      line-height: 42px;
+      text-align: center;
+      white-space: pre;
+      font-size: 20px;
+      font-weight: 700;
+      background: #095b52;
+      color: white;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+    input[type=range] {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+    .paired .stage { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; box-shadow: none; }
+    .paired .divider, .paired input { display: none; }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 22px; margin-top: 26px; }
+    ul { padding-left: 20px; margin: 0; }
+    li + li { margin-top: 5px; }
+    @media (max-width: 560px) {
+      select, .modes { width: 100%; }
+      button { flex: 1; }
+      .paired .stage { gap: 6px; }
+      .labels { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1></h1>
+    <div class="toolbar">
+      <select aria-label="Screenshot pair"></select>
+      <div class="modes" role="group" aria-label="Comparison mode">
+        <button type="button" aria-pressed="true" data-mode="overlay">Slider</button>
+        <button type="button" aria-pressed="false" data-mode="paired">Side by side</button>
+      </div>
+    </div>
+    <div class="frame overlay">
+      <div class="labels">
+        <span>Before <a id="left" download="before.png" aria-label="Download full-size before PNG">PNG ↓</a></span>
+        <span>After <a id="right" download="after.png" aria-label="Download full-size after PNG">PNG ↓</a></span>
+      </div>
+      <div class="stage">
+        <img id="before" alt="Before">
+        <img id="after" alt="After">
+        <div class="divider" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Percentage of before image visible">
+      </div>
+    </div>
+    <div class="notes"></div>
+  </main>
+  <script id="data" type="application/json">{{COMPARISON_DATA}}</script>
+  <script>
+    const report = JSON.parse(document.getElementById('data').textContent);
+    document.title = report.title;
+    document.querySelector('h1').textContent = report.title;
+    const picker = document.querySelector('select');
+    const frame = document.querySelector('.frame');
+    const range = document.querySelector('input');
+    const modes = document.querySelectorAll('button');
+
+    function showView() {
+      const view = report.views[picker.selectedIndex];
+      document.getElementById('before').src = document.getElementById('left').href = view.before;
+      document.getElementById('after').src = document.getElementById('right').href = view.after;
+      document.getElementById('before').alt = 'Before · ' + view.label;
+      document.getElementById('after').alt = 'After · ' + view.label;
+      const paired = frame.classList.contains('paired');
+      const width = paired ? view.width * 2 + 12 : view.width;
+      frame.style.setProperty('--width', width + 'px');
+    }
+
+    function moveDivider() {
+      frame.style.setProperty('--split', range.value + '%');
+    }
+
+    for (const view of report.views) picker.add(new Option(view.label));
+    picker.addEventListener('change', showView);
+    range.addEventListener('input', moveDivider);
+    for (const button of modes) {
+      button.addEventListener('click', () => {
+        for (const item of modes) item.setAttribute('aria-pressed', String(item === button));
+        frame.classList.toggle('paired', button.dataset.mode === 'paired');
+        frame.classList.toggle('overlay', button.dataset.mode === 'overlay');
+        showView();
+      });
+    }
+    for (const [heading, entries] of [['Changes', report.changes], ['Verification', report.checks], ['Limitations', report.limits]]) {
+      if (!entries.length) continue;
+      const section = document.createElement('section');
+      const title = document.createElement('h2');
+      title.textContent = heading;
+      const list = document.createElement('ul');
+      for (const value of entries) {
+        const item = document.createElement('li');
+        item.textContent = value;
+        list.append(item);
+      }
+      section.append(title, list);
+      document.querySelector('.notes').append(section);
+    }
+    moveDivider();
+    showView();
+  </script>
+</body>
+</html>

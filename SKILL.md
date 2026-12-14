@@ -15,6 +15,8 @@ Accessible controls, readability, clear task paths, honest feedback, responsive 
 
 Inspect the existing UI and nearby equivalents before changing markup or styling. Start with the smallest scope that addresses the task.
 
+For meaningful visual edits, preserve a safe baseline before editing when feasible. Offer an interactive HTML comparison once per task when useful, respecting any existing choice. Follow [visual comparison](references/visual-comparison.md) for consent and reporting. Keep routine verification independent of report approval.
+
 - **Focused repair.** Identify the intended behavior and affected components. Follow the established visual direction, reuse its rules, and check the changed area and nearby behavior for regressions.
 - **Component improvement.** Trace the component, its variants and consumers. Consider an alternative arrangement if the current structure creates friction. Review realistic content, interaction states, responsive behavior and adjacent layout.
 - **New screen or substantial redesign.** Decide hierarchy and composition before choosing components or writing code. When the structure is open, sketch two arrangements with the same content. Vary the reading order, navigation or main work area. Choose one based on the task and density. Establish grid, gutters, maximum width, rhythm, control sizes and visual roles. Critique the rendered result and refine it.
