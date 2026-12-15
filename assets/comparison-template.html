@@ -12,7 +12,7 @@
       --radius: 10px; --split: 50%;
       font: 15px/1.5 system-ui, sans-serif;
       color: var(--ink); background: var(--paper); accent-color: var(--accent);
-      overflow-wrap: anywhere; scroll-padding-top: 200px;
+      overflow-wrap: anywhere; scroll-padding-top: 86px;
     }
     * { box-sizing: border-box; min-width: 0; }
     [hidden] { display: none !important; }
@@ -58,12 +58,83 @@
     ul { padding-left: 18px; margin: 4px 0 0; }
     li + li { margin-top: 4px; }
     .toolbar { position: sticky; top: 0; z-index: 2; background: white; border-block: 1px solid var(--edge); }
-    .tools { padding-block: 10px; flex-wrap: wrap; }
-    #search { flex: 1; max-width: 300px; margin-left: auto; font-weight: 400; }
-    #shared { padding-bottom: 8px; justify-content: center; gap: 14px; }
+    .deck {
+      display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+      gap: 16px; padding-block: 13px; align-items: center;
+    }
+    #modes { justify-self: start; width: max-content; gap: 3px; }
+    #modes button { position: relative; width: 49px; min-height: 40px; padding: 0; }
+    #modes button svg { width: 19px; height: 19px; }
+    #switchMode, #filterToggle { display: none; }
+    .hint {
+      position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+      visibility: hidden; pointer-events: none; z-index: 1; background: #132b42; color: #e3ecf5;
+      border-radius: 9px; padding: 10px 14px; font: 400 13px/1.45 system-ui; text-align: left;
+      box-shadow: 0 4px 16px #14294024;
+    }
+    .hint b { display: block; color: white; font-size: 14px; }
+    .hint::after {
+      content: ""; width: 12px; height: 12px; transform: rotate(45deg); position: absolute;
+      top: -5px; left: calc(50% - 6px); background: inherit;
+    }
+    #modes button:not(.dismissed):is(:hover,:focus-visible) .hint { visibility: visible; }
+    #sides { gap: 4px; background: #f1f4f8; border-radius: 11px; }
+    #sides button { min-height: 36px; padding-inline: 14px; color: #425266; font-size: 13px; }
+    #sides button[aria-pressed=true] { background: white; box-shadow: 0 1px 3px #1b334530; color: var(--accent); font-weight: 650; }
+    #shared { min-height: 46px; width: 236px; gap: 8px; }
+    #shared button { min-height: 40px; padding-inline: 8px; font-size: 13px; }
     input[type=range] { flex: 1; max-width: 590px; cursor: ew-resize; margin: 0; padding: 0; }
-    .bar { padding-bottom: 8px; gap: 12px; }
-    .bar .segment button { font-size: 13px; padding-inline: 14px; }
+    #filters { justify-content: end; gap: 12px; }
+    #device { width: 122px; flex: none; font-size: 13px; min-height: 40px; }
+    .find { position: relative; width: 187px; }
+    .find svg { width: 16px; height: 16px; color: #65768a; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+    #search { width: 100%; min-height: 40px; padding-left: 35px; font-weight: 400; }
+    #search::placeholder { color: #647584; }
+    #density { width: 40px; min-height: 40px; margin-left: 8px; position: relative; }
+    #density::before { content: ""; width: 1px; height: 22px; background: var(--edge); position: absolute; left: -12px; }
+    #count { font-size: 13px; color: #d9e6f4; font-weight: 500; text-transform: none; letter-spacing: normal; }
+    @media (max-width: 1080px) {
+      .deck { padding-block: 7px; gap: 8px; }
+      #filterToggle { display: flex; justify-self: end; position: relative; }
+      #filterToggle.active::after { content: ""; position: absolute; width: 9px; height: 9px; top: 4px; right: 4px; background: var(--accent); border-radius: 50%; }
+      #filters { display: none; grid-column: 1 / -1; justify-content: center; padding-bottom: 3px; }
+      #filterToggle[aria-expanded=true] + #filters { display: flex; }
+      #filters :is(input, select, button), #modes button, #sides button, #shared button { min-height: 44px; }
+      #density { width: 44px; }
+      #search { font-size: 16px; }
+      #modes button { width: 44px; }
+      .hint { left: 0; transform: none; }
+      .hint::after { left: 16px; }
+    }
+    @media (max-width: 630px) {
+      .deck { padding: 5px 12px; }
+      #switchMode { display: flex; width: 56px; padding: 0; gap: 3px; background: var(--accent); color: white; border: none; }
+      #switchMode::after { content: ""; width: 6px; height: 6px; border: solid; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+      #modes {
+        display: none; position: absolute; left: 12px; top: calc(100% - 1px); padding: 5px;
+        border: 1px solid var(--edge); background: white; box-shadow: 0 6px 18px #14294024;
+      }
+      #switchMode[aria-expanded=true] + #modes { display: grid; }
+      #modes button { width: 100%; padding-inline: 14px; justify-content: start; }
+      #modes .hint { display: none; }
+      #modes button::after { content: attr(aria-label); }
+      #sides { gap: 0; }
+      #sides button { padding-inline: 10px; }
+      #shared { min-height: 50px; width: min(54vw,218px); gap: 4px; }
+      #shared button { padding-inline: 4px; font-size: 12px; }
+      #filters { gap: 8px; }
+      .find { flex: 1; }
+      #device { width: 112px; }
+      #density { margin: 0; }
+      #density::before { display: none; }
+      #count { font-size: 12px; }
+    }
+    @media (max-width: 365px) {
+      #sides button { padding-inline: 7px; font-size: 12px; }
+      #switchMode { width: 48px; }
+      .find svg { display: none; }
+      #search { padding-left: 8px; }
+    }
     main.wrap { padding-block: 12px 70px; }
     summary { min-height: 48px; list-style: none; font-size: 19px; font-weight: 680; letter-spacing: -.02em; }
     summary::-webkit-details-marker { display: none; }
@@ -92,8 +163,48 @@
     .labels { display: grid; grid-template-columns: 1fr 1fr; background: white; padding: 0 0 8px; }
     .caption { text-align: left; font-size: 15px; font-weight: 650; }
     .split .caption:last-child { text-align: right; }
-    .preview > div { max-width: calc(2 * var(--native) + 1px); margin-inline: auto; }
-    .split .preview > div, [data-show=before] .preview > div, [data-show=after] .preview > div { max-width: var(--native); }
+    .viewport { display: contents; }
+    .grip { display: none; }
+    .split .viewport {
+      --height: clamp(320px, 58dvh, 620px);
+      display: grid; place-items: center; height: var(--height); background: #eff3f7;
+      border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge);
+    }
+    .split.compact .viewport { --height: 342px; }
+    /* Align the divider to the actual image, excluding the space beside portrait shots. */
+    .split .shots { width: min(100%, var(--native), calc(var(--height) * var(--ratio))); }
+    .split .shots img { -webkit-user-drag: none; }
+    .split .grip {
+      display: grid; place-items: center; position: absolute; top: 34%; z-index: 1;
+      left: clamp(22px, var(--split), 100% - 22px); transform: translate(-50%, -50%);
+      width: 44px; height: 44px; cursor: ew-resize; touch-action: none; user-select: none;
+    }
+    .grip::before {
+      content: "‹ ›"; display: grid; place-items: center; width: 32px; height: 32px;
+      font-size: 18px; color: white; background: var(--accent); border: 2px solid white; border-radius: 50%;
+    }
+    .split .card-head { flex: 1; }
+    .split .card-head strong { font-size: 18px; }
+    .split .card-head svg:last-child { width: 17px; }
+    @media (max-width: 940px) {
+      .split.compact .card-head { padding: 0; }
+      .split.compact .card-head strong { font-size: 14px; }
+      .split.compact .title-row { align-items: start; }
+    }
+    @media (max-width: 670px) {
+      .split .viewport { --height: clamp(220px, 52dvh, 470px); }
+      .split.compact .viewport { --height: clamp(140px, 32dvh, 255px); }
+      .split .card-head { gap: 5px; }
+      .split .card-head strong { font-size: 17px; }
+      .split .card-head .meta { padding-left: 23px; }
+      .split .preview { margin-top: 8px; }
+    }
+    @media (max-width: 510px) {
+      .split.compact .title-row { gap: 4px; }
+      .split.compact .card-head .meta { padding: 0; }
+      .split.compact .more { width: 36px; }
+      .split.compact article { padding: 8px; }
+    }
     .shots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; overflow: hidden; }
     img { display: block; width: 100%; height: auto; user-select: none; }
     .shots img { background: white; }
@@ -111,9 +222,7 @@
     #gallery:not(.split) .descriptions strong { display: none; }
     .compact article { padding: 12px; }
     .compact .descriptions p { font-size: 13px; }
-    .split .shots img { height: auto; }
     .split .descriptions { margin-top: 6px; }
-    #gallery:not(.split) .preview > div { max-width: none; }
     .split .shots, [data-show=before] .shots, [data-show=after] .shots { display: block; }
     .split .shots img:last-child, #canvas.split .pane:nth-child(2) {
       position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); pointer-events: none;
@@ -132,7 +241,11 @@
     .more { display: none; }
     .split article > :is(.explain,.annotation) { display: none; }
     .split article.no-captions > .explain { display: block; }
-    .split .more { display: flex; margin-top: 6px; }
+    .split .more {
+      display: flex; flex: none; padding: 0; width: 44px; height: 44px;
+      border: none; color: var(--accent); background: var(--wash);
+    }
+    .split .more:is(:hover, [aria-expanded=true]) { background: var(--accent); color: white; }
     @supports not selector(:popover-open) {
       #tip, .split .more { display: none; }
       .split article > :is(.explain,.annotation) { display: block; }
@@ -143,22 +256,23 @@
       overflow: auto; overscroll-behavior: contain;
     }
     #tip .explain:first-child { margin-top: 0; }
-    #reading { background: white; padding: 6px var(--gap) 12px; border-top: 1px solid var(--edge); max-height: 28dvh; overflow: auto; }
-    #reading .annotation { margin-top: 8px; padding-block: 8px; }
+    #reading { background: white; padding: 8px 14px; border-top: 1px solid var(--edge); max-height: 28dvh; overflow: auto; }
+    #reading .explain { margin: 0; font-size: 14px; font-weight: 600; }
+    #reading .descriptions p { margin-top: 4px; font-size: 14px; }
+    #reading .annotation { margin-top: 6px; padding: 6px 10px; }
     #reading .annotation strong { margin-right: 8px; }
     #reading .annotation p:only-of-type { display: inline; }
     @media (max-width: 670px) {
       #gallery:not(.split):not(.compact) .preview { display: grid; grid-template-columns: 100%; gap: 6px; }
-      #gallery:not(.split):not(.compact) .preview > div { display: contents; }
+      #gallery:not(.split):not(.compact) .preview :is(.labels,.shots,.descriptions) { display: contents; }
       #gallery:not(.split):not(.compact) .shots img { height: clamp(185px,68vw,350px); }
       #gallery:not(.split):not(.compact) .preview p { margin-top: 0; }
-      #gallery:not(.split):not(.compact) .preview > div > :last-child { order: 1; }
+      #gallery:not(.split):not(.compact) .preview :is(.labels,.shots,.descriptions) > :last-child { order: 1; }
       [data-show=both]:not(.split):not(.compact) .caption:last-child { margin-top: 12px; }
       .split .descriptions, #reading .descriptions { display: block; }
       .compact .preview .labels, .compact .shots, .compact .descriptions { gap: 6px; }
       .compact .descriptions { display: block; }
       #gallery.compact .descriptions strong { display: inline; }
-      #reading .explain, #reading .descriptions p { font-size: 14px; }
       #date { display: none; }
     }
 
@@ -168,13 +282,29 @@
       width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0;
       color: var(--ink); background: var(--paper); overflow: auto;
     }
-    dialog[open] { display: grid; grid-template-rows: auto auto minmax(160px,1fr) auto auto; }
-    dialog .tools, dialog .nav, .foot { padding: 8px var(--gap); background: white; }
-    dialog .nav { border-bottom: 1px solid var(--edge); }
-    #picker { width: min(440px, 40%); flex: auto; text-overflow: ellipsis; }
+    dialog[open] { display: grid; grid-template-rows: auto minmax(150px,1fr) auto auto; }
+    .focus-bar {
+      display: grid; grid-template-columns: min(36vw,480px) 1fr auto; align-items: center;
+      gap: 8px; padding: 8px 14px; background: white; border-bottom: 1px solid var(--edge);
+    }
+    .focus-bar .tools { padding: 0; justify-content: center; gap: 26px; flex-wrap: nowrap; }
+    .focus-bar button { position: relative; }
+    .focus-bar button:not(.dismissed):is(:hover,:focus-visible) .hint { visibility: visible; }
+    .focus-bar .hint { white-space: nowrap; }
+    #picker { flex: 1; text-overflow: ellipsis; }
     #position { white-space: nowrap; }
-    #zoom { justify-content: center; font-variant-numeric: tabular-nums; font-size: 13px; }
-    #zoomValue { min-width: 45px; text-align: center; }
+    #zoom { gap: 6px; font-variant-numeric: tabular-nums; font-size: 13px; }
+    #zoomValue { min-width: 45px; text-align: center; font-weight: 600; }
+    #slider, #paired, #fit { padding: 0; width: 44px; min-height: 44px; }
+    @media (max-width: 870px) {
+      .focus-bar { grid-template-columns: 1fr auto; gap: 5px; padding: 6px 10px; }
+      .focus-bar .nav { gap: 4px; }
+      .focus-bar .tools { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 6px; }
+      #zoom { gap: 4px; }
+      #zoomValue { font-size: 12px; }
+      #fit .hint { left: auto; right: 0; transform: none; }
+      #fit .hint::after { left: auto; right: 16px; }
+    }
     #stage { margin: 12px; display: flex; align-items: center; justify-content: center; min-height: 0; }
     #canvas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; position: relative; width: 100%; height: 100%; overflow: hidden; }
     #canvas.split { display: block; max-width: var(--max); max-height: min(100%, var(--height)); }
@@ -191,44 +321,27 @@
     }
     .pane.drag img { cursor: grabbing; }
     #canvas.split:not(.zoomed) img { cursor: ew-resize; }
-    .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .foot { background: white; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .download { font-size: 13px; color: var(--accent); text-decoration: none; }
-    .foot input { width: 100%; }
-    @media (max-width: 940px) {
-      .tools #search { order: 2; flex-basis: 40%; max-width: none; }
-      #device, #density { order: 2; }
-      #modes { width: 100%; }
-      .tools { gap: 6px; }
-    }
+    .foot input { flex: 1; }
     @media (max-width: 680px) {
       header .wrap { padding-block: 16px; }
       .brand { font-size: 11px; }
       button, input, select, .download { padding-inline: 9px; font-size: 13px; }
       .segment button { padding-inline: 8px; }
-      .bar .segment button { padding-inline: 10px; }
-      .bar { padding-bottom: 6px; }
       .card-head { padding: 0; gap: 8px; flex-wrap: wrap; }
       .card-head strong { max-width: calc(100% - 60px); }
       .card-head .meta { order: 2; width: 100%; padding-left: 26px; }
-      .nav { gap: 4px; }
-      #picker { flex: 1; }
       #stage { margin: 6px; }
       #canvas { gap: 4px; }
-      dialog .tools { justify-content: center; }
-      #zoom { gap: 4px; }
-      .foot { gap: 6px; }
-      .download { gap: 4px; }
+      .foot { padding: 6px 12px; gap: 8px; }
+      .download { padding-inline: 6px; gap: 4px; font-size: 12px; }
+      #reading { padding-inline: 12px; }
       .download span { display: none; }
-      .toolbar .tools { padding-block: 6px; }
     }
     @media (max-width: 480px) {
-      #modes svg, #notesToggle svg { display: none; }
-      #device { width: 116px; }
-      .tools #search { flex-basis: 0; }
+      #notesToggle svg { display: none; }
       .count { font-size: 12px; }
-      .bar .segment button { padding-inline: 8px; }
-      .foot { flex-wrap: wrap; }
-      .foot input { flex-basis: 100%; order: -1; }
     }
     @media (max-height: 500px) { .toolbar { position: static; } }
   </style>
@@ -242,33 +355,44 @@
     </div>
     <h1></h1>
     <p id="intro"></p>
+    <span id="count" role="status"></span>
     </div>
   </header>
   <div class="wrap notes" id="notes" hidden></div>
   <div class="toolbar">
-    <div class="tools wrap">
+    <div class="deck wrap">
+      <button id="switchMode" aria-controls="modes" aria-expanded="false" aria-label="Review mode"></button>
       <div class="segment" id="modes" role="group" aria-label="Review mode">
-        <button id="overview" data-icon="grid" aria-pressed="true">Overview</button>
-        <button id="compare" data-icon="split" aria-pressed="false">Compare</button>
-        <button id="focus" data-icon="expand" aria-haspopup="dialog">Focus</button>
+        <button id="overview" data-icon="grid" aria-pressed="true" aria-label="Overview" aria-describedby="overviewHint">
+          <span class="hint" role="tooltip" id="overviewHint"><b>Overview</b>Browse all screens</span>
+        </button>
+        <button id="compare" data-icon="split" aria-pressed="false" aria-label="Compare" aria-describedby="compareHint">
+          <span class="hint" role="tooltip" id="compareHint"><b>Compare</b>Move one slider across all screens</span>
+        </button>
+        <button id="focus" data-icon="expand" aria-haspopup="dialog" aria-label="Focus" aria-describedby="focusHint">
+          <span class="hint" role="tooltip" id="focusHint"><b>Focus</b>Inspect one screen at a time</span>
+        </button>
       </div>
-      <input type="search" id="search" aria-label="Search screens" placeholder="Search">
-      <select id="device" aria-label="Filter by device">
-        <option value="">All devices</option><option>Desktop</option><option>Tablet</option><option>Mobile</option>
-      </select>
-      <button class="square" id="density" data-icon="grid" aria-label="Compact grid" title="Compact grid" aria-pressed="false"></button>
-    </div>
-    <div class="wrap row" id="shared" hidden>
-      <button id="allBefore">Before</button>
-      <input type="range" id="global" aria-label="Before percentage for all screens" value="50">
-      <button id="allAfter">After</button>
-    </div>
-    <div class="bar row between wrap">
-      <span class="count" id="count" role="status"></span>
       <div class="segment" id="sides" role="group" aria-label="Images shown">
         <button data-side="before" aria-pressed="false">Before</button>
         <button data-side="both" aria-pressed="true">Both</button>
         <button data-side="after" aria-pressed="false">After</button>
+      </div>
+      <div class="row" id="shared" hidden>
+        <button id="allBefore">Before</button>
+        <input type="range" id="global" aria-label="Before percentage for all screens" value="50">
+        <button id="allAfter">After</button>
+      </div>
+      <button class="square" id="filterToggle" data-icon="filters" aria-label="Search and filters" aria-expanded="false" aria-controls="filters"></button>
+      <div id="filters" class="row">
+        <label class="find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M16 16l5 5"/></svg>
+          <input type="search" id="search" aria-label="Search screens" placeholder="Search screens">
+        </label>
+        <select id="device" aria-label="Filter by device">
+          <option value="">All devices</option><option>Desktop</option><option>Tablet</option><option>Mobile</option>
+        </select>
+        <button class="square" id="density" data-icon="dense" aria-label="Compact grid" title="Compact grid" aria-pressed="false"></button>
       </div>
     </div>
   </div>
@@ -279,24 +403,26 @@
   </main>
   <div id="tip" popover="auto" role="region" aria-label="Comparison details" tabindex="0"></div>
   <dialog aria-label="Focus comparison" id="viewer">
-    <div class="row nav">
-      <button class="square" id="prev" data-icon="prev" aria-label="Previous screen" title="Previous screen (←)"></button>
-      <select id="picker" aria-label="Screenshot pair"></select>
-      <span id="position" role="status"></span>
-      <button class="square" id="next" data-icon="next" aria-label="Next screen" title="Next screen (→)"></button>
+    <div class="focus-bar">
+      <div class="row nav">
+        <button class="square" id="prev" data-icon="prev" aria-label="Previous screen" title="Previous screen (←)"></button>
+        <select id="picker" aria-label="Screenshot pair"></select>
+        <span id="position" role="status"></span>
+        <button class="square" id="next" data-icon="next" aria-label="Next screen" title="Next screen (→)"></button>
+      </div>
+      <div class="tools between">
+        <div class="segment" role="group" aria-label="Comparison mode">
+          <button id="slider" aria-pressed="true" data-icon="split" aria-label="Slider"><span class="hint" role="tooltip">Slider</span></button>
+          <button id="paired" aria-pressed="false" data-icon="pair" aria-label="Side by side"><span class="hint" role="tooltip">Side by side</span></button>
+        </div>
+        <div class="row" id="zoom">
+          <button id="minus" class="square" aria-label="Zoom out" data-icon="minus"></button>
+          <output id="zoomValue" aria-label="Zoom relative to fit"></output>
+          <button id="plus" class="square" aria-label="Zoom in" data-icon="plus"></button>
+          <button id="fit" data-icon="fit" aria-label="Fit width"><span class="hint" role="tooltip">Fit width</span></button>
+        </div>
+      </div>
       <button class="square" id="close" data-icon="close" aria-label="Close focus" title="Close (Esc)" autofocus></button>
-    </div>
-    <div class="tools between">
-      <div class="segment" role="group" aria-label="Comparison mode">
-        <button id="slider" aria-pressed="true">Slider</button>
-        <button id="paired" aria-pressed="false">Side by side</button>
-      </div>
-      <div class="row" id="zoom">
-        <button id="minus" class="square" aria-label="Zoom out" data-icon="minus"></button>
-        <output id="zoomValue" aria-label="Zoom relative to fit"></output>
-        <button id="plus" class="square" aria-label="Zoom in" data-icon="plus"></button>
-        <button id="fit">Fit width</button>
-      </div>
     </div>
     <div id="stage">
       <div id="canvas" class="split">
@@ -324,7 +450,12 @@
     const picker = $('picker'), panes = [...canvas.querySelectorAll('.pane')];
     const icons = {
       list: 'M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10',
+      dense: 'M3 4h18v16H3zM9 4v16M15 4v16M3 12h18',
+      filters: 'M3 7h3m5 0h10M3 17h10m5 0h3M6 5h5v4H6zM13 15h5v4h-5z',
       grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+      pair: 'M3 4h7v16H3zM14 4h7v16h-7z',
+      fit: 'M3 5v14M21 5v14M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3',
+      info: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 11v5M12 7v.5',
       split: 'M9 4H3v16h6m6 0h6V4h-6M12 2v20',
       expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
       prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12M18 6L6 18',
@@ -478,7 +609,17 @@
         else load(img);
       }
       preview.style.setProperty('--native', view.width + 'px');
-      preview.append(labels, shots);
+      const viewport = element('div', 'viewport');
+      viewport.style.setProperty('--ratio', view.width / view.height);
+      const grip = element('span', 'grip');
+      grip.setAttribute('aria-hidden', 'true');
+      grip.onpointerdown = event => {
+        if (event.button === 0) dragSplit(event, grip, shots, $('global'));
+      };
+      grip.onclick = event => event.stopPropagation();
+      shots.firstElementChild.after(grip);
+      viewport.append(shots);
+      preview.append(labels, viewport);
       if (view.captions) {
         const captions = describe(view);
         captions.id = 'captions-' + view.index;
@@ -486,9 +627,12 @@
         head.setAttribute('aria-describedby', captions.id);
       }
       head.onclick = preview.onclick = () => openFocus(view);
-      const more = element('button', 'more', 'Details');
+      const title = element('div', 'row title-row');
+      const more = element('button', 'more');
+      more.append(icon('info'));
+      title.append(head, more);
       bindDetails(more, view);
-      article.append(head, more, ...explain(view), preview, verification(view));
+      article.append(title, ...explain(view), preview, verification(view));
       return article;
     }
 
@@ -519,9 +663,70 @@
       group.grid.append(view.card);
     });
 
+    // Keep the same buttons and state when the controls collapse on narrow screens.
+    const switchMode = $('switchMode'), filterToggle = $('filterToggle');
+    for (const hint of viewer.querySelectorAll('.hint')) {
+      const button = hint.parentElement;
+      button.onpointerenter = button.onfocus = () => button.classList.remove('dismissed');
+      button.addEventListener('click', () => button.classList.add('dismissed'));
+    }
+    function expand(button, open) {
+      button.setAttribute('aria-expanded', String(open));
+    }
+    function setModeIcon(mode) {
+      switchMode.replaceChildren(icon(mode.dataset.icon));
+      switchMode.setAttribute('aria-label', 'Review mode: ' + mode.getAttribute('aria-label'));
+    }
+    setModeIcon($('overview'));
+    viewer.addEventListener('close', () => $('focus').classList.add('dismissed'));
+    switchMode.onclick = () => {
+      const open = switchMode.getAttribute('aria-expanded') !== 'true';
+      expand(filterToggle, false);
+      expand(switchMode, open);
+      if (open) $('modes').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+    };
+    filterToggle.onclick = () => {
+      expand(switchMode, false);
+      expand(filterToggle, filterToggle.getAttribute('aria-expanded') !== 'true');
+    };
+    for (const button of $('modes').children) {
+      button.onpointerenter = button.onfocus = () => button.classList.remove('dismissed');
+      button.addEventListener('click', () => {
+        button.classList.add('dismissed');
+        if (switchMode.getAttribute('aria-expanded') === 'true') {
+          expand(switchMode, false);
+          switchMode.focus({ preventScroll: true });
+        }
+      });
+    }
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#modes,#switchMode')) expand(switchMode, false);
+      if (!event.target.closest('#filters,#filterToggle,#clear')) expand(filterToggle, false);
+    });
+    document.addEventListener('focusin', event => {
+      if (!event.target.closest('#modes,#switchMode')) expand(switchMode, false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || viewer.open) return;
+      for (const button of $('modes').children) button.classList.add('dismissed');
+      for (const toggle of [switchMode, filterToggle]) {
+        if (toggle.getAttribute('aria-expanded') === 'true') {
+          event.preventDefault();
+          expand(toggle, false);
+          toggle.focus({ preventScroll: true });
+        }
+      }
+    });
+
+    function indicateFilters() {
+      const active = $('search').value.trim() || $('device').value || gallery.classList.contains('compact');
+      filterToggle.classList.toggle('active', Boolean(active));
+      filterToggle.setAttribute('aria-label', active ? 'Search and filters, active' : 'Search and filters');
+    }
     function filter() {
       const query = $('search').value.trim().toLowerCase(), device = $('device').value;
       hideDetails();
+      indicateFilters();
       filtered = [];
       picker.replaceChildren();
       for (const group of groups.values()) {
@@ -548,11 +753,13 @@
     $('clear').onclick = () => {
       $('search').value = $('device').value = '';
       filter();
+      if (filterToggle.offsetWidth) expand(filterToggle, true);
       $('search').focus();
     };
     $('density').onclick = () => {
       hideDetails();
       pressed($('density'), gallery.classList.toggle('compact'));
+      indicateFilters();
     };
     for (const button of $('sides').children) {
       button.onclick = () => {
@@ -562,6 +769,7 @@
     }
     function review(compare) {
       hideDetails();
+      setModeIcon($(compare ? 'compare' : 'overview'));
       pressed($('overview'), !compare);
       pressed($('compare'), compare);
       $('shared').hidden = !compare;
@@ -652,6 +860,14 @@
     $('prev').onclick = () => showView(picker.selectedIndex - 1);
     $('next').onclick = () => showView(picker.selectedIndex + 1);
     viewer.onkeydown = event => {
+      if (event.key === 'Escape') {
+        const hint = [...viewer.querySelectorAll('.hint')].find(el => getComputedStyle(el).visibility === 'visible');
+        if (hint) {
+          event.preventDefault();
+          hint.parentElement.classList.add('dismissed');
+        }
+        return;
+      }
       if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select, input, .pane')) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
@@ -674,7 +890,7 @@
       pane.onpointerdown = event => {
         if (event.button !== 0 || event.pointerType !== 'mouse' || event.target.tagName !== 'IMG') return;
         if (canvas.classList.contains('split') && zoom === 1) {
-          moveSplit(event);
+          moveSplit(event, canvas, $('local'));
           dragSplit(event, pane);
           return;
         }
@@ -688,14 +904,14 @@
         };
       };
     }
-    function moveSplit(event) {
-      const rect = canvas.getBoundingClientRect();
-      $('local').value = (event.clientX - rect.left) * 100 / rect.width;
-      $('local').oninput();
+    function moveSplit(event, frame, range) {
+      const rect = frame.getBoundingClientRect();
+      range.value = (event.clientX - rect.left) * 100 / rect.width;
+      range.oninput();
     }
-    function dragSplit(event, target) {
+    function dragSplit(event, target, frame = canvas, range = $('local')) {
       target.setPointerCapture(event.pointerId);
-      target.onpointermove = moveSplit;
+      target.onpointermove = move => moveSplit(move, frame, range);
       target.onlostpointercapture = () => { target.onpointermove = null; };
     }
     $('handle').onpointerdown = event => {

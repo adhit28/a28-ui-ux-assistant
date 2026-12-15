@@ -49,8 +49,10 @@ Pass `--approved` only after the user opts in. It records the caller’s confirm
 
 ## Verify the offline viewer
 
+Hover over the mode icons or focus them with the keyboard for descriptions. On phones open the left mode menu. On narrower screens the right filter button reveals search, device and density controls. Escape closes the active menu or tooltip.
+
 - **Overview** opens with all pairs visible in collapsible page groups. Check section links, captions, verification blocks, Before/Both/After switches, compact grid, search, device filter and report notes.
-- **Compare** uses one slider for every matching pair. Check both endpoints and a screen farther down the page. Both captions stay visible. Hover, focus or tap Details to inspect the explanation and verification. Escape closes the popover.
-- **Focus** opens a full-window viewer from a screen or the toolbar. Confirm captions and checks follow the selected screen. Check its independent slider, side-by-side scrolling, zoom, pan and original-size PNG downloads. Use the picker or previous and next buttons. Left and right arrows navigate when outside a picker, slider or scrollable pane. Escape returns to the gallery.
+- **Compare** uses one slider for every matching pair. Drag a preview handle or use the shared slider. Verify the same percentage across portrait and landscape captures, including the endpoints. Both captions stay visible. Hover, focus or tap the information icon beside the title to inspect the explanation and verification. Escape closes the popover.
+- **Focus** opens a full-window viewer from a screen or the toolbar. Confirm captions and checks follow the selected screen. Use the Slider, Side by side and Fit width icons. Hover or focus them for labels. Check the independent slider, synchronized scrolling, zoom, pan and original-size PNG downloads on desktop and mobile. Use the picker or previous and next buttons. Left and right arrows navigate when outside a picker, slider or scrollable pane. Escape returns to the gallery.
 
 Open the file offline, verify the approved views and controls, and deliver the local file link. If generation is unavailable, describe the gap and give the verification results. Get separate explicit permission before committing, uploading, publishing or sharing the report externally. General code commit or deployment instructions do not include comparison reports.

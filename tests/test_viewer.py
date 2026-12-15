@@ -86,6 +86,127 @@ class ViewerTest(unittest.TestCase):
         p.click("#notesToggle")
         self.assertEqual(p.locator("#notes li").all_text_contents(), ["Spacing", "Rendered", "Offline"])
 
+    def test_compact_toolbar_and_tooltips(self):
+        p = self.page
+        self.generate(3)
+        p.locator("#compare").hover()
+        expect(p.locator("#compareHint")).to_be_visible()
+        p.keyboard.press("Escape")
+        expect(p.locator("#compareHint")).to_be_hidden()
+        p.locator("#overview").focus()
+        p.keyboard.press("Tab")
+        expect(p.locator("#compareHint")).to_be_visible()
+        p.keyboard.press("Escape")
+        for width in (1440, 1081, 960, 768, 631, 630, 390, 360, 320):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 800})
+                for mode, control in (("compare", "#shared"), ("overview", "#sides")):
+                    if width <= 630:
+                        p.click("#switchMode")
+                    p.click("#" + mode)
+                    rect = p.locator(control).bounding_box()
+                    self.assertAlmostEqual(rect["x"] + rect["width"] / 2, width / 2, delta=1)
+                    self.assertLessEqual(p.locator(".toolbar").bounding_box()["height"], 74)
+                    self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                    self.assertTrue(p.evaluate("""() => {
+                        const items = [...document.querySelector('.deck').children]
+                          .filter(el => el.offsetWidth).map(el => el.getBoundingClientRect());
+                        return items.length === 3 && items[0].right <= items[1].left &&
+                          items[1].right <= items[2].left;
+                    }"""))
+        p.click("#filterToggle")
+        p.fill("#search", "Missing")
+        p.keyboard.press("Escape")
+        self.assertFalse(p.is_visible("#filters"))
+        p.click("#clear")
+        self.assertTrue(p.is_visible("#search"))
+        p.select_option("#device", "Tablet")
+        p.click("#density")
+        p.click("#filterToggle")
+        self.assertEqual(p.locator("article:visible").count(), 1)
+        p.click("#switchMode")
+        p.click("#focus")
+        self.assertEqual(p.input_value("#picker"), "Screen 1")
+        p.keyboard.press("Escape")
+        expect(p.locator("#switchMode")).to_be_focused()
+
+    def test_compare_handle_sync_and_mobile_overview_order(self):
+        p = self.page
+        self.generate(3)
+        p.set_viewport_size({"width": 390, "height": 844})
+        card = p.locator("article").first
+        before, after = [card.locator(".shots img").nth(i).bounding_box() for i in (0, 1)]
+        caption = card.locator(".descriptions p").first.bounding_box()
+        self.assertLessEqual(before["y"] + before["height"], caption["y"])
+        self.assertLess(caption["y"], after["y"])
+        p.click("#switchMode")
+        p.click("#compare")
+        for width in (390, 1280):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 844})
+                heights = p.eval_on_selector_all(".viewport", "frames => frames.map(frame => frame.clientHeight)")
+                self.assertEqual(len(set(heights)), 1)
+                self.assertGreater(heights[0], 200)
+                for index, fraction in [(0, .75), (2, .25)]:
+                    row = p.locator("article").nth(index)
+                    grip = row.locator(".grip")
+                    grip.scroll_into_view_if_needed()
+                    handle = grip.bounding_box()
+                    frame = row.locator(".shots").bounding_box()
+                    y = handle["y"] + handle["height"] / 2
+                    p.mouse.move(handle["x"] + handle["width"] / 2, y)
+                    p.mouse.down()
+                    p.mouse.move(frame["x"] + frame["width"] * fraction, y, steps=5)
+                    p.mouse.up()
+                    self.assertFalse(p.is_visible("dialog"))
+                    value = p.input_value("#global")
+                    self.assertAlmostEqual(int(value), fraction * 100, delta=2)
+                    self.assertTrue(p.eval_on_selector_all(".shots img:last-child",
+                        "(images, percent) => images.length === 3 && images.every(img => "
+                        "getComputedStyle(img).clipPath.endsWith(' ' + percent + '%)'))", value))
+                self.assertEqual(p.locator(".more:visible").count(), 3)
+                self.assertIn("Old state 0", card.inner_text())
+                self.assertIn("New state 0", card.inner_text())
+        card.locator(".shots img").first.click(position={"x": 8, "y": 10})
+        self.assertTrue(p.is_visible("#viewer"))
+        self.assertEqual(p.input_value("#local"), "50")
+
+    def test_focus_compact_controls_and_download_row(self):
+        p = self.page
+        self.generate(3)
+        p.click("#focus")
+        for width in (320, 390, 768, 871, 1440):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 844})
+                bar = p.locator(".focus-bar").bounding_box()
+                self.assertLessEqual(bar["height"], 114 if width <= 870 else 68)
+                for name in ["Slider", "Side by side", "Fit width"]:
+                    control = p.get_by_role("button", name=name, exact=True)
+                    p.mouse.move(0, 0)
+                    control.hover()
+                    expect(control.locator(".hint")).to_be_visible()
+                    tooltip = control.locator(".hint").bounding_box()
+                    self.assertGreaterEqual(tooltip["x"], 0)
+                    self.assertLessEqual(tooltip["x"] + tooltip["width"], width)
+                    control.click()
+                p.click("#slider")
+                footer = [p.locator("#" + key).bounding_box() for key in ("left", "local", "right")]
+                self.assertAlmostEqual(footer[0]["y"], footer[1]["y"], delta=2)
+                self.assertAlmostEqual(footer[1]["y"], footer[2]["y"], delta=2)
+                self.assertGreater(footer[1]["width"], 70)
+                self.assertIn("Old state 0", p.inner_text("#reading"))
+                self.assertIn("New state 0", p.inner_text("#reading"))
+                self.assertTrue(p.evaluate("""() => [...document.querySelectorAll('.focus-bar button')]
+                    .every(el => el.clientWidth >= 40 && el.clientHeight >= 40)"""))
+        p.locator("#slider").focus()
+        p.keyboard.press("Tab")
+        expect(p.locator("#paired .hint")).to_be_visible()
+        p.keyboard.press("Escape")
+        expect(p.locator("#paired .hint")).to_be_hidden()
+        expect(p.locator("dialog")).to_be_visible()
+        p.keyboard.press("Escape")
+        expect(p.locator("dialog")).to_be_hidden()
+
     def test_gallery_filtering_lazy_loading_and_shared_split(self):
         p = self.page
         self.generate(30)
