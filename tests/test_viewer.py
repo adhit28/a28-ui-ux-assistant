@@ -1,10 +1,12 @@
 """Optional offline browser checks. Requires Playwright and Chromium headless shell."""
 
+import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -15,10 +17,12 @@ except ImportError:
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "generate_comparison.py"
+with patch.object(sys, "path", [str(SCRIPT.parent), *sys.path]):
+    import generate_improvement_summary as summary
 
 
 @unittest.skipUnless(sync_playwright, "Playwright is optional")
-class ViewerTest(unittest.TestCase):
+class OfflineViewer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         pw = sync_playwright().start()
@@ -42,6 +46,97 @@ class ViewerTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+
+class SummaryViewerTest(OfflineViewer):
+    def generate(self, count):
+        groups = [dict(title="Review orders", text="Keep edits after a retry.")]
+        if count > 1:
+            groups.append(dict(title="Order notes", text="Return to a saved note."))
+        for i in range(count):
+            size = (390, 790) if i == 0 else (1200, 700)
+            for color in ("red", "blue"):
+                Image.new("RGB", size, color).save(self.project / f"{color}{i}.png")
+            groups[i]["pairs"] = [dict(label=f"Screen {i}", before=f"red{i}.png", after=f"blue{i}.png",
+                                       captions={"before": f"Old {i}", "after": f"New {i}"})]
+        data = dict(project="Sample", author="Alex", start="2025-05-01", end="2025-05-03",
+                    summary="<b>Review orders</b>", groups=groups,
+                    releases=[dict(title="New version", text="Retry", date="2025-05-03",
+                                   source="Release notes", commits=["aaaaaaaa"])],
+                    commitTitles={"aaaaaaaa": "Preserve order edits"},
+                    checks=[dict(kind="test", status="failed", text="Retry failed", source="Job 4"),
+                            dict(kind="browser", status="skipped", text="Preview unavailable")])
+        if count:
+            data["logo"] = "red0.png"
+        brief = self.project / "input.json"
+        brief.write_text(json.dumps(data))
+        report = self.project.parent / "update.html"
+        rows = [{"date": "2025-05-01", "hash": "a" * 40}]
+        with patch.object(summary, "collect_history", return_value=(rows, "")), patch.object(
+            sys, "argv", ["generate_improvement_summary.py", "--approved", "--input", str(brief),
+                          "--project-root", str(self.project), "--reports-dir", str(report.parent),
+                          "--out", str(report)]
+        ), patch("builtins.print"):
+            summary.main()
+        self.page.goto(report.as_uri())
+
+    def test_summary_navigation_zoom_and_print(self):
+        self.generate(2)
+        p = self.page
+        expect(p.locator("#intro")).to_have_text("<b>Review orders</b>")
+        expect(p.locator(".brand img")).to_be_visible()
+        for width in (320, 390, 768, 1440):
+            p.set_viewport_size({"width": width, "height": 790})
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+            p.locator(".link").last.click()
+            expect(p.locator("#choose")).to_have_value("1")
+            expect(p.locator("#pair")).to_contain_text("New 1")
+            self.assertTrue(p.locator("#viewer").evaluate("el => el.scrollWidth <= el.clientWidth"))
+            p.click("#prev")
+            expect(p.locator("#counter")).to_have_text("1 / 2")
+            p.keyboard.press("ArrowRight")
+            expect(p.locator("#pair")).to_contain_text("New 1")
+            p.select_option("#choose", "0")
+            p.locator(".imageBtn").last.click()
+            expect(p.locator("#big")).to_have_js_property("naturalWidth", 390)
+            expect(p.locator("#zoomTitle")).to_have_text("After · Screen 0")
+            p.keyboard.press("Escape")
+            expect(p.locator(".imageBtn").last).to_be_focused()
+            p.keyboard.press("Escape")
+            expect(p.locator(".link").last).to_be_focused()
+        p.locator("summary").focus()
+        p.keyboard.press("Enter")
+        expect(p.locator("li")).to_contain_text("Preserve order edits")
+        p.evaluate("window.print = () => window.printed = true")
+        p.click("#print")
+        self.assertTrue(p.evaluate("window.printed"))
+        p.click("#featured")
+        p.emulate_media(media="print")
+        for selector in ("#viewer", "#print", ".link", "#all"):
+            self.assertFalse(p.is_visible(selector))
+        for selector in ("#example img", "li", "#evidence"):
+            self.assertTrue(p.is_visible(selector))
+        self.assertTrue(p.pdf(prefer_css_page_size=True).startswith(b"%PDF"))
+
+    def test_summary_without_captures(self):
+        self.generate(0)
+        p = self.page
+        for selector in ("#featured", "#all", ".link", "img"):
+            self.assertFalse(p.is_visible(selector))
+        self.assertEqual(p.locator(".status").all_text_contents(), ["Failed", "Skipped", "Unknown"])
+        self.assertNotIn("Deployed", p.inner_text(".profile"))
+        p.emulate_media(media="print")
+        self.assertFalse(p.is_visible("#printExample"))
+
+    def test_summary_one_pair_prints_once(self):
+        self.generate(1)
+        self.page.click("#all")
+        self.assertTrue(self.page.is_disabled("#prev") and self.page.is_disabled("#next"))
+        self.page.keyboard.press("Escape")
+        self.page.emulate_media(media="print")
+        self.assertEqual(self.page.locator("main img:visible").count(), 2)
+
+
+class ViewerTest(OfflineViewer):
     def generate(self, count):
         args = [sys.executable, str(SCRIPT), "--approved", "--title", "Example",
                 "--change", "Spacing", "--check", "Rendered", "--limit", "Offline"]

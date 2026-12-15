@@ -1,6 +1,6 @@
 ---
 name: a28-ui-ux-assistant
-description: Assist with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, premium/pixel-perfect polish, and abstract creative direction. Use also when UI output looks too basic, generic, or sloppy, or has inconsistent padding, spacing, sizing, control heights, alignment, radius, or tokens, to enforce a concrete design system and consistency gate.
+description: Assist with premium UI/UX design, frontend layout planning, visual polish, responsive layout, user flow, interaction QA, screenshot/Playwright review, and design audits. Use for web/app screens, dashboards, forms, landing pages, design systems, component layouts, broken spacing, weak hierarchy, color/typography issues, premium/pixel-perfect polish, and abstract creative direction. Use also when UI output looks too basic, generic, or sloppy, or has inconsistent padding, spacing, sizing, control heights, alignment, radius, or tokens, to enforce a concrete design system and consistency gate. Use for requested offline HTML Before & After comparisons and Improvement Summaries of Git contributions for personal, weekly, release or stakeholder updates.
 ---
 
 # UI/UX Assistant
@@ -11,11 +11,18 @@ Design for the decision people need to make. A polished interface gives the prim
 
 Accessible controls, readability, clear task paths, honest feedback, responsive resilience and coherent repeated components are requirements. Layout patterns, scales, palettes, symmetry, density and signature details are choices. Treat examples as starting points. Adapt them to the brief and existing product. A conventional design can be excellent.
 
+## Choose one report when requested
+
+HTML reports are opt-in. Keep ordinary updates and verification inline. Generate one file for the requested purpose. Reuse reviewed evidence when available. Avoid regenerating an existing report with the same scope and evidence. Never commit or publish a report without separate explicit permission.
+
+- **Improvement Summary** answers what changed for users over a period. For a requested personal, weekly, release or stakeholder HTML update, follow [Improvement Summary](references/improvement-summary.md). Include selected examples within that report. Skip the separate comparison offer and viewer generation.
+- **Before & After** supports close inspection of matched screens in Overview, Compare and Focus. Follow [visual comparison](references/visual-comparison.md) for consent, capture and the detailed generator. Create both formats only if explicitly requested.
+
 ## Choose the scope
 
 Inspect the existing UI and nearby equivalents before changing markup or styling. Start with the smallest scope that addresses the task.
 
-For meaningful visual edits, preserve a safe baseline before editing when feasible. Offer an interactive HTML comparison once per task when useful, respecting any existing choice. Follow [visual comparison](references/visual-comparison.md) for consent and reporting. Use the bundled generator for one offline report. For each approved pair give the same label to `--pair` and `--captions`, describe what was visible before and after, and add the actual check with `--view-check`. Include known page and device details. The template handles Overview, Compare and Focus. Keep routine verification independent of report approval.
+For meaningful visual edits, preserve a safe baseline before editing when feasible. Offer a Before & After report once per task when useful, respecting any existing choice. For approved comparisons use matching labels for `--pair` and `--captions`, give the visible observations and add the actual `--view-check`. Include known page and device details. Keep routine verification independent of report approval.
 
 - **Focused repair.** Identify the intended behavior and affected components. Follow the established visual direction, reuse its rules, and check the changed area and nearby behavior for regressions.
 - **Component improvement.** Trace the component, its variants and consumers. Consider an alternative arrangement if the current structure creates friction. Review realistic content, interaction states, responsive behavior and adjacent layout.
@@ -26,7 +33,7 @@ For long or ambiguous work, ground decisions in inspected files, screenshots, do
 
 For every new file, follow project instructions, tooling and nearby examples for naming and placement. Reuse folders and leave unrelated files in place.
 
-Keep drafts and raw captures in a private task folder outside the project with separate before/after paths. Reuse the project’s existing external report folder and layout across skills. Otherwise use the sibling `<project>-reports/ui-comparison/YYYY-MM-DD/` for approved HTML comparisons. Use unique filenames. Keep evidence and reports out of commits and deployments.
+Keep drafts and raw captures in a private task folder outside the project with separate before/after paths. Reuse the project’s existing external report folder and layout across skills. Otherwise use the sibling `<project>-reports/ui-comparison/YYYY-MM-DD/` for approved detailed comparisons or `<project>-reports/improvement-summary/YYYY-MM-DD/` for summaries. Honor an explicitly chosen flat parent layout for summaries outside Git. Use unique filenames. Keep evidence and reports out of commits and deployments.
 
 ## Make design decisions
 

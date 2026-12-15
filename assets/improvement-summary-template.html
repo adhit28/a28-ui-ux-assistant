@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="">
+<meta name="description" content="">
+<title>Improvement summary</title>
+<style>
+  :root {
+    --ink:#101d34; --muted:#506078; --line:#dce3ec; --paper:#f5f8fc; --wash:#e7edf5;
+    --accent:#ffcb31; --tint:#fff3cc; --focus:#2673db; --green:#087354;
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    color:var(--ink); background:white; overflow-wrap:anywhere;
+  }
+  * { box-sizing:border-box; min-width:0 }
+  [hidden] { display:none!important }
+  body,h1,h2,h3,p,figure,ol { margin:0 }
+  img { display:block }
+  button,select,summary,a { font:inherit; cursor:pointer; color:inherit; touch-action:manipulation }
+  button,select { border:1px solid var(--line); border-radius:10px; padding:8px 15px; background:white }
+  button,summary,a { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; font-size:14px; font-weight:600 }
+  button:disabled { opacity:.45; cursor:default }
+  button:not(:disabled):hover { background-color:var(--wash) }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+  a { text-decoration:none }
+  a:hover,summary:hover,.link:hover { text-decoration:underline; text-underline-offset:4px }
+  h1,h2,h3 { line-height:1.14; letter-spacing:-.035em; text-wrap:balance }
+  h1 { font-size:clamp(38px,5.17vw,74px); letter-spacing:-.043em; line-height:1.04; margin:20px 0 23px }
+  h1::after { content:""; display:inline-block; width:.14em; height:.14em; background:var(--accent); border-radius:50%; margin-left:.03em }
+  h2 { font-size:clamp(29px,3vw,40px); letter-spacing:-.045em }
+  h3 { font-size:21px; letter-spacing:-.025em }
+  .wrap { width:min(1140px,90%); margin:auto }
+  .row,.brand,.profile,.between,nav,.tools { display:flex; align-items:center; gap:14px }
+  .between,.tools { justify-content:space-between }
+  header { border-bottom:1px solid var(--line) }
+  header .between { min-height:76px; padding-block:9px }
+  .brand { font-size:19px; font-weight:720; letter-spacing:-.04em; gap:11px }
+  .brand img { max-width:90px; max-height:40px; object-fit:contain }
+  .mark { display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:12px; font-size:15px; background:var(--accent); font-weight:730 }
+  #label { font-size:14px; color:var(--muted); letter-spacing:0; font-weight:500; padding-left:16px; border-left:1px solid var(--line) }
+  nav { gap:26px; flex:none }
+  .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; padding:clamp(35px,4.5vw,70px) 0 }
+  .hero.plain { display:block; max-width:900px }
+  #period,.shot b,figcaption strong { text-transform:uppercase; font-weight:700; font-size:12px; letter-spacing:.12em }
+  #period { display:flex; align-items:center; gap:12px }
+  #period::before { content:""; width:32px; height:3px; background:var(--accent); flex:none }
+  #intro { color:var(--muted); font-size:clamp(17px,1.4vw,20px); letter-spacing:-.01em; max-width:60ch; text-wrap:pretty }
+  .profile { margin-top:26px; font-size:15px; font-weight:630; gap:11px }
+  .profile .mark { background:var(--ink); color:var(--accent); border-radius:50%; font-size:13px }
+  #scope { font-size:13px; font-weight:500; color:var(--muted); padding-left:12px; border-left:1px solid var(--line) }
+  .show,.show:not(:disabled):hover {
+    width:100%; aspect-ratio:1.36; display:grid; grid-template-columns:1fr 1fr; gap:0; container-type:inline-size;
+    position:relative; border:0; padding:0; border-radius:22px; cursor:zoom-in;
+    background:radial-gradient(#ffffff34 .9px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#132343 50%,var(--accent) 50%);
+  }
+  .shot { display:grid; justify-items:center; gap:2.7cqw }
+  .shot b { font-size:clamp(10px,2.25cqw,14px) }
+  .shot:first-child { color:white }
+  .shot img { max-width:40cqw; max-height:56cqw; border-radius:1cqw; box-shadow:0 0 0 .6cqw var(--ink),0 0 0 .85cqw #ffffff55,0 3cqw 5cqw #07102430 }
+  .portrait .shot img { border-radius:2.6cqw; max-width:32cqw }
+  .arrow,.expand { display:grid; place-items:center; position:absolute; background:white; border-radius:50%; aspect-ratio:1; box-shadow:0 3px 12px #0a18302b }
+  .arrow { width:8cqw; font-size:4cqw; top:54%; left:50%; transform:translate(-50%,-50%) }
+  .expand { width:32px; font-size:19px; right:10px; bottom:10px }
+  button:hover .expand { background:var(--ink); color:white }
+  #numbers { display:flex; border-block:1px solid var(--line); padding:27px 0 }
+  .metric { flex:1; flex-wrap:wrap; justify-content:center; padding-inline:12px }
+  .metric+.metric { border-left:1px solid var(--line) }
+  .metric strong { font-size:clamp(32px,3.2vw,46px); line-height:1.15; letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+  .metric span { color:var(--muted); font-size:15px; font-weight:520; line-height:1.3; max-width:15ch }
+  .block { padding-block:clamp(38px,5vw,64px) }
+  .block>.between { margin-bottom:35px; flex-wrap:wrap }
+  #all { background:var(--accent); border-color:transparent; padding-inline:18px }
+  #all:hover { background:var(--tint) }
+  #groups { display:grid; grid-template-columns:1fr 1fr; gap:30px 6% }
+  article { display:grid; grid-template-columns:auto 1fr; gap:18px }
+  article:nth-child(n+3) { padding-top:30px; border-top:1px solid var(--line) }
+  article .mark { background:var(--tint); font-variant-numeric:tabular-nums }
+  article h3 { margin-top:6px }
+  article p,.record p,#historyNote { color:var(--muted); line-height:1.6; margin-top:10px; text-wrap:pretty }
+  small,code { display:block; margin-top:9px; color:var(--muted); font-size:13px }
+  .link { padding:0; border:0; margin-top:3px; text-align:left; background:none }
+  .link:not(:disabled):hover { background:none }
+  #history { background:var(--paper); border-top:1px solid var(--line) }
+  #historyNote { margin-bottom:24px; font-size:14px }
+  .release { display:grid; grid-template-columns:20% 1fr; gap:32px; padding:28px 0; border-top:1px solid var(--line) }
+  .stamp { font-weight:650; font-size:17px }
+  code { font:13px/1.5 ui-monospace,monospace; margin-top:4px }
+  summary { width:fit-content; list-style:none; margin-top:6px }
+  summary::-webkit-details-marker { display:none }
+  summary::after { content:"+"; font-size:18px }
+  details[open] summary::after { content:"−" }
+  ol { list-style:none; padding:0 }
+  li { display:grid; grid-template-columns:95px 106px 1fr; gap:8px; font-size:14px; align-items:baseline; padding:10px 0; border-top:1px solid var(--line) }
+  li time { font-size:13px; color:var(--muted) }
+  #evidence { margin-top:22px; padding:32px 36px; border-radius:18px; color:white; background:var(--ink) }
+  #evidence h2 { font-size:25px; margin-bottom:22px }
+  .check { display:grid; grid-template-columns:20% 1fr; gap:24px; font-size:15px }
+  .check+.check { border-top:1px solid #354761; padding-top:15px; margin-top:15px }
+  .check small { color:#c6d2e3; margin-top:4px }
+  .status { font-size:14px; font-weight:650; color:#d4dce9 }
+  .verified { color:#8ee8c6 } .failed { color:#ffbbb3 } .skipped { color:#ffdf7d }
+  footer { font-size:13px; color:var(--muted); padding-block:22px }
+  footer a { flex:none }
+  body:has(dialog[open]) { overflow:hidden }
+  dialog { padding:0; border:0; width:min(1360px,96vw); max-width:none; max-height:none; color:var(--ink); border-radius:17px; overflow:hidden }
+  dialog[open] { display:flex; flex-direction:column; height:min(950px,94dvh) }
+  dialog::backdrop { background:#0b1220bc }
+  .tools { padding:14px 20px; flex:none }
+  .tools select { height:44px; font-weight:600; text-overflow:ellipsis }
+  .square { flex:none; width:44px; height:44px; padding:0; font-size:21px; color:var(--ink) }
+  #info { font-size:13px; color:var(--muted) }
+  #counter { min-width:52px; text-align:center; font-weight:650; font-size:14px; font-variant-numeric:tabular-nums }
+  .tools .row { gap:8px; flex:none }
+  #pair,#example { display:grid; grid-template-columns:1fr 1fr; gap:22px }
+  #pair { background:var(--paper); padding:20px 22px; min-height:0; flex:1; overflow:auto; border-block:1px solid var(--line) }
+  figure { display:flex; flex-direction:column; gap:12px }
+  figcaption { font-size:15px; line-height:1.45; color:var(--muted) }
+  figcaption strong { display:block; color:var(--ink); margin-bottom:6px }
+  figure+figure strong { color:var(--green) }
+  .imageBtn { flex:1; padding:0; position:relative; cursor:zoom-in; background:var(--wash); overflow:hidden; min-height:165px }
+  .imageBtn img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+  #zoom { background:var(--ink); color:white }
+  #frame { flex:1; overflow:auto; background:#081329 }
+  #frame img { margin:auto; width:auto; min-width:min(100%,740px) }
+  #frame:focus-visible { outline-offset:-4px }
+  #printExample { display:none }
+  @media(max-width:960px) {
+    #label { display:none }
+    .metric { flex-direction:column; gap:4px; text-align:center }
+    .metric span { max-width:none; font-size:14px }
+    .profile { flex-wrap:wrap }
+    #scope { border:0; padding:0 }
+    #groups { column-gap:4% }
+    article { gap:12px }
+    .hero { gap:4% }
+    #intro { font-size:16px }
+  }
+  @media(max-width:720px) {
+    .wrap { width:89% }
+    header .between { min-height:64px; gap:9px }
+    .brand { font-size:17px; gap:8px }
+    .brand img { max-width:55px }
+    .mark,.profile .mark { width:34px; height:34px; font-size:13px }
+    nav a { display:none }
+    #print { font-size:13px; padding:6px 10px }
+    .hero { grid-template-columns:1fr; gap:26px; padding-block:31px }
+    h1 { font-size:clamp(35px,10.6vw,56px); margin:15px 0 }
+    .profile { margin-top:18px }
+    .show { max-width:530px; justify-self:center; border-radius:16px }
+    #numbers { flex-wrap:wrap; row-gap:19px; padding:20px 0 }
+    .metric { flex:1 0 50%; padding-inline:6px }
+    .metric:nth-child(3) { border:0 }
+    .block>.between { margin-bottom:24px }
+    #groups { grid-template-columns:1fr; gap:21px }
+    article:nth-child(n+2) { padding-top:21px; border-top:1px solid var(--line) }
+    article h3 { font-size:19px; margin-top:4px }
+    article p,.record p { font-size:15px }
+    .release,.check { grid-template-columns:1fr; gap:9px }
+    .release { padding:22px 0 }
+    .stamp { display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; font-size:14px; color:var(--muted) }
+    li { grid-template-columns:96px 1fr; gap:4px }
+    li span { grid-column:span 2 }
+    #evidence { padding:22px }
+    footer.between { flex-wrap:wrap; gap:6px }
+    dialog[open] { height:100dvh; width:100vw; border-radius:0 }
+    .tools { padding:10px 12px; gap:10px }
+    .tools select { flex:1; padding:0 6px; font-size:15px }
+    .tools .row { gap:4px }
+    #info { font-size:12px }
+    #pair { display:flex; flex-direction:column; gap:22px; padding:15px }
+    figure { flex:none; gap:8px }
+    figcaption { font-size:14px }
+    .imageBtn { flex:none; height:min(60vw,42dvh) }
+    #pair.portrait .imageBtn { height:min(95vw,50dvh) }
+  }
+  @media(max-height:500px) {
+    .tools { padding:5px 10px }
+    #info,#zoomTitle { max-height:3.2em; overflow:auto }
+  }
+  @page { size:A4; margin:14mm }
+  @media print {
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; outline:none!important }
+    body { font:10pt/1.4 Arial,sans-serif; overflow:visible!important }
+    .wrap { width:100% }
+    nav,dialog[open],.expand,.link,#all,footer a,details:not([open]) { display:none!important }
+    header .between { min-height:38px }
+    .brand { font-size:15px }
+    #label { display:block; font-size:12px }
+    .brand img { max-height:28px }
+    .mark,.profile .mark { width:28px; height:28px; font-size:11px }
+    .hero { grid-template-columns:1fr 1fr; gap:5%; padding:18px 0 }
+    .hero.single { display:block }
+    .hero.single .show { display:none }
+    h1 { font-size:36px; margin:12px 0 }
+    h2 { font-size:24px; break-after:avoid }
+    article h3,h3 { font-size:16px; margin:0 }
+    #period { font-size:10px }
+    #intro { font-size:13px }
+    .profile { margin-top:12px; font-size:12px }
+    #scope,small,code { font-size:11px }
+    #numbers { flex-wrap:nowrap; padding:14px 0 }
+    .metric { flex:1; gap:4px }
+    .metric strong { font-size:26px }
+    .metric span { font-size:11px }
+    .metric:nth-child(3) { border-left:1px solid var(--line) }
+    .block { padding-block:18px }
+    .block>.between { margin-bottom:15px }
+    #groups { grid-template-columns:1fr 1fr; gap:16px 24px }
+    article,.record { display:block }
+    article .mark { display:none }
+    article:nth-child(n+2) { padding-top:0; border:0 }
+    article:nth-child(n+3) { padding-top:14px; border-top:1px solid var(--line) }
+    article p,.record p,#historyNote,.check,li,li time,figcaption { font-size:12px; margin-top:6px }
+    #printExample { display:block; padding:12px 0; border-top:1px solid var(--line) }
+    #example { margin-top:10px }
+    #example img { max-width:100%; max-height:50mm; object-fit:contain }
+    .hero.single~#printExample img { max-height:80mm }
+    #history { background:white; border:none }
+    #historyNote { break-after:avoid }
+    .release { display:block; padding:14px 0 }
+    .unassigned:not(:has(details[open])) { display:none }
+    .stamp { margin-bottom:7px }
+    .check { grid-template-columns:20% 1fr; gap:18px }
+    #evidence { padding:18px }
+    .check+.check { margin-top:12px; padding-top:12px }
+    #evidence h2 { font-size:19px; margin-bottom:12px }
+    summary { display:none }
+    li { grid-template-columns:90px 98px 1fr; padding:4px 0 }
+    li span { grid-column:auto }
+    .hero,article,#printExample,.release:not(:has(details[open])),.check,li,#evidence { break-inside:avoid }
+    footer { padding-block:12px; font-size:11px }
+  }
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap between">
+    <div class="brand"><span id="brand" class="mark" aria-hidden="true"></span><span id="project"></span><span id="label"></span></div>
+    <nav aria-label="Report">
+      <a href="#changes">Improvements</a><a href="#history">History</a><a href="#evidence">Checks</a>
+      <button id="print"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg> Print / PDF</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div id="period"></div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <div class="profile"><span class="mark" id="initials" aria-hidden="true"></span><span id="author"></span><span id="scope"></span></div>
+      </div>
+      <button class="show" id="featured" hidden></button>
+    </section>
+    <div id="numbers" role="group" aria-label="Summary figures"></div>
+    <section id="changes" class="block" aria-labelledby="benefits">
+      <div class="between"><h2 id="benefits">What changed</h2><button id="all" hidden></button></div>
+      <div id="groups"></div>
+    </section>
+    <section id="printExample" hidden><h3 id="exampleTitle"></h3><div id="example"></div></section>
+  </div>
+  <section id="history" aria-labelledby="historyTitle">
+    <div class="wrap block">
+      <h2 id="historyTitle">Release history</h2>
+      <p id="historyNote"></p>
+      <div id="releases"></div>
+      <section id="evidence" aria-labelledby="evidenceTitle"><h2 id="evidenceTitle">Checks and deployment</h2></section>
+    </div>
+  </section>
+</main>
+<footer class="wrap between"><span id="credit"></span><a href="#top">Back to top ↑</a></footer>
+<dialog id="viewer" aria-label="Before and after comparisons">
+  <div class="tools">
+    <select id="choose" aria-label="Choose comparison"></select>
+    <button class="square" aria-label="Close comparisons" id="close">×</button>
+  </div>
+  <div id="pair"></div>
+  <div class="tools">
+    <span id="info"></span>
+    <div class="row">
+      <button class="square" id="prev" aria-label="Previous comparison">←</button>
+      <span id="counter" aria-live="polite" aria-atomic="true"></span>
+      <button class="square" id="next" aria-label="Next comparison">→</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoomTitle">
+  <div class="tools"><strong id="zoomTitle"></strong><button class="square" id="closeZoom" aria-label="Close enlarged image">×</button></div>
+  <div id="frame" tabindex="0" role="region" aria-label="Scrollable image"><img id="big" alt=""></div>
+</dialog>
+<script id="report" type="application/json">{{COMPARISON_DATA}}</script>
+<script>
+  const el = id => document.getElementById(id);
+  const data = JSON.parse(el('report').textContent);
+  const {project, author, groups, views, releases, checks, commitCount} = data;
+  function add(parent, tag, value = '', cls = '') {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  function image(parent, src, alt) {
+    const img = add(parent, 'img');
+    img.alt = alt;
+    img.src = src;
+    return img;
+  }
+  const initials = name => name.split(/\s+/).filter((_, i, words) => !i || i === words.length-1)
+    .map(word => Array.from(word)[0]).join('').toUpperCase();
+  const plural = (n, word) => word + (n === 1 ? '' : 's');
+  const cap = value => value[0].toUpperCase() + value.slice(1);
+  const day = str => new Date(str + 'T00:00:00Z');
+  const format = month => new Intl.DateTimeFormat('en-GB', {day:'numeric', month, year:'numeric', timeZone:'UTC'});
+  const period = format('long').formatRange(day(data.start), day(data.end));
+  const short = format('short');
+  document.title = [data.title, author, period].join(' · ');
+  document.querySelector('meta[name=author]').content = author;
+  document.querySelector('meta[name=description]').content = data.summary;
+  for (const id of ['project','author','label','title']) el(id).textContent = data[id];
+  if (data.logo) el('brand').replaceWith(image(el('brand'), data.logo, ''));
+  else el('brand').textContent = initials(project);
+  el('intro').textContent = data.summary;
+  el('initials').textContent = initials(author);
+  el('period').textContent = period;
+  el('credit').textContent = [author, project, period].join(' · ');
+  el('print').onclick = () => window.print();
+  const deployments = checks.filter(row => row.kind === 'deployment');
+  const deployed = deployments.length === 1 && deployments[0].status === 'verified';
+  el('scope').textContent = deployed ? 'Deployed to ' + deployments[0].environment + ' · ' + deployments[0].revision : data.timezone;
+
+  const numbers = [];
+  if (releases.length) numbers.push([releases.length, plural(releases.length, 'Release')]);
+  if (commitCount) numbers.push([commitCount, plural(commitCount, 'Authored commit')]);
+  for (const check of checks) if ('count' in check) numbers.push([check.count, check.metric]);
+  if (views.length) numbers.push([views.length, plural(views.length, 'Comparison')]);
+  numbers.push([groups.length, plural(groups.length, 'Improvement area')]);
+  if (numbers.length < 2) el('numbers').hidden = true;
+  for (const [n, label] of numbers.slice(0, 4)) {
+    const metric = add(el('numbers'), 'div', '', 'row metric');
+    add(metric, 'strong', n.toLocaleString('en'));
+    add(metric, 'span', label);
+  }
+
+  const viewer = el('viewer'), zoom = el('zoom'), select = el('choose');
+  const sides = ['before', 'after'];
+  let current = 0;
+  function expandIcon(parent, cls = 'expand') {
+    add(parent, 'span', cls === 'expand' ? '⤢' : '→', cls).setAttribute('aria-hidden', 'true');
+  }
+  function figures(parent, view, interactive) {
+    parent.replaceChildren();
+    for (const side of sides) {
+      const figure = add(parent, 'figure');
+      const caption = add(figure, 'figcaption');
+      add(caption, 'strong', cap(side));
+      caption.append(view.captions[side]);
+      const alt = view.label + ' · ' + view.captions[side];
+      if (!interactive) {
+        image(figure, view[side], alt);
+        continue;
+      }
+      const button = add(figure, 'button', '', 'imageBtn');
+      button.setAttribute('aria-label', 'Enlarge ' + side + ' image of ' + view.label);
+      image(button, view[side], alt);
+      expandIcon(button);
+      button.onclick = () => {
+        el('zoomTitle').textContent = cap(side) + ' · ' + view.label;
+        el('big').src = view[side];
+        el('big').alt = alt;
+        zoom.showModal();
+        el('frame').scrollTo(0, 0);
+      };
+    }
+  }
+  function show(index) {
+    current = (index + views.length) % views.length;
+    const view = views[current];
+    select.value = String(current);
+    figures(el('pair'), view, true);
+    el('pair').classList.toggle('portrait', view.height > view.width);
+    el('info').textContent = [view.width + ' × ' + view.height + ' px', view.context].filter(Boolean).join(' · ');
+    el('counter').textContent = (current + 1) + ' / ' + views.length;
+    if (!viewer.open) viewer.showModal();
+    el('pair').scrollTop = 0;
+  }
+  if (views.length) {
+    const first = views[0], featured = el('featured');
+    featured.hidden = el('all').hidden = el('printExample').hidden = false;
+    featured.classList.toggle('portrait', first.height > first.width);
+    featured.setAttribute('aria-label', 'Compare ' + first.label);
+    for (const side of sides) {
+      const shot = add(featured, 'span', '', 'shot');
+      add(shot, 'b', cap(side));
+      image(shot, first[side], first.captions[side]);
+    }
+    expandIcon(featured, 'arrow');
+    expandIcon(featured);
+    el('all').textContent = views.length === 1 ? 'View comparison →' : 'All ' + views.length + ' comparisons →';
+    featured.onclick = el('all').onclick = () => show(0);
+    if (views.length === 1) featured.parentElement.classList.add('single');
+    const example = views.find((view, i) => i && view.width > view.height) || views[1] || first;
+    el('exampleTitle').textContent = example.label;
+    figures(el('example'), example, false);
+  } else {
+    document.querySelector('.hero').classList.add('plain');
+  }
+  groups.forEach((group, i) => {
+    const article = add(el('groups'), 'article');
+    add(article, 'span', String(i+1).padStart(2, '0'), 'mark').setAttribute('aria-hidden', 'true');
+    const item = add(article, 'div');
+    add(item, 'h3', group.title);
+    add(item, 'p', group.text);
+    if (group.source) add(item, 'small', group.source);
+    const first = views.findIndex(view => view.group === i);
+    if (first < 0) return;
+    const opt = add(select, 'optgroup');
+    opt.label = group.title;
+    views.forEach((view, j) => {
+      if (view.group === i) add(opt, 'option', view.label).value = String(j);
+    });
+    const link = add(item, 'button', opt.children.length === 1 ? 'View example →' : 'View examples →', 'link');
+    link.setAttribute('aria-label', 'View examples for ' + group.title);
+    link.onclick = () => show(first);
+  });
+  select.onchange = () => show(Number(select.value));
+  el('prev').disabled = el('next').disabled = views.length < 2;
+  el('prev').onclick = () => show(current - 1);
+  el('next').onclick = () => show(current + 1);
+  el('close').onclick = () => viewer.close();
+  el('closeZoom').onclick = () => zoom.close();
+  viewer.addEventListener('keydown', event => {
+    if (event.target === select || event.metaKey || event.altKey || event.ctrlKey || views.length < 2) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      const side = [...viewer.querySelectorAll('.imageBtn')].indexOf(event.target);
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      if (side >= 0) viewer.querySelectorAll('.imageBtn')[side].focus();
+    }
+  });
+  for (const pane of [viewer, zoom]) pane.addEventListener('click', event => {
+    if (event.target !== pane) return;
+    const box = pane.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) pane.close();
+  });
+
+  function commits(parent, entries) {
+    if (!entries.length) return;
+    const details = add(parent, 'details');
+    add(details, 'summary', 'View ' + entries.length + ' ' + plural(entries.length, 'commit'));
+    const list = add(details, 'ol');
+    for (const entry of entries) {
+      const row = add(list, 'li');
+      add(row, 'time', short.format(day(entry.date))).dateTime = entry.date;
+      add(row, 'code', entry.hash.slice(0, 10));
+      if (entry.title) add(row, 'span', entry.title);
+    }
+  }
+  el('historyNote').textContent = [
+    releases.length ? '' : 'No release records supplied.',
+    commitCount ? 'Non-merge commits by ' + author + ' using author dates in ' + data.timezone + '.' : '',
+    data.historyNote
+  ].filter(Boolean).join(' ');
+  for (const release of releases) {
+    const row = add(el('releases'), 'div', '', 'release');
+    const stamp = add(row, 'div', '', 'stamp');
+    add(stamp, 'time', short.format(day(release.date))).dateTime = release.date;
+    if (release.revision) add(stamp, 'code', release.revision);
+    const record = add(row, 'div', '', 'record');
+    add(record, 'h3', release.title);
+    add(record, 'p', release.text);
+    add(record, 'small', release.source);
+    commits(record, release.commits);
+  }
+  if (data.remaining.length) {
+    const row = add(el('releases'), 'div', '', 'release unassigned');
+    add(row, 'div', 'Git history', 'stamp');
+    const record = add(row, 'div', '', 'record');
+    add(record, 'h3', 'Commits without a confirmed release');
+    commits(record, data.remaining);
+  }
+  const kinds = {test:'Tests', browser:'Browser', deployment:'Deployment', other:'Check'};
+  for (const check of checks) {
+    const row = add(el('evidence'), 'div', '', 'check');
+    add(row, 'div', cap(check.status), 'status ' + check.status);
+    const detail = add(row, 'div');
+    add(detail, 'strong', [kinds[check.kind], check.environment, check.revision].filter(Boolean).join(' · '));
+    add(detail, 'p', check.text);
+    if (check.source) add(detail, 'small', check.source);
+  }
+  for (const note of data.notes) add(el('evidence'), 'small', note);
+</script>
+</body>
+</html>

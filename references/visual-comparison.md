@@ -1,5 +1,7 @@
 # Visual comparison
 
+For a benefit-led update over a date range, use [Improvement Summary](improvement-summary.md). Its selected screenshots use the evidence rules below. Do not generate a second viewer unless requested.
+
 ## Decide before editing
 
 Keep normal visual and interaction checks automatic within the user's permissions. A separate HTML report is opt-in.
